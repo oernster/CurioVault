@@ -1,0 +1,8 @@
+{
+  "id": "curiovault",
+  "name": "CurioVault",
+  "description": "An illustrated encyclopaedia: a new front page every day, each article a tap away and kept for reading offline.",
+  "application": "curiovault",
+  "qtfb": true,
+  "supportsRotation": true
+}

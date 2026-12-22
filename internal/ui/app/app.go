@@ -1,0 +1,167 @@
+// Package app is the encyclopaedia's run loop: it draws the front page, the
+// lists and the reader in the layout the tablet is held in, answers taps and
+// has the next edition fetched beside it.
+package app
+
+import (
+	"context"
+	"fmt"
+	"image"
+	"time"
+
+	"remarkablepro-common/application/story"
+	"remarkablepro-common/domain/surface"
+	"remarkablepro-common/ui/screens"
+
+	"curiovault/internal/application"
+	"curiovault/internal/ui/layout"
+	"curiovault/internal/ui/paint"
+)
+
+// InternalFault titles the screen that says the app itself failed.
+const InternalFault = "CurioVault hit a problem"
+
+// DateEvery is how often the date is looked at while the front page is
+// showing (FR-010).
+const DateEvery = time.Minute
+
+// NoteDelay is how long a random article may take before the screen says it
+// is being fetched, so one already kept opens with no line flashing by.
+const NoteDelay = 500 * time.Millisecond
+
+// Painter draws the encyclopaedia's frames in one layout.
+type Painter interface {
+	screens.Drawer
+	Toggles(title string, labels []string, on []bool, note string) *image.RGBA
+	Geometry() layout.Geometry
+	Message(title, detail string) *image.RGBA
+
+	Front(f application.Front, note string, pics []paint.Picture) *image.RGBA
+	FrontPicture(i int) image.Rectangle
+	FrontBox(i int) image.Rectangle
+	NavCells(marked int) []image.Rectangle
+
+	List(l application.List, page int, note string, marked int) *image.RGBA
+	ListPages(n int) int
+	OnPage(n, page int) (from, to int)
+
+	Lay(v story.View) screens.StoryLayout
+	Article(r application.Reading, l screens.StoryLayout, page int, note string, marked bool) *image.RGBA
+}
+
+// Painters are the painters for both layouts (FR-020).
+type Painters struct{ Landscape, Portrait Painter }
+
+// For is the painter for layout l.
+func (p Painters) For(l surface.Layout) Painter {
+	if l == surface.Portrait {
+		return p.Portrait
+	}
+	return p.Landscape
+}
+
+// Deps are the collaborators the composition root hands over. Note is what
+// to tell the reader about opening Cabinet.
+type Deps struct {
+	Cabinet  *application.Cabinet
+	Note     string
+	Stock    application.Stock
+	Composer application.Composer
+	Now      func() time.Time
+	Log      application.Logger
+	Painters Painters
+	Screen   screens.Screen
+	// After waits; time.After in production.
+	After func(time.Duration) <-chan time.Time
+	Info  screens.Info
+}
+
+// App runs one session. Only the run loop's goroutine touches it; the work
+// beside the loop answers through channels.
+type App struct {
+	d Deps
+	// places are the screens opened over the front page, the one showing
+	// last; none is the front page.
+	places []place
+	// note is said once on the screen showing, until the next tap.
+	note string
+	front
+	pictures
+	fetching
+	random
+	reader
+}
+
+// New builds the run loop.
+func New(d Deps) *App {
+	return &App{d: d, note: d.Note, pictures: newPictures(), fetching: newFetching(), random: newRandom()}
+}
+
+// Run shows the encyclopaedia until ctx ends, the window closes or the menu
+// closes it.
+func (a *App) Run(ctx context.Context) {
+	ctx, stop := context.WithCancel(ctx)
+	defer stop()
+	if !a.turnover(ctx) {
+		a.fetch(ctx, false)
+	}
+	a.draw(ctx)
+	date := a.d.After(DateEvery)
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case <-a.d.Screen.Closed():
+			return
+		case <-a.d.Screen.Turns():
+			a.draw(ctx)
+		case <-date:
+			date = a.d.After(DateEvery)
+			if a.turnover(ctx) {
+				a.draw(ctx)
+			}
+		case <-a.retry:
+			a.retry = nil
+			a.fetch(ctx, a.due())
+		case f := <-a.fetched:
+			a.tookFetched(ctx, f)
+		case b := <-a.loaded:
+			a.tookPictures(ctx, b)
+		case <-a.patience:
+			a.patience, a.note = nil, application.NoteFindingMore
+			a.draw(ctx)
+		case f := <-a.found:
+			a.tookRandom(ctx, f)
+		case p := <-a.d.Screen.Taps():
+			if a.tap(ctx, p) {
+				return
+			}
+		}
+	}
+}
+
+// painter is the painter for the layout the screen is in now.
+func (a *App) painter() Painter { return a.d.Painters.For(a.d.Screen.Layout()) }
+
+// session runs the shared screens on this app's screen.
+func (a *App) session() screens.Session {
+	return screens.Session{
+		Screen: a.d.Screen, Drawer: func() screens.Drawer { return a.painter() },
+		After: a.d.After, Guard: a.guard, Log: a.d.Log,
+	}
+}
+
+// guard runs work, turning a panic into a log line and a screen that says so.
+func (a *App) guard(work func()) {
+	defer func() {
+		if p := recover(); p != nil {
+			a.fault(fmt.Sprint(p))
+		}
+	}()
+	work()
+}
+
+func (a *App) fault(detail string) {
+	a.d.Log.Printf("panic: %s", detail)
+	a.session().Show(a.painter().Message(InternalFault, detail))
+}

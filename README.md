@@ -1,2 +1,144 @@
 # CurioVault
-A path to discover curiosities and knowledge through your reMarkable Paper Pro
+
+![CurioVault's front page in landscape: a lead article on the coronagraph, three cards and four links](docs/curiovault-landscape.png)
+
+*The app's own pages, drawn by `cmd/screenshot`. Held the other way round, the
+tablet shows the [portrait page](docs/curiovault-portrait.png); a tap opens
+[an article](docs/curiovault-article.png). The pictures are credited
+[below](#the-pictures-above).*
+
+An illustrated encyclopaedia for the reMarkable Paper Pro. Each day it lays out
+a new front page of eight articles about scientific instruments, astronomy and
+archaeology, chosen from 307 topics picked by hand. A tap opens the whole
+article with its pictures in colour. Every article it has shown stays on the
+tablet for reading with no network. The words are Wikipedia's and the pictures
+Wikimedia Commons'; both are credited in every article.
+
+> **Commercial licences available.** CurioVault is free and open source under
+> GPL-3.0. If those terms do not suit what you are building, such as a
+> closed-source product, a commercial licence can be bought from me separately.
+> It covers my own code; third-party libraries, Wikipedia's words and the
+> pictures keep their own licences. See
+> [commercial licensing](https://ernster.dev/commercial-licensing.html).
+
+## Who it is for
+
+Anyone with a reMarkable Paper Pro in developer mode, with xovi and AppLoad,
+who likes to come across something worth knowing.
+
+## Who it is not for
+
+- An unmodified tablet.
+- Anyone who wants to look something up: there is no search.
+- Anyone who needs the words to be right. They are Wikipedia's as they stood
+  when fetched; each article names the revision so it can be checked.
+
+## What it does
+
+- **A new front page every day**; "New edition" in the corner menu brings one
+  at once. No topic comes back until every one in its category has been shown.
+- **The next edition is fetched ahead**, so a new day needs no network.
+- **Reads articles whole**, page by page, with headings, pictures, captions and
+  equations written on one line. Tables, footnotes and reference sections are
+  left out.
+- **Bookmarks, history and a random article**, along the foot of every page.
+- **Turns with the tablet** between a landscape and a portrait layout, keeping
+  the page being read.
+- **Choose categories** in the corner menu turns each of the three on or off.
+
+It asks for no account and sends nothing but requests for articles and
+pictures, five seconds apart. The first edition takes about two minutes to
+arrive. It uses no AI: the words are shown as Wikipedia has them.
+
+## Built with
+
+| Part | With |
+|---|---|
+| Language | Go 1.26, one binary with no C code |
+| Screen | AppLoad's qtfb, through [reMarkablePro-common](https://github.com/oernster/reMarkablePro-common) |
+| Words | Wikipedia's MediaWiki API |
+| Pictures | Wikimedia Commons |
+| Fonts | DejaVu Sans and DejaVu Serif, embedded |
+
+## Install
+
+Build it and copy it to the tablet over SSH; then start CurioVault from
+AppLoad. In outline:
+
+1. Back up your documents first: turning on developer mode erases the tablet.
+   [Keep your documents](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md#before-you-start-keep-your-documents)
+   shows how to back them up and restore them afterwards.
+2. Prepare the tablet with
+   [SETUP.md](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md):
+   developer mode, SSH, then xovi and AppLoad.
+3. Clone this repository and run its build and deploy scripts. The shared
+   module is fetched beside it automatically the first time.
+
+With Go 1.26 installed and the tablet prepared:
+
+```powershell
+git clone https://github.com/oernster/CurioVault.git
+```
+
+```powershell
+Set-Location CurioVault
+```
+
+```powershell
+.\build.ps1
+```
+
+```powershell
+.\deploy.ps1 -Tablet <tablet address>
+```
+
+On Linux and macOS:
+
+```sh
+git clone https://github.com/oernster/CurioVault.git
+cd CurioVault
+./build.sh
+./deploy.sh <tablet address>
+```
+
+After a reMarkable software update, AppLoad does not come back until xovi is
+set up again:
+[After a reMarkable software update](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md#after-a-remarkable-software-update)
+gives the steps.
+
+## Test
+
+```powershell
+.\test.ps1
+```
+
+```sh
+./test.sh
+```
+
+## Documents
+
+- [REQUIREMENTS.md](REQUIREMENTS.md): what it does and the test behind each rule
+- [ARCHITECTURE.md](ARCHITECTURE.md): the layers and the decisions
+- [TESTING.md](TESTING.md): the gate and what each suite proves
+- [DEVELOPMENT.md](DEVELOPMENT.md): working on it from source
+
+## The pictures above
+
+The words shown are from Wikipedia, CC BY-SA 4.0. The pictures are from
+Wikimedia Commons:
+
+| Shown with | File | Author | Licence |
+|---|---|---|---|
+| Coronagraph | Cp22liberationdaytransient.png | NASA | Public domain |
+| Orion Nebula | Orion Nebula - Hubble 2006 mosaic 18000.jpg | NASA, ESA, M. Robberto (Space Telescope Science Institute/ESA) and the Hubble Space Telescope Orion Treasury Project Team | Public domain |
+| Mask of Tutankhamun | CairoEgMuseumTaaMaskMostlyPhotographed.jpg | Roland Unger | Public domain |
+| Voltaic pile | Voltaic pile.svg | Borbrav, svg version by Luigi Chiesa | CC BY-SA 3.0 |
+
+The three pages, as pictures, are shared under CC BY-SA 4.0 for that reason.
+
+## Licence
+
+GPL-3.0; see [LICENSE](LICENSE). A commercial licence for my own code is also
+available, separately from the open-source licence: see
+[commercial licensing](https://ernster.dev/commercial-licensing.html).
