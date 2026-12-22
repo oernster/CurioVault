@@ -114,12 +114,12 @@ func TestTheTabletIsHeldAwakeWhileFetching(t *testing.T) {
 	r.web.held = gate
 	r.start()
 	r.sees("message " + application.FirstTitle)
-	if r.held(0) == 0 {
+	if r.holds.Held() == 0 {
 		t.Error("asleep while the first edition is fetched")
 	}
 	close(gate)
 	r.sees("front Edition 1,", "4 held")
-	r.eventually("the tablet let go", func() bool { return r.held(0) == 0 })
+	r.eventually("the tablet let go", func() bool { return r.holds.Held() == 0 })
 	for _, topics := range lists(20) {
 		for _, topic := range topics {
 			r.lib.drop(topic.Title)
@@ -128,10 +128,10 @@ func TestTheTabletIsHeldAwakeWhileFetching(t *testing.T) {
 	again := make(chan struct{})
 	r.web.set(func(w *web) { w.held = again })
 	r.control(layout.NavRandom)
-	r.eventually("a hold for Random", func() bool { return r.held(0) == 1 })
+	r.eventually("a hold for Random", func() bool { return r.holds.Held() == 1 })
 	close(again)
 	r.sees("article ")
-	r.eventually("the tablet let go", func() bool { return r.held(0) == 0 })
+	r.eventually("the tablet let go", func() bool { return r.holds.Held() == 0 })
 }
 
 // FR-018: a first start with no network says so, keeps its menu and tries

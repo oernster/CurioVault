@@ -46,12 +46,12 @@ type rig struct {
 	lib    *library
 	web    *web
 	store  *store
+	holds  testkit.Holds
 	log    *logger
 	done   chan struct{}
 
 	mu    sync.Mutex
 	now   time.Time
-	holds int
 	waits map[time.Duration][]chan time.Time
 }
 
@@ -74,19 +74,6 @@ func (r *rig) after(d time.Duration) <-chan time.Time {
 	c := make(chan time.Time, 1)
 	r.waits[d] = append(r.waits[d], c)
 	return c
-}
-
-// awake counts what holds the tablet awake.
-func (r *rig) awake() func() {
-	r.held(1)
-	return func() { r.held(-1) }
-}
-
-func (r *rig) held(by int) int {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	r.holds += by
-	return r.holds
 }
 
 // forget drops the waits of d asked for so far, so that fire waits for one yet
@@ -138,7 +125,7 @@ func (r *rig) start() {
 		New(Deps{Cabinet: cab, Note: note, Stock: stock,
 			Composer: application.Composer{Library: r.lib, Has: func(rune) bool { return true }, Log: r.log},
 			Now:      r.clock, Log: r.log, Painters: Painters{Landscape: painter(layout.Landscape), Portrait: painter(layout.Portrait)},
-			Screen: r.screen, After: r.after, Awake: r.awake}).Run(ctx)
+			Screen: r.screen, After: r.after, Awake: r.holds.Hold}).Run(ctx)
 	}()
 	r.t.Cleanup(func() { cancel(); r.stopped() })
 }
