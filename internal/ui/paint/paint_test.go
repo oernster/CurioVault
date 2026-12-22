@@ -83,7 +83,7 @@ func sampleFront() application.Front {
 func held(p *Painter, missing ...int) []Picture {
 	out := make([]Picture, domain.Pictured)
 	for i := range out {
-		out[i].Image = canvas.Fit(generated(960, 720), p.FrontPicture(i).Size())
+		out[i].Image = Fitted(generated(960, 720), p.FrontPicture(i).Size())
 	}
 	for _, i := range missing {
 		out[i] = Picture{}
@@ -273,4 +273,21 @@ func TestAnEmblemThatCannotBeReadIsLeftOut(t *testing.T) {
 		t.Fatal(err)
 	}
 	New(layout.Portrait, fonts, screens.About{}, e).Front(sampleFront(), "", nil)
+}
+
+// FR-039: of a picture five times as tall as its place, the second fifth from
+// the top is shown.
+func TestATallPictureKeepsMoreOfItsTop(t *testing.T) {
+	t.Parallel()
+	const side, fifths = 100, 5
+	tall := image.NewRGBA(image.Rect(0, 0, side, side*fifths))
+	for y := range side * fifths {
+		for x := range side {
+			tall.Set(x, y, color.RGBA{uint8(y / side), 0, 0, 255})
+		}
+	}
+	got := Fitted(tall, image.Pt(side, side))
+	if first, last := got.RGBAAt(5, 5).R, got.RGBAAt(5, side-5).R; first != 1 || last != 1 {
+		t.Errorf("kept fifths %d to %d", first, last)
+	}
 }

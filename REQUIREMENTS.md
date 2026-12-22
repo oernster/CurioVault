@@ -169,6 +169,12 @@ CurioVault shall draw the edition's four links, each on one line with its
 title and as much of its short description as fits.
 Acceptance: as FR-004.
 
+**FR-039 Tall pictures** (Must)
+When a front page picture is taller than its place, CurioVault shall take a
+quarter of the height cut away off its top and the rest off its foot.
+Acceptance: of a picture five times as tall as its place, the second fifth from
+the top is shown; the mask of Tutankhamun shows its face in both layouts.
+
 **FR-007 Brackets left out** (Must)
 CurioVault shall leave out of the lead's opening the first bracketed aside of
 its first sentence.
@@ -463,6 +469,7 @@ The test that fails when the requirement breaks. Paths are under `internal`.
 | FR-010 to FR-012 | `domain`: `TestAnEditionIsDueOnALaterDate`; `ui/app`: `TestEachDayBringsAnEdition`, `TestReadingIsNotInterrupted`, `TestANewEditionByHand` |
 | FR-013, FR-014 | `domain`: `TestAnEditionTakesTheCategoriesInTurn`, `TestEveryTopicShowsBeforeOneReturns` |
 | FR-015, FR-016 | `application`: `TestAnEditionIsFetchedAndKept`, `TestTheBodiesPicturesAreKept`; `domain`: `TestARefusedTopicStaysUnseen` |
+| FR-039 | `ui/paint`: `TestATallPictureKeepsMoreOfItsTop`; the shared `TestATallPictureCanKeepMoreOfItsTop` |
 | FR-017, FR-018 | `ui/app`: `TestANewEditionByHand`, `TestAnEditionDueWhileARetryWaits`, `TestAFirstStartWithNoNetwork` |
 | FR-019 | `ui/paint`: `TestTheFrontPageMatchesItsGoldens`; `ui/app`: `TestAnArticlesPictures`, `TestAFrontPictureIsTriedAgain`; `infrastructure/wikipedia`: `TestAPictureThatCannotBeShown` |
 | FR-020, FR-021 | `ui/app`: `TestTurningKeepsThePlace`, `TestAListKeepsItsPage` |

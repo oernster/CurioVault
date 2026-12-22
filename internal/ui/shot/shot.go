@@ -103,7 +103,7 @@ func Draw(ctx context.Context, d Deps) (shots []Shot, credits []string, err erro
 		fitted := make([]paint.Picture, len(pics))
 		for i, img := range pics {
 			if img != nil {
-				fitted[i].Image = canvas.Fit(img, p.FrontPicture(i).Size())
+				fitted[i].Image = paint.Fitted(img, p.FrontPicture(i).Size())
 			}
 		}
 		shots = append(shots, Shot{l.name, p.Front(front, "", fitted)})

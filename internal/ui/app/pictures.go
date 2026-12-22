@@ -6,8 +6,6 @@ import (
 	"image"
 	"sync"
 
-	"remarkablepro-common/ui/canvas"
-
 	"curiovault/internal/application"
 	"curiovault/internal/domain"
 	"curiovault/internal/ui/paint"
@@ -178,7 +176,7 @@ func (a *App) read(ctx context.Context, w want) image.Image {
 	if w.size == (image.Point{}) {
 		return img
 	}
-	return canvas.Fit(img, w.size)
+	return paint.Fitted(img, w.size)
 }
 
 // tookPictures keeps a batch's pictures and draws again when one is on the
