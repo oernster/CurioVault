@@ -43,8 +43,12 @@ var Version string
 // LicenceAddress is where Licence is published.
 const LicenceAddress = "https://www.gnu.org/licenses/gpl-3.0.html"
 
-// Agent is how the app names itself to the sites it reads: itself, never a
-// person (NFR-PRIV-001).
+// Home is the app's public page, where its maintainer can be reached.
+const Home = "https://github.com/oernster/CurioVault"
+
+// Agent is how the app names itself to the sites it reads: its name, version
+// and public page, as Wikipedia asks, with nothing about whoever is reading
+// (NFR-PRIV-001).
 func Agent() string {
-	return fmt.Sprintf("CurioVault/%s (encyclopaedia for the reMarkable Paper Pro)", strings.TrimSpace(Version))
+	return fmt.Sprintf("CurioVault/%s (%s)", strings.TrimSpace(Version), Home)
 }

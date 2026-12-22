@@ -47,7 +47,8 @@ who likes to come across something worth knowing.
 - **Choose categories** in the corner menu turns each of the three on or off.
 
 It asks for no account and sends nothing but requests for articles and
-pictures, five seconds apart. The first edition takes about two minutes to
+pictures, five seconds apart. Each names the app, its version and this page, as
+Wikipedia asks; bookmarks and history stay on the tablet. The first edition takes about two minutes to
 arrive. It uses no AI: the words are shown as Wikipedia has them.
 
 ## Built with

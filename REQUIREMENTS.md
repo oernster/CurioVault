@@ -118,7 +118,7 @@ scripts in brackets after the title.
 
 | ID | Assumption | Checked by | Confirm by |
 |---|---|---|---|
-| A-1 | Wikipedia accepts a personal reader fetching at the pace in NFR-NET-002 | Maintainer | Confirmed 2026-12-22: its API etiquette sets no limit on reading, asks for requests one after another and for a User-Agent naming the client; one with no way to reach its maintainer may be blocked without notice |
+| A-1 | Wikipedia accepts a personal reader fetching at the pace in NFR-NET-002 | Maintainer | Confirmed 2026-12-22: its API etiquette sets no limit on reading, asks for requests one after another and for a User-Agent naming the client; one with no way to reach its maintainer may be blocked without notice. Decision (2026-12-22): the User-Agent gives the app's GitHub page |
 | A-2 | The sources answer from the tablet as they did from a computer | Maintainer | Confirmed 2026-12-22 on the tablet: eight articles with their pictures |
 
 ## 3. Requirements
@@ -384,7 +384,7 @@ Acceptance: as Inkquirer's last source.
 | NFR-NET-003 | When a source refuses and names a wait of up to a minute, the request is sent again after it, at most twice; any other refusal (HTTP 429, HTTP 503, an answer of the wrong kind) is not retried within 30 minutes, nor within a longer wait the source names | A test counting requests |
 | NFR-PIC-001 | No picture over 8 MiB or 4096 px a side is decoded, the shared module's limits; pictures are asked for at 1280 px wide, else at their own width when that is less | Tests with an oversize body and a forged header |
 | NFR-DATA-001 | Losing power during a save leaves the file as it was before or after it, never part of each | The shared atomic write's test |
-| NFR-PRIV-001 | Nothing leaves the tablet but requests for articles and pictures, naming the app and never a person | Review of every request |
+| NFR-PRIV-001 | Nothing leaves the tablet but requests for articles and pictures, each naming the app, its version and its public page, with nothing about the reader | `TestTheAppNamesItselfAndItsPage`; review of every request |
 | NFR-LOG-001 | Failures go to a log under `/home`, capped as the other apps' is | The shared runtime's test |
 
 Not claimed: that Wikipedia's words are right. The reader names the revision
@@ -471,5 +471,6 @@ The test that fails when the requirement breaks. Paths are under `internal`.
 | NFR-LEGIBLE-001 | review of the size table in `ui/layout` |
 | NFR-START-001 | timed on the tablet, 2026-12-22: 3 seconds of the app's own work before the first page |
 | NFR-NET | `infrastructure/pace`: `TestASilentServerIsGivenUpOn`, `TestRequestsToOneHostArePartedByTheGap`, `TestAShortWaitIsWaitedOut`, `TestARefusalIsLeftAlone` |
+| NFR-PRIV-001 | the root's `TestTheAppNamesItselfAndItsPage` |
 | NFR-PIC-001, NFR-DATA-001, NFR-LOG-001 | the shared module's `picture`, `atomic` and `runtime` tests |
 | 3.4 Topic lists | `infrastructure/topics`: `TestTheListsAreLongAndHoldNoTopicTwice`; `cmd/checktopics`, run by hand |

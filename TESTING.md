@@ -80,6 +80,9 @@ Random given up on, faults beside the loop and in drawing, the ways a run ends.
 `internal/ui/shot`: the README's pictures are the right sizes with their
 credits; titles that do not fill an edition are refused.
 
+The root's own test holds the name the app gives the sites it reads: its name,
+version and public page.
+
 `tests/structural` runs the shared guards over this tree. The guards' own tests
 plant a violation for each.
 
