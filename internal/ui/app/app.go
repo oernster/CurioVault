@@ -21,9 +21,11 @@ import (
 // InternalFault titles the screen that says the app itself failed.
 const InternalFault = "CurioVault hit a problem"
 
-// DateEvery is how often the date is looked at while the front page is
-// showing (FR-010).
-const DateEvery = time.Minute
+// LookEvery is how often the date and a waiting retry are looked at (FR-010,
+// FR-017). Waits stand still while the tablet sleeps and it can sleep again
+// seconds after waking, so this is short and the times themselves are read
+// from the clock.
+const LookEvery = 5 * time.Second
 
 // NoteDelay is how long a random article may take before the screen says it
 // is being fetched, so one already kept opens with no line flashing by.
@@ -73,6 +75,8 @@ type Deps struct {
 	Screen   screens.Screen
 	// After waits; time.After in production.
 	After func(time.Duration) <-chan time.Time
+	// Awake keeps the tablet from sleeping until release is called.
+	Awake func() (release func())
 	Info  screens.Info
 }
 
@@ -106,7 +110,7 @@ func (a *App) Run(ctx context.Context) {
 		a.fetch(ctx, false)
 	}
 	a.draw(ctx)
-	date := a.d.After(DateEvery)
+	look := a.d.After(LookEvery)
 	for {
 		select {
 		case <-ctx.Done():
@@ -115,14 +119,14 @@ func (a *App) Run(ctx context.Context) {
 			return
 		case <-a.d.Screen.Turns():
 			a.draw(ctx)
-		case <-date:
-			date = a.d.After(DateEvery)
+		case <-look:
+			look = a.d.After(LookEvery)
+			if !a.retry.IsZero() && !a.d.Now().Before(a.retry) {
+				a.fetch(ctx, a.due())
+			}
 			if a.turnover(ctx) {
 				a.draw(ctx)
 			}
-		case <-a.retry:
-			a.retry = nil
-			a.fetch(ctx, a.due())
 		case f := <-a.fetched:
 			a.tookFetched(ctx, f)
 		case b := <-a.loaded:

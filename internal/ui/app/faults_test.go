@@ -89,7 +89,7 @@ func TestAFaultIsAScreen(t *testing.T) {
 	r.start()
 	r.sees("message " + InternalFault)
 	r.web.set(func(w *web) { w.boom = false })
-	r.fire(application.RetryAfter)
+	r.pass(application.RetryAfter)
 	r.sees("front Edition 1,", "4 held")
 	if !r.log.says("panic: web bug") {
 		t.Error("the log does not say why")

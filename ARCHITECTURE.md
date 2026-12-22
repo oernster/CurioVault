@@ -85,6 +85,10 @@ the answer of a run since stopped is ignored.
 - **Pictures:** the front page's four are read together and drawn in one go;
   the reader reads the page showing, then the page after it. Pictures no longer
   shown are let go. One that could not be had is tried again on coming back.
+- **Staying awake:** the tablet sleeps within seconds of the last touch, which
+  stops every program on it. Each of these three holds it awake until it ends
+  (the shared `awake`). The date and a waiting retry are looked at every five
+  seconds against the clock, since a timer stands still during sleep.
 - **Random:** any other tap that is answered gives the search up. A line says
   an article is being fetched only when it takes over half a second.
 
@@ -117,7 +121,7 @@ ever removed to save space.
 | `domain/choice` | the categories on and off, the last one staying |
 | `application/story` | the `Pictures` port and an article's view |
 | `infrastructure/webjson`, `markup`, `picture`, `kept`, `atomic`, `jsonkey` | JSON answers, HTML, pictures within limits, kept pictures, whole writes, the settings key |
-| `infrastructure/qtfb`, `runtime`, `genicon` | the screen, the log, the launcher icon |
+| `infrastructure/qtfb`, `runtime`, `awake`, `genicon` | the screen, the log, staying awake while fetching, the launcher icon |
 | `ui/canvas`, `ui/theme` | drawing, the pure hues and the black or white that reads on each |
 | `ui/screens` | the menu, toggles, About, Licence, messages and the paged story that an article is |
 | `testkit`, `archtest` | golden images, the fake screen, the guards |

@@ -4,6 +4,7 @@ import (
 	"context"
 	"image"
 	"slices"
+	"time"
 
 	"remarkablepro-common/application/story"
 	"remarkablepro-common/domain/surface"
@@ -271,7 +272,7 @@ func (a *App) menu(ctx context.Context) (gone bool) {
 		return true
 	case layout.MenuNewEdition:
 		a.places = nil
-		a.byHand, a.stuck, a.retry = true, false, nil
+		a.byHand, a.stuck, a.retry = true, false, time.Time{}
 	case layout.MenuCategories:
 		if a.chooseCategories(ctx) {
 			return true

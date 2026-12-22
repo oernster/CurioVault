@@ -52,7 +52,8 @@ type Pacer struct {
 type host struct {
 	turn chan struct{}
 	// next is when the next request may start; rested when a host that
-	// refused may be asked again.
+	// refused may be asked again, by the clock alone (Round), which goes on
+	// while the tablet sleeps.
 	next, rested time.Time
 }
 
@@ -108,7 +109,7 @@ func (t transport) RoundTrip(req *http.Request) (*http.Response, error) {
 			h.next = t.p.clock.Now().Add(max(wait, t.p.rules.Gap))
 			continue
 		}
-		h.rested = t.p.clock.Now().Add(max(wait, t.p.rules.Rest))
+		h.rested = t.p.clock.Now().Round(0).Add(max(wait, t.p.rules.Rest))
 		return nil, err
 	}
 }

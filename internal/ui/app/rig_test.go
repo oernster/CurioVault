@@ -51,6 +51,7 @@ type rig struct {
 
 	mu    sync.Mutex
 	now   time.Time
+	holds int
 	waits map[time.Duration][]chan time.Time
 }
 
@@ -75,19 +76,25 @@ func (r *rig) after(d time.Duration) <-chan time.Time {
 	return c
 }
 
+// awake counts what holds the tablet awake.
+func (r *rig) awake() func() {
+	r.held(1)
+	return func() { r.held(-1) }
+}
+
+func (r *rig) held(by int) int {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	r.holds += by
+	return r.holds
+}
+
 // forget drops the waits of d asked for so far, so that fire waits for one yet
 // to come.
 func (r *rig) forget(d time.Duration) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	delete(r.waits, d)
-}
-
-// asked reports whether a wait of d is still to end.
-func (r *rig) asked(d time.Duration) bool {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	return len(r.waits[d]) > 0
 }
 
 // fire ends every wait of d the app has asked for, once there is one.
@@ -131,7 +138,7 @@ func (r *rig) start() {
 		New(Deps{Cabinet: cab, Note: note, Stock: stock,
 			Composer: application.Composer{Library: r.lib, Has: func(rune) bool { return true }, Log: r.log},
 			Now:      r.clock, Log: r.log, Painters: Painters{Landscape: painter(layout.Landscape), Portrait: painter(layout.Portrait)},
-			Screen: r.screen, After: r.after}).Run(ctx)
+			Screen: r.screen, After: r.after, Awake: r.awake}).Run(ctx)
 	}()
 	r.t.Cleanup(func() { cancel(); r.stopped() })
 }

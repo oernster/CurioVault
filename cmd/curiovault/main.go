@@ -16,6 +16,7 @@ import (
 	"syscall"
 	"time"
 
+	"remarkablepro-common/infrastructure/awake"
 	"remarkablepro-common/infrastructure/kept"
 	"remarkablepro-common/infrastructure/picture"
 	"remarkablepro-common/infrastructure/qtfb"
@@ -128,6 +129,7 @@ func run() int {
 		},
 		Screen: screen,
 		After:  time.After,
+		Awake:  awake.New(appName, log).Hold,
 		Info:   info,
 	}).Run(ctx)
 	log.Printf("%s stopping", appName)

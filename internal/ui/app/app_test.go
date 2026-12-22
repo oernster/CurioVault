@@ -26,12 +26,12 @@ func (r *rig) menu(button int) {
 	r.tap(geo.Menu[button])
 }
 
-// pass moves the clock on and has the app look at the date.
+// pass moves the clock on and has the app look at the clock.
 func (r *rig) pass(d time.Duration) {
 	r.mu.Lock()
 	r.now = r.now.Add(d)
 	r.mu.Unlock()
-	r.fire(DateEvery)
+	r.fire(LookEvery)
 }
 
 // FR-010, FR-015: a new tablet fetches its first edition; the next one, kept
@@ -75,7 +75,11 @@ func TestANewEditionByHand(t *testing.T) {
 	r.sees("front Edition 2,", ": "+application.NoteFetching)
 	r.sees("front Edition 2,", ": "+application.NoteNoEdition)
 	r.web.set(func(w *web) { w.down = false })
-	r.fire(application.RetryAfter)
+	r.pass(application.RetryAfter - time.Second)
+	if r.lib.Has("instruments 7") {
+		t.Error("tried again too soon")
+	}
+	r.pass(time.Second)
 	r.sees("front Edition 3,")
 }
 
@@ -96,9 +100,38 @@ func TestAnEditionDueWhileARetryWaits(t *testing.T) {
 	r.tap(geo.ChoiceButtons(len(domain.Categories))[len(domain.Categories)])
 	r.sees("front Edition 1, 2 tiles")
 	close(gate)
-	r.eventually("the retry", func() bool { return r.asked(application.RetryAfter) })
+	r.eventually("the failure", func() bool { return r.log.says("next edition:") })
 	r.pass(tomorrow)
 	r.sees("front Edition 1,", application.NoteNoEdition)
+}
+
+// NFR-AWAKE-001: the tablet is held awake while anything is being fetched, no
+// longer: a sleeping one fetches nothing.
+func TestTheTabletIsHeldAwakeWhileFetching(t *testing.T) {
+	t.Parallel()
+	r := newRig(t)
+	gate := make(chan struct{})
+	r.web.held = gate
+	r.start()
+	r.sees("message " + application.FirstTitle)
+	if r.held(0) == 0 {
+		t.Error("asleep while the first edition is fetched")
+	}
+	close(gate)
+	r.sees("front Edition 1,", "4 held")
+	r.eventually("the tablet let go", func() bool { return r.held(0) == 0 })
+	for _, topics := range lists(20) {
+		for _, topic := range topics {
+			r.lib.drop(topic.Title)
+		}
+	}
+	again := make(chan struct{})
+	r.web.set(func(w *web) { w.held = again })
+	r.control(layout.NavRandom)
+	r.eventually("a hold for Random", func() bool { return r.held(0) == 1 })
+	close(again)
+	r.sees("article ")
+	r.eventually("the tablet let go", func() bool { return r.held(0) == 0 })
 }
 
 // FR-018: a first start with no network says so, keeps its menu and tries

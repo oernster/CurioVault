@@ -28,8 +28,8 @@ type fetching struct {
 	// it is waited for; byHand that the reader asked for it; stuck that it
 	// was waited for and could not be fetched (FR-017).
 	first, byHand, stuck bool
-	// retry is when to try again after a failure; nil with none.
-	retry <-chan time.Time
+	// retry is when to try again after a failure; zero with none.
+	retry time.Time
 }
 
 func newFetching() fetching { return fetching{fetched: make(chan fetched)} }
@@ -54,7 +54,7 @@ func (a *App) turnover(ctx context.Context) bool {
 	if a.first {
 		return false
 	}
-	if a.retry != nil {
+	if !a.retry.IsZero() {
 		said := a.stuck
 		a.stuck = true
 		return !said
@@ -71,7 +71,7 @@ func (a *App) fetch(ctx context.Context, first bool) {
 		a.stop()
 	}
 	a.run++
-	a.first, a.retry = first, nil
+	a.first, a.retry = first, time.Time{}
 	cab := a.d.Cabinet
 	run, stock := a.run, a.d.Stock
 	present, next, draft, ready := cab.Present, cab.Next, cab.Draft(), cab.Ready()
@@ -83,7 +83,9 @@ func (a *App) fetch(ctx context.Context, first bool) {
 		case <-ctx.Done():
 		}
 	}
+	release := a.d.Awake()
 	go func() {
+		defer release()
 		defer func() {
 			if p := recover(); p != nil {
 				answer(fetched{problem: fmt.Sprint(p)})
@@ -127,10 +129,11 @@ func (a *App) tookFetched(ctx context.Context, f fetched) {
 	}
 }
 
-// failed has the fetch tried again later.
+// failed has the fetch tried again later. Round leaves only the clock's time,
+// which goes on while the tablet sleeps.
 func (a *App) failed() {
 	a.first, a.stuck = false, a.due()
-	a.retry = a.d.After(application.RetryAfter)
+	a.retry = a.d.Now().Round(0).Add(application.RetryAfter)
 }
 
 // foundRandom is the article Random found.
@@ -159,7 +162,9 @@ func (a *App) findRandom(ctx context.Context) {
 	chosen, lists, present := cab.Chosen(), cab.Lists, cab.Present
 	ctx, a.giveUp = context.WithCancel(ctx)
 	a.patience = a.d.After(NoteDelay)
+	release := a.d.Awake()
 	go func() {
+		defer release()
 		f := foundRandom{run: run}
 		defer func() {
 			if p := recover(); p != nil {

@@ -74,7 +74,7 @@ every label in the real fonts against its place.
 
 `internal/ui/app` runs the real loop on a fake screen that taps, turns and
 closes: each day's edition, reading left alone at midnight, the network gone at
-each point, every way into an article and back, turning, pictures that fail,
+each point, the tablet held awake for as long as something is fetched, every way into an article and back, turning, pictures that fail,
 Random given up on, faults beside the loop and in drawing, the ways a run ends.
 
 `internal/ui/shot`: the README's pictures are the right sizes with their

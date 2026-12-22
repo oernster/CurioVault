@@ -127,12 +127,14 @@ func (a *App) load(ctx context.Context, groups ...[]want) {
 	}
 	ctx, a.stopLoads = context.WithCancel(ctx)
 	if len(todo) > 0 {
-		go a.readAll(ctx, a.loadRun, todo)
+		go a.readAll(ctx, a.loadRun, todo, a.d.Awake())
 	}
 }
 
-// readAll reads each group's pictures at once and answers a group at a time.
-func (a *App) readAll(ctx context.Context, run int, groups [][]want) {
+// readAll reads each group's pictures at once and answers a group at a time,
+// then lets the tablet sleep.
+func (a *App) readAll(ctx context.Context, run int, groups [][]want, release func()) {
+	defer release()
 	for _, g := range groups {
 		got := make([]image.Image, len(g))
 		faults := make([]string, len(g))
