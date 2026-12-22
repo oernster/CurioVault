@@ -69,10 +69,10 @@ func sampleFront() application.Front {
 		entry("Sample device", "Instrument for measuring sample lengths by eye and by hand", "instruments"),
 		entry("Mechanism of the sample wreck", "Ancient geared device found in a sample wreck by divers", "archaeology"),
 		entry("Electroencephalographs", "A word longer than a card is wide", "astronomy"),
-		entry("Sample meter", "Instrument recording how the ground moves", "instruments"),
+		entry("Sample reef", "Reef off a sample coast", "geography"),
 		entry("Sample stone", "Stone bearing one text in three sample scripts, which let the oldest of them be read", "archaeology"),
-		entry("Sample interferometer", "Common configuration for optical interferometry", "instruments"),
-		entry("Sample moon", "Moon", "astronomy"),
+		entry("Sample printing press", "Device for printing sample pages evenly", "inventions"),
+		entry("Sample charter", "Charter", "history"),
 	} {
 		f.Items = append(f.Items, application.Item{Entry: e, Opening: strings.Repeat(words+" ", 3)})
 	}
@@ -92,16 +92,20 @@ func held(p *Painter, missing ...int) []Picture {
 }
 
 // FR-001 to FR-009, FR-017, FR-019: the front page in each layout, inspected
-// against its mock-up; without a lead's and a card's picture; with its
-// pictures on their way, a note and one category.
+// against its mock-up; without a lead's and a card's picture, five
+// categories chosen; with its pictures on their way, a note, a long title and
+// one category.
 func TestTheFrontPageMatchesItsGoldens(t *testing.T) {
 	for name, g := range layouts {
 		p := painterIn(t, g)
 		testkit.Golden(t, "front-"+name, p.Front(sampleFront(), "", held(p)))
-		testkit.Golden(t, "front-"+name+"-bare", p.Front(sampleFront(), "", held(p, 0, 2)))
+		bare := sampleFront()
+		bare.Tiles = domain.Categories[:5]
+		testkit.Golden(t, "front-"+name+"-bare", p.Front(bare, "", held(p, 0, 2)))
 		waiting := sampleFront()
 		waiting.Tiles = domain.Categories[:1]
 		waiting.Items = waiting.Items[:6]
+		waiting.Items[0].Name = "Sample national park of the long and winding name that goes on"
 		pending := make([]Picture, domain.Pictured)
 		for i := range pending {
 			pending[i].Pending = true
@@ -166,7 +170,7 @@ func TestTheSharedScreensMatchTheirGoldens(t *testing.T) {
 		p := painterIn(t, g)
 		testkit.Golden(t, "menu-"+name, p.Menu())
 		testkit.Golden(t, "message-"+name, p.Message("CurioVault needs Wi-Fi", "Sample detail of what is being waited for, long enough to wrap onto a second line of the screen."))
-		testkit.Golden(t, "categories-"+name, p.Toggles(CategoriesTitle, domain.CategoryNames(), []bool{true, false, true}, application.NoteKeepOne))
+		testkit.Golden(t, "categories-"+name, p.Toggles(CategoriesTitle, domain.CategoryNames(), []bool{true, false, true, true, true, false, true, true}, application.NoteKeepOne))
 		if p.Shared().Width != g.Width || p.Geometry().Width != g.Width {
 			t.Errorf("%s: another layout's geometry", name)
 		}
@@ -227,7 +231,11 @@ func TestEveryWordFitsItsPlace(t *testing.T) {
 		}
 		for i, cat := range domain.Categories {
 			r := g.Tile(i, len(domain.Categories))
-			if w := c.TextWidth(cat.Name, layout.ReadPx, true); w+apart > r.Dx()-r.Dy() {
+			w, space := c.TextWidth(cat.Name, layout.ReadPx, true), r.Dx()-r.Dy()
+			if g.Tiles.NameUnder {
+				w, space = c.TextWidth(cat.Name, layout.ReadPx, false), r.Dx()
+			}
+			if w+apart > space {
 				t.Errorf("%s: %q is %d wide in its tile", name, cat.Name, w)
 			}
 		}

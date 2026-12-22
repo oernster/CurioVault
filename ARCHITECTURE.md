@@ -41,7 +41,7 @@ internal/infrastructure/
   library                   the kept articles, a file each, with an index
   memory                    the state file and the settings file
 internal/ui/
-  theme                     the three categories' colours
+  theme                     the categories' colours
   layout                    where everything sits in each layout; the type sizes
   paint                     the front page, a list, an article and the signs; the
                             menu, toggles, About and Licence are the shared screens'
@@ -136,7 +136,7 @@ ever removed to save space.
 | When the next edition is fetched | as soon as one is shown | when its day comes | a new day then needs no network (FR-015) |
 | Order of fetching | the present articles' pictures first | the next edition first | what is on screen is what is read next |
 | Words kept | the article whole, letters the fonts lack included | the words as drawn | a later font can show more |
-| Laying an article out | once for each layout, kept while it is open | at every page | an article runs to 67 pages; laying one out took up to 0.3 seconds on the tablet, drawing a page up to 0.5 |
+| Laying an article out | once for each layout, kept while it is open | at every page | the longest article measured ran to 67 pages; laying one out took up to 0.3 seconds on the tablet, drawing a page up to 0.5 |
 | Storage | everything kept | a limit | the tablet has tens of gigabytes free; an article is small |
 | Pictures from NASA and museums | through Wikimedia Commons | their own services | Commons states each picture's author and licence in one form |
 

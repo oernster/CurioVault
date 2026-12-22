@@ -65,8 +65,10 @@ func TestAnEditionThatCannotBeFilled(t *testing.T) {
 	if _, err := stockOf(w, newShelf(), newAlbum(), &logLines{}).Edition(context.Background(), draft(lists(10))); !errors.Is(err, ErrRefused) || len(w.asked) != 1 {
 		t.Errorf("a refusal: %v after %q", err, w.asked)
 	}
-	if _, err := stockOf(&web{}, newShelf(), newAlbum(), &logLines{}).Edition(context.Background(), draft(lists(2))); !errors.Is(err, ErrTooFew) {
-		t.Errorf("with six topics: %v", err)
+	few := lists(1)
+	delete(few, "instruments")
+	if _, err := stockOf(&web{}, newShelf(), newAlbum(), &logLines{}).Edition(context.Background(), draft(few)); !errors.Is(err, ErrTooFew) {
+		t.Errorf("with seven topics: %v", err)
 	}
 	full := newShelf()
 	full.saveErr = errDown
@@ -142,7 +144,7 @@ func TestRandomGivesAnotherArticle(t *testing.T) {
 	}
 	log.want(t, "instruments 2", "instruments 2")
 	s.Shuffle = func(n int, swap func(i, j int)) { swap(0, n-1) }
-	if got, ok := s.Random(context.Background(), domain.Categories, l, present); !ok || got != "archaeology 3" {
+	if got, ok := s.Random(context.Background(), domain.Categories, l, present); !ok || got != "extremes 3" {
 		t.Errorf("shuffled random gave %q, %v", got, ok)
 	}
 }

@@ -1,7 +1,9 @@
 package app
 
 import (
+	"fmt"
 	"image"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -16,7 +18,7 @@ import (
 const (
 	tomorrow = 24 * time.Hour
 	card     = 0 // the first card, which shows astronomy 1
-	link     = 0 // the first link, which shows astronomy 2
+	link     = 0 // the first link, which shows microscopy 1
 )
 
 func (r *rig) menu(button int) {
@@ -24,6 +26,15 @@ func (r *rig) menu(button int) {
 	r.tap(geo.MenuControl)
 	r.sees("menu")
 	r.tap(geo.Menu[button])
+}
+
+// toggled is the choice of categories with those at off turned off.
+func toggled(off ...int) string {
+	on := make([]bool, len(domain.Categories))
+	for i := range on {
+		on[i] = !slices.Contains(off, i)
+	}
+	return fmt.Sprintf("toggles %v", on)
 }
 
 // pass moves the clock on and has the app look at the clock.
@@ -76,7 +87,7 @@ func TestANewEditionByHand(t *testing.T) {
 	r.sees("front Edition 2,", ": "+application.NoteNoEdition)
 	r.web.set(func(w *web) { w.down = false })
 	r.pass(application.RetryAfter - time.Second)
-	if r.lib.Has("instruments 7") {
+	if r.lib.Has("archaeology 3") {
 		t.Error("tried again too soon")
 	}
 	r.pass(time.Second)
@@ -93,12 +104,12 @@ func TestAnEditionDueWhileARetryWaits(t *testing.T) {
 	r.sees("front Edition 1,", "4 held")
 	r.web.set(func(w *web) { w.held = gate })
 	r.menu(layout.MenuCategories) // a change of categories has it fetched afresh
-	r.sees("toggles [true true true]")
+	r.sees(toggled())
 	r.tap(geo.ChoiceButtons(len(domain.Categories))[0])
-	r.sees("toggles [false true true]")
+	r.sees(toggled(0))
 	r.web.set(func(w *web) { w.down = true })
 	r.tap(geo.ChoiceButtons(len(domain.Categories))[len(domain.Categories)])
-	r.sees("front Edition 1, 2 tiles")
+	r.sees("front Edition 1, 7 tiles")
 	close(gate)
 	r.eventually("the failure", func() bool { return r.log.says("next edition:") })
 	r.pass(tomorrow)
@@ -166,7 +177,7 @@ func TestTheWaysAround(t *testing.T) {
 	r.tap(geo.Reader.StoryBack)
 	r.sees("front Edition 1,")
 	r.tap(geo.Links[link].Box)
-	r.sees("article astronomy 2 0/")
+	r.sees("article microscopy 1 0/")
 	r.control(layout.NavBookmarks)
 	r.sees("list Bookmarks 0, 1 entries")
 	r.control(layout.NavHistory)
@@ -178,7 +189,7 @@ func TestTheWaysAround(t *testing.T) {
 	r.control(layout.NavHome)
 	r.sees("front")
 	r.tap(geo.Tile(1, len(domain.Categories)))
-	r.sees("list Astronomy 0, 6 entries")
+	r.sees("list Astronomy 0, 2 entries")
 	r.tap(geo.Reader.StoryBack)
 	r.sees("front")
 }
@@ -268,19 +279,15 @@ func TestRandom(t *testing.T) {
 	t.Parallel()
 	r := used(t)
 	r.control(layout.NavRandom)
-	r.sees("article instruments 4 0/")
+	r.sees("article instruments 2 0/")
 	r.control(layout.NavHome)
 	r.sees("front")
 
 	for _, topics := range lists(20) {
-		for _, topic := range topics[4:] {
+		for _, topic := range topics[1:] { // all but the front page's
 			r.lib.drop(topic.Title)
 		}
 	}
-	r.lib.drop("instruments 4")
-	r.lib.drop("astronomy 4")
-	r.lib.drop("archaeology 3")
-	r.lib.drop("archaeology 4")
 	gate := make(chan struct{})
 	r.web.set(func(w *web) { w.held = gate })
 	r.forget(NoteDelay)
@@ -302,12 +309,16 @@ func TestChoosingCategories(t *testing.T) {
 	r := used(t)
 	buttons := geo.ChoiceButtons(len(domain.Categories))
 	r.menu(layout.MenuCategories)
-	r.sees("toggles [true true true]")
-	r.tap(buttons[0])
-	r.tap(buttons[1])
-	r.sees("toggles [false false true]")
-	r.tap(buttons[2])
-	r.sees("toggles [false false true]: " + application.NoteKeepOne)
+	r.sees(toggled())
+	last := len(domain.Categories) - 1
+	var off []int
+	for i := range last {
+		r.tap(buttons[i])
+		off = append(off, i)
+	}
+	r.sees(toggled(off...))
+	r.tap(buttons[last])
+	r.sees(toggled(off...) + ": " + application.NoteKeepOne)
 	r.tap(buttons[len(domain.Categories)])
 	r.sees("front Edition 1, 1 tiles, 8 items")
 	r.menu(layout.MenuNewEdition)

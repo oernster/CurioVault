@@ -107,9 +107,20 @@ func (p *Painter) note(c canvas.Canvas, note string, x, y, room int, a canvas.An
 	c.SolidText(line, x, y, layout.ReadPx, canvas.SansBold, theme.Note, a)
 }
 
+// tile draws a category's tile (FR-002): its sign on its colour with its name
+// beside it, else under it.
 func (p *Painter) tile(c canvas.Canvas, cat domain.Category, r image.Rectangle) {
-	const nameDrop = 19
+	const (
+		nameDrop  = 19 // from the middle of a tile to the baseline of a name
+		nameStrip = 60 // the height a name under its sign takes
+		nameRise  = 14
+	)
 	c.Panel(r, 0, layout.Thin, nil, theme.Black)
+	if p.g.Tiles.NameUnder {
+		categorySign(c, cat.Key, image.Rect(r.Min.X, r.Min.Y, r.Max.X, r.Max.Y-nameStrip))
+		c.Text(cat.Name, r.Min.X+r.Dx()/2, r.Max.Y-nameRise, layout.ReadPx, false, theme.Black, canvas.Middle)
+		return
+	}
 	side := r.Dy()
 	categorySign(c, cat.Key, image.Rect(r.Min.X, r.Min.Y, r.Min.X+side, r.Max.Y))
 	c.Text(cat.Name, r.Min.X+side+(r.Dx()-side)/2, r.Min.Y+side/2+nameDrop, layout.ReadPx, true, theme.Black, canvas.Middle)
@@ -138,23 +149,20 @@ func lines(c canvas.Canvas, s string, x, y, step, width, last, px int, st canvas
 	return y
 }
 
-// lead draws the lead (FR-004); with no picture its words start at the
-// picture's top and the opening takes the space.
+// lead draws the lead (FR-004); with no picture its words take the space.
 func (p *Painter) lead(c canvas.Canvas, it application.Item, pic Picture) {
-	g := p.g.Lead
-	up := 0
+	g := p.g.Lead.Bare
 	if pic.shown() {
-		picture(c, pic, g.Picture)
-	} else {
-		up = g.Bare
+		picture(c, pic, p.g.Lead.Picture)
+		g = p.g.Lead.Words
 	}
-	x, right := g.Picture.Min.X, g.Picture.Max.X
-	categorySign(c, it.Topic.Category, g.Sign.Sub(image.Pt(0, up)))
-	name := text.FitWords(it.Name, c.StyledFits(right-g.TitleX, layout.LeadPx, canvas.SerifBold))
-	c.StyledText(name, g.TitleX, g.TitleY-up, layout.LeadPx, canvas.SerifBold, theme.Black, canvas.Start)
-	short := text.FitWords(it.Short, c.StyledFits(right-x, layout.ReadPx, canvas.SerifItalic))
-	c.StyledText(short, x, g.ShortY-up, layout.ReadPx, canvas.SerifItalic, theme.Black, canvas.Start)
-	lines(c, it.Opening, x, g.OpeningY-up, layout.LeadStep, right-x, g.LastY, layout.ReadPx, canvas.Sans)
+	categorySign(c, it.Topic.Category, g.Sign)
+	last := func(y, step, most int) int { return y + (most-1)*step }
+	y := lines(c, it.Name, g.TitleX, g.TitleY, layout.LeadTitleStep, g.Right-g.TitleX, last(g.TitleY, layout.LeadTitleStep, g.TitleLines), layout.LeadPx, canvas.SerifBold)
+	y += layout.ShortDrop - layout.LeadTitleStep
+	y = lines(c, it.Short, g.X, y, layout.LeadShortStep, g.Right-g.X, last(y, layout.LeadShortStep, g.ShortLines), layout.ReadPx, canvas.SerifItalic)
+	y += layout.OpeningDrop - layout.LeadShortStep
+	lines(c, it.Opening, g.X, y, layout.LeadStep, g.Right-g.X, g.LastY, layout.ReadPx, canvas.Sans)
 }
 
 // card draws a card (FR-005): its title in at most two lines, then its short

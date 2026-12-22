@@ -58,7 +58,7 @@ func deps(s source, titles ...string) Deps {
 		Now: time.Date(2026, time.December, 22, 9, 0, 0, 0, time.UTC), About: screens.About{}, Emblems: paint.Emblems{}}
 }
 
-var eight = []string{"instruments 2", "instruments 1", "instruments 3", "astronomy 1", "astronomy 2", "astronomy 3", "archaeology 1", "archaeology 2"}
+var eight = []string{"instruments 2", "astronomy 1", "archaeology 1", "geography 1", "microscopy 1", "inventions 1", "history 1", "extremes 1"}
 
 // The three pictures the README uses, each the size of its layout, with the
 // credits of the four pictures shown, the lead's first.

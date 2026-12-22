@@ -9,7 +9,8 @@ import (
 )
 
 // Portrait is the front page of PORTRAIT-MOCKUP.svg, 1620 by 2160: the lead
-// across the page, the cards side by side under it, then the links.
+// across the page with its words beside its picture, the cards side by side
+// under it, then the links.
 var Portrait = portrait()
 
 func portrait() Geometry {
@@ -28,10 +29,14 @@ func portrait() Geometry {
 		navY       = 2040
 		barTop     = 1904
 		creditY    = 2144
-		leadHeight = 470
+		tileHeight = 144
+		leadTop    = 624
+		leadPic    = 750
+		leadHeight = 612
 	)
 	g := base(surface.Portrait, navY, barTop)
-	g.lead(g.Right-Margin, leadHeight, cardsRule)
+	g.tiles(tileHeight, true)
+	g.leadBeside(leadTop, leadPic, leadHeight, cardsRule)
 	for i := range domain.Cards {
 		x := Margin + i*(cardWidth+cardGap)
 		g.Cards = append(g.Cards, Card{
@@ -52,18 +57,20 @@ var Landscape = landscape()
 
 func landscape() Geometry {
 	const (
+		tileHeight = 84
+		leadTop    = 500
 		leadWidth  = 1230
-		leadHeight = 440
+		leadHeight = 364
 		column     = 1300 // the cards' left edge
 		columnRule = column - 15
 		columnFoot = 1210
-		slot       = 265 // from one card to the next
-		slotGap    = 25
-		ruleRise   = 13
+		slot       = 238 // from one card to the next
+		slotGap    = 24
+		ruleRise   = 12
 		picWidth   = 230
 		picGap     = 20
-		titleDrop  = 50
-		lastDrop   = 240
+		titleDrop  = 48
+		lastDrop   = 206
 		linksRule  = 1226
 		linkFirst  = 1286
 		linkStep   = 62 // the last line's foot stays above the controls' rule
@@ -72,7 +79,8 @@ func landscape() Geometry {
 		creditY    = 1606
 	)
 	g := base(surface.Landscape, navY, barTop)
-	g.lead(leadWidth, leadHeight, columnFoot)
+	g.tiles(tileHeight, false)
+	g.leadUnder(leadTop, leadWidth, leadHeight, columnFoot)
 	g.Rules = []Rule{{image.Pt(columnRule, leadTop), image.Pt(columnRule, columnFoot), Thin}, across(linksRule, Thick, g.Right)}
 	for i := range domain.Cards {
 		y := leadTop + i*slot

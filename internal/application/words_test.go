@@ -25,7 +25,7 @@ func TestTheFrontPageIsWorded(t *testing.T) {
 	log := &logLines{}
 	f := composer(newShelf(lead, sample(l["astronomy"][1])), log).Front(
 		domain.Edition{Number: 14, Topics: []domain.Topic{l["astronomy"][0], {Title: "Lost"}, l["astronomy"][1]}}, domain.Categories, day)
-	if f.Date != "Tuesday 22 December 2026" || f.Edition != "Edition 14" || len(f.Tiles) != 3 {
+	if f.Date != "Tuesday 22 December 2026" || f.Edition != "Edition 14" || len(f.Tiles) != len(domain.Categories) {
 		t.Errorf("masthead %q, %q, %d tiles", f.Date, f.Edition, len(f.Tiles))
 	}
 	if len(f.Items) != 2 || f.Items[0].Name != "Crab Nebula" || f.Items[0].Opening != "The Crab Nebula is a remnant." || !f.Items[0].Picture.Usable() {

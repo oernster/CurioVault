@@ -43,7 +43,7 @@ func TestAPreparedEditionIsShownAndRemembered(t *testing.T) {
 	}
 	cab.Advance(day)
 	again := opened(t, m, c, log)
-	if again.Present.Number != 1 || again.Present.Date != "2026-12-22" || again.Ready() || len(again.Decks["astronomy"].Seen) != 3 {
+	if again.Present.Number != 1 || again.Present.Date != "2026-12-22" || again.Ready() || len(again.Decks["astronomy"].Seen) != 1 {
 		t.Errorf("after a restart %+v, seen %q", again.Present, again.Decks["astronomy"].Seen)
 	}
 	log.want(t)
@@ -57,13 +57,19 @@ func TestTheChoiceOfCategories(t *testing.T) {
 	cab := opened(t, m, c, log)
 	p := prepared(t, cab)
 	cab.Prepare(p)
-	if note := cab.Toggle(1); note != "" || !slices.Equal(c.off, []string{"Astronomy"}) || !slices.Equal(cab.On(), []bool{true, false, true}) {
+	if note := cab.Toggle(1); note != "" || !slices.Equal(c.off, []string{"Astronomy"}) || cab.On()[1] || !cab.On()[0] {
 		t.Errorf("turning astronomy off: %q, saved %q", note, c.off)
 	}
 	if cab.Ready() || cab.Prepare(p) {
 		t.Error("an edition made for the old choice still counts")
 	}
-	if len(cab.Chosen()) != 2 || cab.Toggle(0) != "" || cab.Toggle(2) != NoteKeepOne {
+	last := len(domain.Categories) - 1
+	for i := range last {
+		if cab.On()[i] {
+			cab.Toggle(i)
+		}
+	}
+	if len(cab.Chosen()) != 1 || cab.Toggle(last) != NoteKeepOne || !cab.On()[last] {
 		t.Error("the last category did not stay")
 	}
 	c.saveErr = errDown
@@ -100,10 +106,10 @@ func TestBookmarksAndHistory(t *testing.T) {
 func TestWhatCannotBeReadIsSaid(t *testing.T) {
 	t.Parallel()
 	log := &logLines{}
-	if cab, note := Open(&memory{}, &choices{readErr: errDown}, lists(1), still, log); note != NoteSettings || len(cab.Chosen()) != 3 {
+	if cab, note := Open(&memory{}, &choices{readErr: errDown}, lists(1), still, log); note != NoteSettings || len(cab.Chosen()) != len(domain.Categories) {
 		t.Errorf("settings unread: %q", note)
 	}
-	if cab, note := Open(&memory{readErr: errDown}, &choices{}, lists(1), still, log); note != NoteUnread || len(cab.Decks) != 3 {
+	if cab, note := Open(&memory{readErr: errDown}, &choices{}, lists(1), still, log); note != NoteUnread || len(cab.Decks) != len(domain.Categories) {
 		t.Errorf("state unread: %q", note)
 	}
 	log.want(t, "settings", "state")

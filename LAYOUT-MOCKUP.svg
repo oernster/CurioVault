@@ -9,64 +9,65 @@
 <text x="40" y="266" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Tuesday 22 December 2026</text>
 <text x="2120" y="266" font-size="52" text-anchor="end" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Edition 14</text>
 <line x1="40" y1="286" x2="2120" y2="286" stroke="#000" stroke-width="3"/>
-<rect x="40" y="304" width="680" height="100" fill="#fff" stroke="#000" stroke-width="2"/>
-<rect x="40" y="304" width="100" height="100" fill="#ff8000" stroke="#000" stroke-width="2"/>
-<g transform="translate(90.0 354.0) scale(1.0)" stroke="#000" fill="none" stroke-width="7" stroke-linecap="round"><circle r="32"/><line x1="-23" y1="23" x2="23" y2="-23"/><line x1="-32" y1="0" x2="32" y2="0" stroke-width="4"/><circle r="6" fill="#000"/></g>
-<text x="430" y="373" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Instruments</text>
-<rect x="740" y="304" width="680" height="100" fill="#fff" stroke="#000" stroke-width="2"/>
-<rect x="740" y="304" width="100" height="100" fill="#0000ff" stroke="#000" stroke-width="2"/>
-<g transform="translate(790.0 354.0) scale(1.0)" stroke="#fff" fill="none" stroke-width="7" stroke-linecap="round"><circle r="20" fill="#fff"/><ellipse rx="40" ry="12" transform="rotate(-22)"/></g>
-<text x="1130" y="373" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Astronomy</text>
-<rect x="1440" y="304" width="680" height="100" fill="#fff" stroke="#000" stroke-width="2"/>
-<rect x="1440" y="304" width="100" height="100" fill="#ffff00" stroke="#000" stroke-width="2"/>
-<g transform="translate(1490.0 354.0) scale(1.0)" stroke="#000" fill="none" stroke-width="7" stroke-linecap="round"><path d="M-32 -30H32M-26 -20H26M-16 -14V20M0 -14V20M16 -14V20M-26 26H26M-34 35H34"/></g>
-<text x="1830" y="373" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Archaeology</text>
-<rect x="40" y="424" width="1230" height="440" fill="#b8b8b8" stroke="#000" stroke-width="2"/>
-<text x="655" y="658" font-size="40" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Picture</text>
-<rect x="40" y="884" width="66" height="66" fill="#0000ff" stroke="#000" stroke-width="2"/>
-<g transform="translate(73.0 917.0) scale(0.66)" stroke="#fff" fill="none" stroke-width="7" stroke-linecap="round"><circle r="20" fill="#fff"/><ellipse rx="40" ry="12" transform="rotate(-22)"/></g>
-<text x="126" y="940" font-size="68" text-anchor="start" fill="#000" style="font-family:'DejaVu Serif',Georgia,serif;font-weight:bold">Crab Nebula</text>
-<text x="40" y="1006" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Serif',Georgia,serif;font-style:italic">Supernova remnant in the constellation…</text>
-<text x="40" y="1072" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">The Crab Nebula is a supernova remnant and</text>
-<text x="40" y="1134" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">pulsar wind nebula in the constellation of</text>
-<text x="40" y="1196" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Taurus. The common name comes from a…</text>
-<line x1="1285" y1="424" x2="1285" y2="1210" stroke="#000" stroke-width="2"/>
-<rect x="1890" y="424" width="230" height="240" fill="#b8b8b8" stroke="#000" stroke-width="2"/>
-<text x="2005" y="558" font-size="40" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Picture</text>
-<text x="1300" y="474" font-size="56" text-anchor="start" fill="#000" style="font-family:'DejaVu Serif',Georgia,serif;font-weight:bold">Astrolabe</text>
-<text x="1300" y="536" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Astronomical</text>
-<text x="1300" y="596" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">instrument</text>
-<rect x="1890" y="689" width="230" height="240" fill="#b8b8b8" stroke="#000" stroke-width="2"/>
-<text x="2005" y="823" font-size="40" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Picture</text>
-<text x="1300" y="739" font-size="56" text-anchor="start" fill="#000" style="font-family:'DejaVu Serif',Georgia,serif;font-weight:bold">Antikythera</text>
-<text x="1300" y="803" font-size="56" text-anchor="start" fill="#000" style="font-family:'DejaVu Serif',Georgia,serif;font-weight:bold">mechanism</text>
-<text x="1300" y="865" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Ancient Greek</text>
-<text x="1300" y="925" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">analogue…</text>
-<line x1="1300" y1="676" x2="2120" y2="676" stroke="#000" stroke-width="2"/>
-<rect x="1890" y="954" width="230" height="240" fill="#b8b8b8" stroke="#000" stroke-width="2"/>
-<text x="2005" y="1088" font-size="40" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Picture</text>
-<text x="1300" y="1004" font-size="56" text-anchor="start" fill="#000" style="font-family:'DejaVu Serif',Georgia,serif;font-weight:bold">Andromeda</text>
-<text x="1300" y="1068" font-size="56" text-anchor="start" fill="#000" style="font-family:'DejaVu Serif',Georgia,serif;font-weight:bold">Galaxy</text>
-<text x="1300" y="1130" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Barred spiral galaxy</text>
-<text x="1300" y="1190" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">in the Local Group</text>
-<line x1="1300" y1="941" x2="2120" y2="941" stroke="#000" stroke-width="2"/>
+<rect x="40.0" y="304" width="511.0" height="84" fill="#fff" stroke="#000" stroke-width="2"/>
+<rect x="40.0" y="304" width="84" height="84" fill="#ff8000" stroke="#000" stroke-width="2"/><g transform="translate(82.0 346.0) scale(0.84)" stroke="#000" fill="none" stroke-width="7" stroke-linecap="round"><circle r="32"/><path d="M-23 23L23 -23"/><path d="M-32 0H32" stroke-width="4"/><circle r="6" fill="#000"/></g>
+<text x="337.5" y="365.0" font-size="52" text-anchor="middle" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Instruments</text>
+<rect x="563.0" y="304" width="511.0" height="84" fill="#fff" stroke="#000" stroke-width="2"/>
+<rect x="563.0" y="304" width="84" height="84" fill="#0000ff" stroke="#000" stroke-width="2"/><g transform="translate(605.0 346.0) scale(0.84)" stroke="#fff" fill="none" stroke-width="7" stroke-linecap="round"><circle r="20" fill="#fff"/><ellipse rx="40" ry="12" transform="rotate(-22)"/></g>
+<text x="860.5" y="365.0" font-size="52" text-anchor="middle" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Astronomy</text>
+<rect x="1086.0" y="304" width="511.0" height="84" fill="#fff" stroke="#000" stroke-width="2"/>
+<rect x="1086.0" y="304" width="84" height="84" fill="#ffff00" stroke="#000" stroke-width="2"/><g transform="translate(1128.0 346.0) scale(0.84)" stroke="#000" fill="none" stroke-width="7" stroke-linecap="round"><path d="M-32 -30H32M-26 -20H26M-16 -14V20M0 -14V20M16 -14V20M-26 26H26M-34 35H34"/></g>
+<text x="1383.5" y="365.0" font-size="52" text-anchor="middle" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Archaeology</text>
+<rect x="1609.0" y="304" width="511.0" height="84" fill="#fff" stroke="#000" stroke-width="2"/>
+<rect x="1609.0" y="304" width="84" height="84" fill="#00ff00" stroke="#000" stroke-width="2"/><g transform="translate(1651.0 346.0) scale(0.84)" stroke="#000" fill="none" stroke-width="7" stroke-linecap="round"><path d="M-38 28L-10 -26L6 4L14 -8L38 28Z" stroke-linejoin="round"/><path d="M-19 -8L-10 -2L-1 -8"/></g>
+<text x="1906.5" y="365.0" font-size="52" text-anchor="middle" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Geography</text>
+<rect x="40.0" y="400" width="511.0" height="84" fill="#fff" stroke="#000" stroke-width="2"/>
+<rect x="40.0" y="400" width="84" height="84" fill="#8000ff" stroke="#000" stroke-width="2"/><g transform="translate(82.0 442.0) scale(0.84)" stroke="#fff" fill="none" stroke-width="7" stroke-linecap="round"><path d="M-12 -34L6 0" stroke-width="15" stroke-linecap="butt"/><path d="M4 -22C34 -14 34 24 4 30M-28 34H28M-22 12H8"/></g>
+<text x="337.5" y="461.0" font-size="52" text-anchor="middle" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Microscopy</text>
+<rect x="563.0" y="400" width="511.0" height="84" fill="#fff" stroke="#000" stroke-width="2"/>
+<rect x="563.0" y="400" width="84" height="84" fill="#00ffff" stroke="#000" stroke-width="2"/><g transform="translate(605.0 442.0) scale(0.84)" stroke="#000" fill="none" stroke-width="7" stroke-linecap="round"><circle r="21"/><circle r="5" fill="#000"/><path d="M0 -26V-37" transform="rotate(0)" stroke-width="11" stroke-linecap="butt"/><path d="M0 -26V-37" transform="rotate(45)" stroke-width="11" stroke-linecap="butt"/><path d="M0 -26V-37" transform="rotate(90)" stroke-width="11" stroke-linecap="butt"/><path d="M0 -26V-37" transform="rotate(135)" stroke-width="11" stroke-linecap="butt"/><path d="M0 -26V-37" transform="rotate(180)" stroke-width="11" stroke-linecap="butt"/><path d="M0 -26V-37" transform="rotate(225)" stroke-width="11" stroke-linecap="butt"/><path d="M0 -26V-37" transform="rotate(270)" stroke-width="11" stroke-linecap="butt"/><path d="M0 -26V-37" transform="rotate(315)" stroke-width="11" stroke-linecap="butt"/></g>
+<text x="860.5" y="461.0" font-size="52" text-anchor="middle" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Inventions</text>
+<rect x="1086.0" y="400" width="511.0" height="84" fill="#fff" stroke="#000" stroke-width="2"/>
+<rect x="1086.0" y="400" width="84" height="84" fill="#000" stroke="#000" stroke-width="2"/><g transform="translate(1128.0 442.0) scale(0.84)" stroke="#fff" fill="none" stroke-width="7" stroke-linecap="round"><path d="M-26 -34H26M-26 34H26"/><path d="M-19 -32C-19 -8 -4 -8 -4 0C-4 8 -19 8 -19 32M19 -32C19 -8 4 -8 4 0C4 8 19 8 19 32"/><path d="M-12 30L0 14L12 30Z" fill="#fff" stroke-width="2"/></g>
+<text x="1383.5" y="461.0" font-size="52" text-anchor="middle" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">History</text>
+<rect x="1609.0" y="400" width="511.0" height="84" fill="#fff" stroke="#000" stroke-width="2"/>
+<rect x="1609.0" y="400" width="84" height="84" fill="#ff0000" stroke="#000" stroke-width="2"/><g transform="translate(1651.0 442.0) scale(0.84)" stroke="#000" fill="none" stroke-width="7" stroke-linecap="round"><path d="M8 -38L-20 6H-2L-8 38L20 -8H2Z" fill="#000" stroke-width="3" stroke-linejoin="round"/></g>
+<text x="1906.5" y="461.0" font-size="52" text-anchor="middle" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Extremes</text>
+<rect x="40" y="500" width="1230" height="364" fill="#b8b8b8" stroke="#000" stroke-width="2"/><text x="655" y="696" font-size="40" text-anchor="middle" style="font-family:'DejaVu Sans',Verdana,sans-serif">Picture</text>
+<rect x="40" y="884" width="66" height="66" fill="#0000ff" stroke="#000" stroke-width="2"/><g transform="translate(73.0 917.0) scale(0.66)" stroke="#fff" fill="none" stroke-width="7" stroke-linecap="round"><circle r="20" fill="#fff"/><ellipse rx="40" ry="12" transform="rotate(-22)"/></g>
+<text x="126" y="942" font-size="68" text-anchor="start" style="font-family:'DejaVu Serif',Georgia,serif;font-weight:bold">Crab Nebula</text>
+<text x="40" y="1008" font-size="52" text-anchor="start" style="font-family:'DejaVu Serif',Georgia,serif;font-style:italic">Supernova remnant in the constellation…</text>
+<text x="40" y="1074" font-size="52" text-anchor="start" style="font-family:'DejaVu Sans',Verdana,sans-serif">The Crab Nebula is a supernova remnant and</text>
+<text x="40" y="1136" font-size="52" text-anchor="start" style="font-family:'DejaVu Sans',Verdana,sans-serif">pulsar wind nebula in the constellation of</text>
+<text x="40" y="1198" font-size="52" text-anchor="start" style="font-family:'DejaVu Sans',Verdana,sans-serif">Taurus. The common name comes from a…</text>
+<line x1="1285" y1="500" x2="1285" y2="1210" stroke="#000" stroke-width="2"/>
+<rect x="1890" y="500" width="230" height="214" fill="#b8b8b8" stroke="#000" stroke-width="2"/><text x="2005" y="621" font-size="40" text-anchor="middle" style="font-family:'DejaVu Sans',Verdana,sans-serif">Picture</text>
+<text x="1300" y="548" font-size="56" text-anchor="start" style="font-family:'DejaVu Serif',Georgia,serif;font-weight:bold">Antikythera</text>
+<text x="1300" y="612" font-size="56" text-anchor="start" style="font-family:'DejaVu Serif',Georgia,serif;font-weight:bold">mechanism</text>
+<text x="1300" y="674" font-size="52" text-anchor="start" style="font-family:'DejaVu Sans',Verdana,sans-serif">Ancient Greek…</text>
+<line x1="1300" y1="726" x2="2120" y2="726" stroke="#000" stroke-width="2"/>
+<rect x="1890" y="738" width="230" height="214" fill="#b8b8b8" stroke="#000" stroke-width="2"/><text x="2005" y="859" font-size="40" text-anchor="middle" style="font-family:'DejaVu Sans',Verdana,sans-serif">Picture</text>
+<text x="1300" y="786" font-size="56" text-anchor="start" style="font-family:'DejaVu Serif',Georgia,serif;font-weight:bold">Giant's Causeway</text>
+<text x="1300" y="848" font-size="52" text-anchor="start" style="font-family:'DejaVu Sans',Verdana,sans-serif">Basalt columns in</text>
+<text x="1300" y="908" font-size="52" text-anchor="start" style="font-family:'DejaVu Sans',Verdana,sans-serif">Northern Ireland</text>
+<line x1="1300" y1="964" x2="2120" y2="964" stroke="#000" stroke-width="2"/>
+<rect x="1890" y="976" width="230" height="214" fill="#b8b8b8" stroke="#000" stroke-width="2"/><text x="2005" y="1097" font-size="40" text-anchor="middle" style="font-family:'DejaVu Sans',Verdana,sans-serif">Picture</text>
+<text x="1300" y="1024" font-size="56" text-anchor="start" style="font-family:'DejaVu Serif',Georgia,serif;font-weight:bold">Tardigrade</text>
+<text x="1300" y="1086" font-size="52" text-anchor="start" style="font-family:'DejaVu Sans',Verdana,sans-serif">Phylum of</text>
+<text x="1300" y="1146" font-size="52" text-anchor="start" style="font-family:'DejaVu Sans',Verdana,sans-serif">microscopic animals</text>
 <line x1="40" y1="1226" x2="2120" y2="1226" stroke="#000" stroke-width="3"/>
-<rect x="40" y="1244" width="50" height="50" fill="#ff8000" stroke="#000" stroke-width="2"/>
-<g transform="translate(65.0 1269.0) scale(0.5)" stroke="#000" fill="none" stroke-width="7" stroke-linecap="round"><circle r="32"/><line x1="-23" y1="23" x2="23" y2="-23"/><line x1="-32" y1="0" x2="32" y2="0" stroke-width="4"/><circle r="6" fill="#000"/></g>
-<text x="110" y="1286" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Serif',Georgia,serif;font-weight:bold">Seismometer</text>
-<text x="516" y="1286" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Instrument that records seismic waves by measuring…</text>
-<rect x="40" y="1306" width="50" height="50" fill="#ffff00" stroke="#000" stroke-width="2"/>
-<g transform="translate(65.0 1331.0) scale(0.5)" stroke="#000" fill="none" stroke-width="7" stroke-linecap="round"><path d="M-32 -30H32M-26 -20H26M-16 -14V20M0 -14V20M16 -14V20M-26 26H26M-34 35H34"/></g>
-<text x="110" y="1348" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Serif',Georgia,serif;font-weight:bold">Rosetta Stone</text>
-<text x="542" y="1348" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Egyptian stele with three versions of a 196 BC decree</text>
-<rect x="40" y="1368" width="50" height="50" fill="#ff8000" stroke="#000" stroke-width="2"/>
-<g transform="translate(65.0 1393.0) scale(0.5)" stroke="#000" fill="none" stroke-width="7" stroke-linecap="round"><circle r="32"/><line x1="-23" y1="23" x2="23" y2="-23"/><line x1="-32" y1="0" x2="32" y2="0" stroke-width="4"/><circle r="6" fill="#000"/></g>
-<text x="110" y="1410" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Serif',Georgia,serif;font-weight:bold">Michelson interferometer</text>
-<text x="886" y="1410" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Common configuration for optical…</text>
-<rect x="40" y="1430" width="50" height="50" fill="#0000ff" stroke="#000" stroke-width="2"/>
-<g transform="translate(65.0 1455.0) scale(0.5)" stroke="#fff" fill="none" stroke-width="7" stroke-linecap="round"><circle r="20" fill="#fff"/><ellipse rx="40" ry="12" transform="rotate(-22)"/></g>
-<text x="110" y="1472" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Serif',Georgia,serif;font-weight:bold">Europa (moon)</text>
-<text x="575" y="1472" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Smallest Galilean moon of Jupiter</text>
+<rect x="40" y="1244" width="50" height="50" fill="#ffff00" stroke="#000" stroke-width="2"/><g transform="translate(65.0 1269.0) scale(0.5)" stroke="#000" fill="none" stroke-width="7" stroke-linecap="round"><path d="M-32 -30H32M-26 -20H26M-16 -14V20M0 -14V20M16 -14V20M-26 26H26M-34 35H34"/></g>
+<text x="110" y="1286" font-size="52" text-anchor="start" style="font-family:'DejaVu Serif',Georgia,serif;font-weight:bold">Rosetta Stone</text>
+<text x="544.0" y="1286" font-size="52" text-anchor="start" style="font-family:'DejaVu Sans',Verdana,sans-serif">Egyptian stele with three versions of a decree</text>
+<rect x="40" y="1306" width="50" height="50" fill="#00ffff" stroke="#000" stroke-width="2"/><g transform="translate(65.0 1331.0) scale(0.5)" stroke="#000" fill="none" stroke-width="7" stroke-linecap="round"><circle r="21"/><circle r="5" fill="#000"/><path d="M0 -26V-37" transform="rotate(0)" stroke-width="11" stroke-linecap="butt"/><path d="M0 -26V-37" transform="rotate(45)" stroke-width="11" stroke-linecap="butt"/><path d="M0 -26V-37" transform="rotate(90)" stroke-width="11" stroke-linecap="butt"/><path d="M0 -26V-37" transform="rotate(135)" stroke-width="11" stroke-linecap="butt"/><path d="M0 -26V-37" transform="rotate(180)" stroke-width="11" stroke-linecap="butt"/><path d="M0 -26V-37" transform="rotate(225)" stroke-width="11" stroke-linecap="butt"/><path d="M0 -26V-37" transform="rotate(270)" stroke-width="11" stroke-linecap="butt"/><path d="M0 -26V-37" transform="rotate(315)" stroke-width="11" stroke-linecap="butt"/></g>
+<text x="110" y="1348" font-size="52" text-anchor="start" style="font-family:'DejaVu Serif',Georgia,serif;font-weight:bold">Printing press</text>
+<text x="550.0" y="1348" font-size="52" text-anchor="start" style="font-family:'DejaVu Sans',Verdana,sans-serif">Device for printing ink evenly onto paper</text>
+<rect x="40" y="1368" width="50" height="50" fill="#000" stroke="#000" stroke-width="2"/><g transform="translate(65.0 1393.0) scale(0.5)" stroke="#fff" fill="none" stroke-width="7" stroke-linecap="round"><path d="M-26 -34H26M-26 34H26"/><path d="M-19 -32C-19 -8 -4 -8 -4 0C-4 8 -19 8 -19 32M19 -32C19 -8 4 -8 4 0C4 8 19 8 19 32"/><path d="M-12 30L0 14L12 30Z" fill="#fff" stroke-width="2"/></g>
+<text x="110" y="1410" font-size="52" text-anchor="start" style="font-family:'DejaVu Serif',Georgia,serif;font-weight:bold">Magna Carta</text>
+<text x="514.0" y="1410" font-size="52" text-anchor="start" style="font-family:'DejaVu Sans',Verdana,sans-serif">English charter of freedoms</text>
+<rect x="40" y="1430" width="50" height="50" fill="#ff0000" stroke="#000" stroke-width="2"/><g transform="translate(65.0 1455.0) scale(0.5)" stroke="#000" fill="none" stroke-width="7" stroke-linecap="round"><path d="M8 -38L-20 6H-2L-8 38L20 -8H2Z" fill="#000" stroke-width="3" stroke-linejoin="round"/></g>
+<text x="110" y="1472" font-size="52" text-anchor="start" style="font-family:'DejaVu Serif',Georgia,serif;font-weight:bold">Mariana Trench</text>
+<text x="605.9375" y="1472" font-size="52" text-anchor="start" style="font-family:'DejaVu Sans',Verdana,sans-serif">Deepest oceanic trench on Earth</text>
 <line x1="40" y1="1500" x2="2120" y2="1500" stroke="#000" stroke-width="2"/>
 <g transform="translate(68 1542)" stroke="#000" stroke-width="5" fill="none"><path d="M-26 2L0 -24L26 2V28H8V8H-8V28H-26Z" fill="#000"/></g>
 <text x="110" y="1561" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Home</text>

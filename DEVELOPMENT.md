@@ -123,7 +123,7 @@ any. It asks at half the app's own pace.
 ## The README pictures
 
 ```powershell
-go run ./cmd/screenshot -out docs -titles "Coronagraph|Voltaic pile|Bunsen burner|Orion Nebula|Messier 13|Solar prominence|Mask of Tutankhamun|Nefertiti Bust"
+go run ./cmd/screenshot -out docs -titles "Astrolabe|Orion Nebula|Mask of Tutankhamun|Giant's Causeway|Diatom|Printing press|Magna Carta|Lockheed SR-71 Blackbird"
 ```
 
 It fetches the eight topics named, draws both front pages and the lead article,

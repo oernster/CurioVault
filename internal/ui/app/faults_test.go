@@ -25,7 +25,7 @@ func TestWhatIsNotKeptIsSaid(t *testing.T) {
 	r.sees("article instruments 1 0/", "marked true: "+application.NoteNotSaved)
 	r.lib.drop("astronomy 1")
 	r.tap(geo.Reader.StoryBack)
-	r.sees("front Edition 1, 3 tiles, 7 items")
+	r.sees("front Edition 1, 8 tiles, 7 items")
 }
 
 // FR-019: a front picture that could not be had leaves its article without
@@ -65,7 +65,7 @@ func TestBackToAnArticleGone(t *testing.T) {
 	r.tap(geo.Lead.Box)
 	r.sees("article instruments 1 0/")
 	r.control(layout.NavRandom)
-	r.sees("article instruments 4 0/")
+	r.sees("article instruments 2 0/")
 	r.lib.drop("instruments 1")
 	r.tap(geo.Reader.StoryBack)
 	r.sees("front Edition 1,", application.NoteNoArticle)

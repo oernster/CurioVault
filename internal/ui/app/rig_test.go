@@ -174,6 +174,6 @@ func used(t *testing.T) *rig {
 	r.start()
 	r.sees("message " + application.FirstTitle)
 	r.sees("front Edition 1,", "4 held, 0 pending")
-	r.eventually("the next edition's last picture", func() bool { return r.web.Has("https://example.com/astronomy 6 last.jpg") })
+	r.eventually("the next edition's last picture", func() bool { return r.web.Has("https://example.com/instruments 2 last.jpg") })
 	return r
 }

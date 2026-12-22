@@ -8,11 +8,11 @@ import (
 	"curiovault/internal/domain"
 )
 
-// FR-003: instruments orange, astronomy blue and archaeology yellow; every
-// category has a colour of its own.
+// FR-003: every category has the colour set for it, one of its own.
 func TestEveryCategoryHasItsColour(t *testing.T) {
 	t.Parallel()
-	want := map[string]any{"instruments": shared.Orange, "astronomy": shared.Blue, "archaeology": shared.Yellow}
+	want := map[string]any{"instruments": shared.Orange, "astronomy": shared.Blue, "archaeology": shared.Yellow,
+		"geography": shared.Green, "microscopy": shared.Purple, "inventions": shared.Cyan, "history": shared.Black, "extremes": shared.Red}
 	if len(categories) != len(domain.Categories) {
 		t.Errorf("%d colours for %d categories", len(categories), len(domain.Categories))
 	}

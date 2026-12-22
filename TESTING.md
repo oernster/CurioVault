@@ -67,6 +67,9 @@ missing article.
 written, damaged ones refused with a line in the log, a state file that cannot
 be read moved aside, at least 80 topics a category with none twice.
 
+`internal/ui/layout`: one to eight category tiles fill their block in both
+layouts and never overlap; the lead's words stay in their box.
+
 `internal/ui/paint` compares 22 frames with their golden images, in both
 layouts: the front page whole, without two of its pictures and with its
 pictures on their way; lists; an article; the shared screens. It also measures

@@ -15,6 +15,11 @@ var Categories = []Category{
 	{Key: "instruments", Name: "Instruments"},
 	{Key: "astronomy", Name: "Astronomy"},
 	{Key: "archaeology", Name: "Archaeology"},
+	{Key: "geography", Name: "Geography"},
+	{Key: "microscopy", Name: "Microscopy"},
+	{Key: "inventions", Name: "Inventions"},
+	{Key: "history", Name: "History"},
+	{Key: "extremes", Name: "Extremes"},
 }
 
 // CategoryNames are the categories' names in order, for the choice of them

@@ -227,11 +227,17 @@ code.inline { font-family: 'JetBrains Mono', monospace; font-size: 0.84em; backg
 /* A short label above a pair of command blocks. */
 .code-caption { font-weight: 600; margin: 1.75rem 0 0.75rem; }
 
-/* The three category colours, each beside its name. */
+/* The category colours, each beside its name. */
+.category { white-space: nowrap; }
 .swatch { display: inline-block; width: 0.85em; height: 0.85em; margin-right: 0.5em; vertical-align: -0.08em; border: 1px solid var(--ink); }
 .swatch.instruments { background: #ff8000; } /* theme.Orange */
 .swatch.astronomy { background: #0000ff; } /* theme.Blue */
 .swatch.archaeology { background: #ffff00; } /* theme.Yellow */
+.swatch.geography { background: #00ff00; } /* theme.Green */
+.swatch.microscopy { background: #8000ff; } /* theme.Purple */
+.swatch.inventions { background: #00ffff; } /* theme.Cyan */
+.swatch.history { background: #000000; } /* theme.Black */
+.swatch.extremes { background: #ff0000; } /* theme.Red */
 
 /* Footer */
 footer { border-top: 1px solid var(--line); padding: 3rem 2rem; }

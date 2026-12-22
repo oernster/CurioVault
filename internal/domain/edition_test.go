@@ -50,21 +50,32 @@ func fill(t *testing.T, d Draft, by Shuffle, bad ...string) Prepared {
 	return d.Prepared()
 }
 
-// FR-013: three articles from two categories and two from the third; the
-// category that starts moves on by one each edition.
+// FR-013: one article from each of eight categories, else three from two of
+// three and two from the third; the category that starts moves on by one each
+// edition.
 func TestAnEditionTakesTheCategoriesInTurn(t *testing.T) {
 	t.Parallel()
 	l := lists(20)
 	decks := Decks(nil).Matched(l, still)
-	first := fill(t, NewDraft(1, Categories, l, decks), still)
-	want := []string{"instruments 1", "astronomy 1", "archaeology 1", "instruments 2", "astronomy 2", "archaeology 2", "instruments 3", "astronomy 3"}
-	if got := titles(first.Edition.Topics); !slices.Equal(got, want) || first.Edition.Number != 1 {
-		t.Errorf("edition 1 holds %q", got)
-	}
-	second := fill(t, NewDraft(2, Categories, l, first.Decks), still)
-	want = []string{"astronomy 4", "archaeology 3", "instruments 4", "astronomy 5", "archaeology 4", "instruments 5", "astronomy 6", "archaeology 5"}
-	if got := titles(second.Edition.Topics); !slices.Equal(got, want) {
-		t.Errorf("edition 2 holds %q", got)
+	for name, c := range map[string]struct {
+		chosen        []Category
+		first, second []string
+	}{
+		"all": {Categories,
+			[]string{"instruments 1", "astronomy 1", "archaeology 1", "geography 1", "microscopy 1", "inventions 1", "history 1", "extremes 1"},
+			[]string{"astronomy 2", "archaeology 2", "geography 2", "microscopy 2", "inventions 2", "history 2", "extremes 2", "instruments 2"}},
+		"three": {Categories[:3],
+			[]string{"instruments 1", "astronomy 1", "archaeology 1", "instruments 2", "astronomy 2", "archaeology 2", "instruments 3", "astronomy 3"},
+			[]string{"astronomy 4", "archaeology 3", "instruments 4", "astronomy 5", "archaeology 4", "instruments 5", "astronomy 6", "archaeology 5"}},
+	} {
+		first := fill(t, NewDraft(1, c.chosen, l, decks), still)
+		if got := titles(first.Edition.Topics); !slices.Equal(got, c.first) || first.Edition.Number != 1 {
+			t.Errorf("%s: edition 1 holds %q", name, got)
+		}
+		second := fill(t, NewDraft(2, c.chosen, l, first.Decks), still)
+		if got := titles(second.Edition.Topics); !slices.Equal(got, c.second) {
+			t.Errorf("%s: edition 2 holds %q", name, got)
+		}
 	}
 	if len(decks["astronomy"].Seen) != 0 {
 		t.Error("filling an edition changed the decks it was given")
@@ -76,7 +87,7 @@ func TestAnEditionTakesTheCategoriesInTurn(t *testing.T) {
 func TestEveryTopicShowsBeforeOneReturns(t *testing.T) {
 	t.Parallel()
 	l := lists(9)
-	one := Chosen([]string{"Astronomy", "Archaeology"})
+	one := Chosen(CategoryNames()[1:])
 	first := fill(t, NewDraft(1, one, l, Decks(nil).Matched(l, still)), still)
 	second := fill(t, NewDraft(2, one, l, first.Decks), backwards)
 	got := titles(second.Edition.Topics)
@@ -105,7 +116,7 @@ func TestCategoriesRunningDry(t *testing.T) {
 	t.Parallel()
 	l := lists(8)
 	l["instruments"] = l["instruments"][:1]
-	p := fill(t, NewDraft(1, Categories, l, Decks(nil).Matched(l, still)), still)
+	p := fill(t, NewDraft(1, Categories[:3], l, Decks(nil).Matched(l, still)), still)
 	if got := titles(p.Edition.Topics); got[3] != "astronomy 2" {
 		t.Errorf("slot 4 holds %q", got[3])
 	}
@@ -146,7 +157,7 @@ func TestAnEditionIsDueOnALaterDate(t *testing.T) {
 // FR-037: an edition prepared for another choice does not count.
 func TestAPreparedEditionIsForItsChoice(t *testing.T) {
 	t.Parallel()
-	p := Prepared{Edition: Edition{Number: 2}, Chosen: []string{"instruments", "astronomy", "archaeology"}}
+	p := Prepared{Edition: Edition{Number: 2}, Chosen: keys(Categories)}
 	if !p.For(Categories) || p.For(Chosen([]string{"Astronomy"})) || (Prepared{Chosen: p.Chosen}).For(Categories) {
 		t.Error("the prepared edition was taken for the wrong choice")
 	}
@@ -154,7 +165,7 @@ func TestAPreparedEditionIsForItsChoice(t *testing.T) {
 
 func TestTopicsAndTitles(t *testing.T) {
 	t.Parallel()
-	if !slices.Equal(CategoryNames(), []string{"Instruments", "Astronomy", "Archaeology"}) {
+	if !slices.Equal(CategoryNames(), []string{"Instruments", "Astronomy", "Archaeology", "Geography", "Microscopy", "Inventions", "History", "Extremes"}) {
 		t.Errorf("names %q", CategoryNames())
 	}
 	l := lists(2)

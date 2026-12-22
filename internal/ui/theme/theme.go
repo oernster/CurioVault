@@ -20,6 +20,11 @@ var categories = map[string]color.RGBA{
 	"instruments": shared.Orange,
 	"astronomy":   shared.Blue,
 	"archaeology": shared.Yellow,
+	"geography":   shared.Green,
+	"microscopy":  shared.Purple,
+	"inventions":  shared.Cyan,
+	"history":     shared.Black,
+	"extremes":    shared.Red,
 }
 
 // Category is the colour of the category whose key is key and the colour a

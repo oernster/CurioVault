@@ -1,6 +1,7 @@
 # CurioVault: Requirements
 
-Version 1. The two mock-ups were approved on 2026-12-22. Appendix C names the
+Version 1. The two mock-ups were approved on 2026-12-22, as were the ones for
+eight categories that took their place. Appendix C names the
 test behind each requirement.
 
 ## 1. Introduction
@@ -18,20 +19,18 @@ Whoever reads it on the tablet and whoever builds and maintains it.
 
 ### 1.3 Scope
 
-In scope for version 1: the front page, the article reader, three categories
-(instruments, astronomy, archaeology), bookmarks, history, a random article
-and reading offline, as an application launched from AppLoad.
+In scope for version 1: the front page, the article reader, eight categories
+(instruments, astronomy, archaeology, geography, microscopy, inventions,
+history and extremes), bookmarks, history, a random article and reading
+offline, as an application launched from AppLoad.
 
 Won't this time (later versions):
 
-- The other five categories: extremes, geography, microscopy, inventions and
-  history.
 - Search, tags, schedules, profiles, rotation faster than daily and
   knowledge packs.
 - Page templates per category, a panel of key facts, maps, timelines,
   galleries, related articles and trails.
-- "Did You Know?" and "On This Day": each needs facts checked one by one; the
-  second needs the history category.
+- "Did You Know?" and "On This Day": each needs facts checked one by one.
 
 Out of scope (decided, not deferred):
 
@@ -139,22 +138,25 @@ December 2026" and "Edition 14".
 
 **FR-002 Category tiles** (Must)
 CurioVault shall show one tile for each chosen category beneath the masthead,
-holding the category's sign on its colour and its name.
-Acceptance: with every category chosen, three tiles read Instruments,
-Astronomy and Archaeology.
+holding the category's sign on its colour and its name, in two rows that
+each fill the width; a tile alone takes the place of both.
+Acceptance: with every category chosen, two rows of four tiles read
+Instruments, Astronomy, Archaeology and Geography, then Microscopy, Inventions,
+History and Extremes; with five chosen, three tiles stand over two.
 
 **FR-003 Category colours** (Must)
 CurioVault shall mark each article on the front page's lead and links with its
-category's sign on its category's colour: instruments orange, astronomy blue
-and archaeology yellow.
+category's sign on its category's colour: instruments orange, astronomy blue,
+archaeology yellow, geography green, microscopy purple, inventions cyan,
+history black and extremes red.
 Acceptance: a test over the theme; inspection of the front page's golden
-images. Set aside for later categories: geography green, microscopy purple,
-extremes red, inventions cyan and history black.
+images.
 
 **FR-004 Lead** (Must)
 CurioVault shall draw the edition's lead with its picture, its title, its
 short description and the start of its opening, cut at a word with an
-ellipsis.
+ellipsis: under the picture in landscape, beside it in portrait, where a long
+title takes up to three lines.
 Acceptance: inspection of the golden images against the mock-ups.
 
 **FR-005 Cards** (Must)
@@ -207,8 +209,9 @@ Acceptance: Edition 14 becomes Edition 15 with eight other articles.
 CurioVault shall fill an edition from the chosen categories in turn, taking in
 each the topics not yet seen, in an order shuffled once per tablet, with no
 topic twice in one edition.
-Acceptance: with a fixed shuffle and three categories, an edition holds three
-articles from two categories and two from the third; the category that starts
+Acceptance: with a fixed shuffle and all eight categories, an edition holds one
+article from each; with three, three articles from two categories and two from
+the third; the category that starts
 moves on by one each edition.
 
 **FR-014 Every topic before a repeat** (Must)
@@ -403,7 +406,7 @@ shown so it can be checked.
 ### 3.4 Data requirements
 
 - **Topic lists:** built into the app, one per category, at least 80 topics
-  each: 240 topics fill 30 editions. Each entry holds a Wikipedia title and
+  each: 640 topics fill 80 editions. Each entry holds a Wikipedia title and
   optionally a picture to use in place of the article's own, written
   "Title | File name.jpg" with the file's name on Wikimedia Commons.
 - **List check:** a command run by the maintainer reads every topic and
@@ -440,7 +443,7 @@ rather than a blank page.
 | Reference | Here | Why |
 |---|---|---|
 | Ivory paper, brass and muted colours | White paper and pure colours | Muted shades read as grey on this panel (InkBoard NFR-COLOUR-002) |
-| Eight broad categories in a row | The three chosen ones | Labels stay at reading size |
+| Eight categories in a row | Two rows of four | Labels stay at reading size |
 | Sunrise and sunset | Left out | InkBoard's job |
 | Did You Know, On This Day | Left out of version 1 | See 1.3 |
 | Categories and Settings buttons | Tiles and the corner menu | The other apps' menu |
@@ -456,7 +459,7 @@ The test that fails when the requirement breaks. Paths are under `internal`.
 
 | Requirement | Test |
 |---|---|
-| FR-001 to FR-009 | `ui/paint`: `TestTheFrontPageMatchesItsGoldens`, `TestEveryWordFitsItsPlace`; `application`: `TestTheFrontPageIsWorded`; `domain`: `TestTheFirstAsideIsLeftOut`; `ui/app`: `TestTheWaysAround` |
+| FR-001 to FR-009 | `ui/layout`: `TestTheTilesFillTheirBlock`, `TestTheLeadsWordsStayInItsBox`; `ui/paint`: `TestTheFrontPageMatchesItsGoldens`, `TestEveryWordFitsItsPlace`; `application`: `TestTheFrontPageIsWorded`; `domain`: `TestTheFirstAsideIsLeftOut`; `ui/app`: `TestTheWaysAround` |
 | FR-010 to FR-012 | `domain`: `TestAnEditionIsDueOnALaterDate`; `ui/app`: `TestEachDayBringsAnEdition`, `TestReadingIsNotInterrupted`, `TestANewEditionByHand` |
 | FR-013, FR-014 | `domain`: `TestAnEditionTakesTheCategoriesInTurn`, `TestEveryTopicShowsBeforeOneReturns` |
 | FR-015, FR-016 | `application`: `TestAnEditionIsFetchedAndKept`, `TestTheBodiesPicturesAreKept`; `domain`: `TestARefusedTopicStaysUnseen` |

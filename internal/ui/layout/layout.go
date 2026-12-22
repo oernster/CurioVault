@@ -50,10 +50,6 @@ const (
 	mastRule   = 214
 	DateY      = 266
 	dateRule   = 286
-	tilesTop   = 304
-	tileHeight = 100
-	tileGap    = 20
-	leadTop    = 424
 )
 
 // Type sizes in pixels.
@@ -78,14 +74,23 @@ type Rule struct {
 	Width    int
 }
 
-// Lead is the lead article's place: its picture, its sign, then its title,
-// short description and opening on their baselines. Without a picture the
-// text starts Bare higher.
+// Lead is the lead article's place: its picture, then Words beside or under
+// it. Without a picture the words take Bare.
 type Lead struct {
-	Box, Picture, Sign      image.Rectangle
-	TitleX, TitleY          int
-	ShortY, OpeningY, LastY int
-	Bare                    int
+	Box, Picture image.Rectangle
+	Words, Bare  LeadWords
+}
+
+// LeadWords are where a lead's words go: its sign, its title from TitleX on
+// the baseline TitleY, then its short description and its opening from X; no
+// line runs past Right and no baseline lies below LastY. The title and the
+// short description each take at most their number of lines.
+type LeadWords struct {
+	Sign                   image.Rectangle
+	X, Right               int
+	TitleX, TitleY         int
+	TitleLines, ShortLines int
+	LastY                  int
 }
 
 // Card is a card's place: its picture and its text, whose title starts on the
@@ -114,7 +119,7 @@ type Geometry struct {
 	// Right is the right-hand margin's edge.
 	Right int
 
-	Tiles int // the tiles' width together, from Margin
+	Tiles Tiles
 	Lead  Lead
 	Cards []Card
 	Links []Link
@@ -147,12 +152,6 @@ func For(l surface.Layout) Geometry {
 	return Landscape
 }
 
-// Tile is the place of tile i of n.
-func (g Geometry) Tile(i, n int) image.Rectangle {
-	w := (g.Tiles - tileGap*(n-1)) / n
-	return rect(Margin+i*(w+tileGap), tilesTop, w, tileHeight)
-}
-
 // The controls at the foot: how tall their row is.
 const (
 	NavHeight = 76
@@ -165,7 +164,6 @@ const (
 func base(l surface.Layout, navY, barTop int) Geometry {
 	g := Geometry{Geometry: screens.For(l, MenuButtons)}
 	g.Right = g.Width - Margin
-	g.Tiles = g.Right - Margin
 	g.Masthead = []Rule{across(mastRule, Thin, g.Right), across(dateRule, Thick, g.Right)}
 	g.NavY = navY
 	g.NavRule = across(navY-navRuleRise, Thin, g.Right)
@@ -218,26 +216,5 @@ func (g *Geometry) links(y, step int) {
 			Box:  rect(Margin, at-rise, g.Right-Margin, step),
 			Sign: rect(Margin, at-rise, side, side), X: wordsX, Y: at,
 		})
-	}
-}
-
-// lead places the lead: its picture w by h, then its text under it.
-func (g *Geometry) lead(w, h, bottom int) {
-	const (
-		signDrop  = 20 // from the picture to the sign
-		signSide  = 66
-		titleDrop = 78 // from the picture to the title's baseline
-		shortDrop = 66
-		openDrop  = 66
-		lines     = 3
-		wordsX    = Margin + 86
-	)
-	foot := leadTop + h
-	title := foot + titleDrop
-	opening := title + shortDrop + openDrop
-	g.Lead = Lead{
-		Box: image.Rect(Margin, leadTop, Margin+w, bottom), Picture: rect(Margin, leadTop, w, h),
-		Sign: rect(Margin, foot+signDrop, signSide, signSide), TitleX: wordsX, TitleY: title,
-		ShortY: title + shortDrop, OpeningY: opening, LastY: opening + (lines-1)*LeadStep, Bare: h,
 	}
 }

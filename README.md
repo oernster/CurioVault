@@ -1,6 +1,6 @@
 # CurioVault
 
-![CurioVault's front page in landscape: a lead article on the coronagraph, three cards and four links](docs/curiovault-landscape.png)
+![CurioVault's front page in landscape: eight coloured category tiles, a lead article on the astrolabe, three cards and four links](docs/curiovault-landscape.png)
 
 *The app's own pages, drawn by `cmd/screenshot`. Held the other way round, the
 tablet shows the [portrait page](docs/curiovault-portrait.png); a tap opens
@@ -8,8 +8,9 @@ tablet shows the [portrait page](docs/curiovault-portrait.png); a tap opens
 [below](#the-pictures-above).*
 
 An illustrated encyclopaedia for the reMarkable Paper Pro. Each day it lays out
-a new front page of eight articles about scientific instruments, astronomy and
-archaeology, chosen from 307 topics picked by hand. A tap opens the whole
+a new front page of eight articles, one from each category: instruments,
+astronomy, archaeology, geography, microscopy, inventions, history and
+extremes. They come from 881 topics picked by hand. A tap opens the whole
 article with its pictures in colour. Every article it has shown stays on the
 tablet for reading with no network. The words are Wikipedia's and the pictures
 Wikimedia Commons'; both are credited in every article.
@@ -44,7 +45,7 @@ who likes to come across something worth knowing.
 - **Bookmarks, history and a random article**, along the foot of every page.
 - **Turns with the tablet** between a landscape and a portrait layout, keeping
   the page being read.
-- **Choose categories** in the corner menu turns each of the three on or off.
+- **Choose categories** in the corner menu turns each of the eight on or off.
 
 It asks for no account and sends nothing but requests for articles and
 pictures, five seconds apart. Each names the app, its version and this page, as
@@ -131,10 +132,10 @@ Wikimedia Commons:
 
 | Shown with | File | Author | Licence |
 |---|---|---|---|
-| Coronagraph | Cp22liberationdaytransient.png | NASA | Public domain |
+| Astrolabe | Khalili Collection Islamic Art sci 0430 back.jpg | Khalili Collections | CC BY-SA 3.0 IGO |
 | Orion Nebula | Orion Nebula - Hubble 2006 mosaic 18000.jpg | NASA, ESA, M. Robberto (Space Telescope Science Institute/ESA) and the Hubble Space Telescope Orion Treasury Project Team | Public domain |
 | Mask of Tutankhamun | CairoEgMuseumTaaMaskMostlyPhotographed.jpg | Roland Unger | Public domain |
-| Voltaic pile | Voltaic pile.svg | Borbrav, svg version by Luigi Chiesa | CC BY-SA 3.0 |
+| Giant's Causeway | Causeway-code poet-4.jpg | code poet on Flickr | CC BY-SA 2.0 |
 
 The three pages, as pictures, are shared under CC BY-SA 4.0 for that reason.
 
