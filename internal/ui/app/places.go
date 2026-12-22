@@ -22,7 +22,7 @@ type kind int
 const (
 	category kind = iota
 	bookmarks
-	history
+	recent
 	article
 )
 
@@ -84,8 +84,8 @@ func (a *App) list(pl place) (application.List, int) {
 	switch pl.kind {
 	case bookmarks:
 		return a.d.Composer.Bookmarks(a.d.Cabinet.Bookmarks), layout.NavBookmarks
-	case history:
-		return a.d.Composer.History(a.d.Cabinet.History), layout.NavHistory
+	case recent:
+		return a.d.Composer.Recent(a.d.Cabinet.History), layout.NavRecent
 	}
 	return a.d.Composer.Category(pl.category), paint.NoControl
 }
@@ -255,8 +255,8 @@ func (a *App) navigate(ctx context.Context, control int) {
 		a.findRandom(ctx)
 	case layout.NavBookmarks:
 		a.show(ctx, place{kind: bookmarks})
-	case layout.NavHistory:
-		a.show(ctx, place{kind: history})
+	case layout.NavRecent:
+		a.show(ctx, place{kind: recent})
 	}
 }
 

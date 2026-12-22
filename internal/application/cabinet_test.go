@@ -81,7 +81,7 @@ func TestTheChoiceOfCategories(t *testing.T) {
 
 // FR-032 to FR-034: bookmarks and history, latest first; a bookmark that
 // cannot be saved holds and says so.
-func TestBookmarksAndHistory(t *testing.T) {
+func TestBookmarksAndRecent(t *testing.T) {
 	t.Parallel()
 	m, log := &memory{}, &logLines{}
 	cab := opened(t, m, &choices{}, log)

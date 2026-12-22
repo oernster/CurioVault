@@ -37,8 +37,8 @@ func TestAFrontPictureIsTriedAgain(t *testing.T) {
 	r.start()
 	r.sees("front Edition 1,", "3 held, 0 pending")
 	r.web.set(func(w *web) { w.bad = "" })
-	r.control(layout.NavHistory)
-	r.sees("list History")
+	r.control(layout.NavRecent)
+	r.sees("list Recent")
 	r.control(layout.NavHome)
 	r.sees("front Edition 1,", "4 held")
 }

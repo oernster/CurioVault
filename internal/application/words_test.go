@@ -56,8 +56,8 @@ func TestTheLists(t *testing.T) {
 	if got := names(c.Bookmarks([]string{"3", "gone", "1"})); !slices.Equal(got, []string{"Astrolabe", "vega"}) {
 		t.Errorf("bookmarks list %q", got)
 	}
-	if got := names(c.History([]string{"2"})); !slices.Equal(got, []string{"Antares"}) {
-		t.Errorf("history lists %q", got)
+	if got := names(c.Recent([]string{"2"})); !slices.Equal(got, []string{"Antares"}) {
+		t.Errorf("recent lists %q", got)
 	}
 	empty := c.Category(domain.Categories[2])
 	if len(empty.Entries) != 0 || !strings.Contains(empty.Empty, "No archaeology articles yet.") {

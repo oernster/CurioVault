@@ -89,7 +89,7 @@
 <g transform="translate(790.6614583333334 2078)" stroke="#000" stroke-width="5" fill="none"><path d="M-16 -26H16V26L0 12L-16 26Z"/></g>
 <text x="833" y="2097" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Bookmarks</text>
 <g transform="translate(1250.0 2078)" stroke="#000" stroke-width="5" fill="none"><circle r="25"/><path d="M0 -14V0L10 8"/></g>
-<text x="1292" y="2097" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">History</text>
+<text x="1292" y="2097" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Recent</text>
 <rect x="1516" y="2054" width="64" height="8" fill="#000"/>
 <rect x="1516" y="2074" width="64" height="8" fill="#000"/>
 <rect x="1516" y="2094" width="64" height="8" fill="#000"/>

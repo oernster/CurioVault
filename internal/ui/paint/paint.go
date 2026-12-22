@@ -36,7 +36,7 @@ var menuButtons = []string{
 
 // navLabels name the controls along the foot.
 var navLabels = []string{
-	layout.NavHome: "Home", layout.NavRandom: "Random", layout.NavBookmarks: "Bookmarks", layout.NavHistory: "History",
+	layout.NavHome: "Home", layout.NavRandom: "Random", layout.NavBookmarks: "Bookmarks", layout.NavRecent: "Recent",
 }
 
 // Emblems are the pictures either side of the front page's name, in shades of

@@ -32,9 +32,9 @@ const (
 // Titles of the lists and what each says when it holds nothing (FR-035).
 const (
 	BookmarksTitle = "Bookmarks"
-	HistoryTitle   = "History"
+	RecentTitle    = "Recent"
 	noBookmarks    = "No bookmarks yet. Tap the bookmark sign in an article to keep it here."
-	noHistory      = "Nothing read yet. Tap an article on the front page to open it."
+	noRecent       = "Nothing read yet. Tap an article on the front page to open it."
 	noneKept       = "No %s articles yet. They gather here as editions are fetched."
 )
 
@@ -125,9 +125,9 @@ func (c Composer) Bookmarks(titles []string) List {
 	return List{Title: BookmarksTitle, Empty: noBookmarks, Entries: c.named(titles)}
 }
 
-// History lists the articles read, the latest first (FR-034).
-func (c Composer) History(titles []string) List {
-	return List{Title: HistoryTitle, Empty: noHistory, Entries: c.named(titles)}
+// Recent lists the articles read, the latest first (FR-034).
+func (c Composer) Recent(titles []string) List {
+	return List{Title: RecentTitle, Empty: noRecent, Entries: c.named(titles)}
 }
 
 // named are the kept articles titled titles, in that order.

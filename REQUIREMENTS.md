@@ -21,7 +21,7 @@ Whoever reads it on the tablet and whoever builds and maintains it.
 
 In scope for version 1: the front page, the article reader, eight categories
 (instruments, astronomy, archaeology, geography, microscopy, inventions,
-history and extremes), bookmarks, history, a random article and reading
+history and extremes), bookmarks, recent reading, a random article and reading
 offline, as an application launched from AppLoad.
 
 Won't this time (later versions):
@@ -177,7 +177,7 @@ is a supernova remnant" is drawn as "The Crab Nebula is a supernova remnant".
 
 **FR-008 Navigation** (Must)
 CurioVault shall show along the foot of the front page, of every list and of
-the reader: Home, Random, Bookmarks and History, each a sign with its name,
+the reader: Home, Random, Bookmarks and Recent, each a sign with its name,
 then the shared corner menu's three bars.
 Acceptance: a tap on each opens what it names, in both layouts.
 
@@ -341,8 +341,8 @@ If the bookmark cannot be saved, then CurioVault shall say so on the screen,
 keep it until the app closes and log the reason.
 Acceptance: with the folder read-only, the line is shown.
 
-**FR-034 History** (Must)
-When the reader taps History, CurioVault shall list the articles read, the
+**FR-034 Recent** (Must)
+When the reader taps Recent, CurioVault shall list the articles read, the
 latest first, each once.
 Acceptance: reading A, B then A lists A, B.
 
@@ -469,7 +469,7 @@ The test that fails when the requirement breaks. Paths are under `internal`.
 | FR-022, FR-023, FR-029 | `ui/app`: `TestTheWaysAround`; `ui/paint`: `TestAnArticleMatchesItsGoldens`; the shared `TestAHeadingIsNeverAloneAtTheFootOfAPage` |
 | FR-024 to FR-026 | `infrastructure/wikipedia`: `TestThePartsLeftOut`, `TestEquationsReadOnOneLine`, `TestAnEquationThatCannotBeWritten` |
 | FR-027, FR-028 | `domain`: `TestLettersTheFontLacksAreLeftOut`; `application`: `TestAnArticleIsWordedWithItsCredits` |
-| FR-030 to FR-035 | `ui/app`: `TestTheWaysAround`, `TestRandom`, `TestWhatIsNotKeptIsSaid`; `application`: `TestTheLists`, `TestBookmarksAndHistory`; `ui/paint`: `TestAListMatchesItsGoldens` |
+| FR-030 to FR-035 | `ui/app`: `TestTheWaysAround`, `TestRandom`, `TestWhatIsNotKeptIsSaid`; `application`: `TestTheLists`, `TestBookmarksAndRecent`; `ui/paint`: `TestAListMatchesItsGoldens` |
 | FR-036 to FR-038 | `ui/app`: `TestChoosingCategories`, `TestTheRunEnds`; `application`: `TestTheChoiceOfCategories`; `ui/paint`: `TestTheSharedScreensMatchTheirGoldens` |
 | NFR-COLOUR | `ui/theme`: `TestEveryCategoryHasItsColour`; the shared `qtfb` and `theme` tests |
 | NFR-LEGIBLE-001 | review of the size table in `ui/layout` |

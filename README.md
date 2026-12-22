@@ -42,14 +42,14 @@ who likes to come across something worth knowing.
 - **Reads articles whole**, page by page, with headings, pictures, captions and
   equations written on one line. Tables, footnotes and reference sections are
   left out.
-- **Bookmarks, history and a random article**, along the foot of every page.
+- **Bookmarks, recent reading and a random article**, along the foot of every page.
 - **Turns with the tablet** between a landscape and a portrait layout, keeping
   the page being read.
 - **Choose categories** in the corner menu turns each of the eight on or off.
 
 It asks for no account and sends nothing but requests for articles and
 pictures, five seconds apart. Each names the app, its version and this page, as
-Wikipedia asks; bookmarks and history stay on the tablet. The first edition takes about two minutes to
+Wikipedia asks; bookmarks and recent reading stay on the tablet. The first edition takes about two minutes to
 arrive. It uses no AI: the words are shown as Wikipedia has them.
 
 ## Built with

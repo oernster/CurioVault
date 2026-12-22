@@ -55,7 +55,7 @@ func navSign(g canvas.Canvas, control int, filled bool) {
 		strokes(g, theme.Black, navStroke, crossing...)
 	case layout.NavBookmarks:
 		bookmark(g, filled)
-	case layout.NavHistory:
+	case layout.NavRecent:
 		const face = 25
 		ring(g, face, navStroke, theme.Black)
 		strokes(g, theme.Black, navStroke, hands)

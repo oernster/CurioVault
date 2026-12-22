@@ -180,12 +180,12 @@ func TestTheWaysAround(t *testing.T) {
 	r.sees("article microscopy 1 0/")
 	r.control(layout.NavBookmarks)
 	r.sees("list Bookmarks 0, 1 entries")
-	r.control(layout.NavHistory)
-	r.sees("list History 0, 2 entries")
+	r.control(layout.NavRecent)
+	r.sees("list Recent 0, 2 entries")
 	r.tap(geo.Rows[1])
 	r.sees("article instruments 1 0/", "marked true")
 	r.tap(geo.Reader.StoryBack)
-	r.sees("list History 0, 2 entries")
+	r.sees("list Recent 0, 2 entries")
 	r.control(layout.NavHome)
 	r.sees("front")
 	r.tap(geo.Tile(1, len(domain.Categories)))
@@ -295,12 +295,12 @@ func TestRandom(t *testing.T) {
 	r.fire(NoteDelay)
 	r.sees("front", ": "+application.NoteFindingMore)
 	r.screen.Tap(image.Pt(1, 1)) // a tap on nothing does not give it up
-	r.control(layout.NavHistory)
-	r.sees("list History")
+	r.control(layout.NavRecent)
+	r.sees("list Recent")
 	r.control(layout.NavRandom)
 	r.web.set(func(w *web) { w.down = true })
 	close(gate)
-	r.sees("list History", ": "+application.NoteNoRandom)
+	r.sees("list Recent", ": "+application.NoteNoRandom)
 }
 
 // FR-037, FR-038: the choice of categories, its last one staying.

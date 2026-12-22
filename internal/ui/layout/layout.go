@@ -28,7 +28,7 @@ const (
 	NavHome = iota
 	NavRandom
 	NavBookmarks
-	NavHistory
+	NavRecent
 	NavControls
 )
 
