@@ -1,7 +1,6 @@
 package paint
 
 import (
-	"image"
 	"image/color"
 
 	"remarkablepro-common/ui/canvas"
@@ -20,14 +19,8 @@ func ring(c canvas.Canvas, r, width float64, col color.Color) {
 	c.Ring(0, 0, r+width/2, width, col)
 }
 
-// at is c drawing about the centre of r, a square of side span fitting it.
-func at(c canvas.Canvas, r image.Rectangle, span float64) canvas.Canvas {
-	return c.Within(float64(min(r.Dx(), r.Dy()))/span, r.Min.Add(image.Pt(r.Dx()/2, r.Dy()/2)))
-}
-
 // The outlines of the controls' signs.
 var (
-	house    = line{{-26, 2}, {0, -24}, {26, 2}, {26, 28}, {8, 28}, {8, 8}, {-8, 8}, {-8, 28}, {-26, 28}, {-26, 2}}
 	crossing = []line{
 		{{-28, -14}, {-10, -14}, {10, 14}, {28, 14}}, {{-28, 14}, {-10, 14}, {10, -14}, {28, -14}},
 		{{20, -22}, {28, -14}, {20, -6}}, {{20, 6}, {28, 14}, {20, 22}},
@@ -41,10 +34,7 @@ var (
 func navSign(g canvas.Canvas, control int, filled bool) {
 	switch control {
 	case layout.NavHome:
-		if filled {
-			g.Polygon(house, theme.Black)
-		}
-		screens.Strokes(g, theme.Black, navStroke, house)
+		screens.HouseSign(g, navStroke, filled)
 	case layout.NavRandom:
 		screens.Strokes(g, theme.Black, navStroke, crossing...)
 	case layout.NavBookmarks:

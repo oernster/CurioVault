@@ -128,21 +128,6 @@ func picture(c canvas.Canvas, pic Picture, r image.Rectangle) {
 	c.Panel(r, 0, pictureEdge, nil, theme.Black)
 }
 
-// lines draws s wrapped to width from the baseline y, no line below last; it
-// answers the baseline the next line would take.
-func lines(c canvas.Canvas, s string, x, y, step, width, last, px int, st canvas.Style) int {
-	if s == "" || y > last {
-		return y
-	}
-	most := (last-y)/step + 1
-	fits := c.StyledFits(width, px, st)
-	for _, l := range text.WrapWords(text.BreakWords(s, fits), fits, most) {
-		c.StyledText(l, x, y, px, st, theme.Black, canvas.Start)
-		y += step
-	}
-	return y
-}
-
 // lead draws the lead (FR-004); with no picture its words take the space.
 func (p *Painter) lead(c canvas.Canvas, it application.Item, pic Picture) {
 	g := p.g.Lead.Bare
@@ -152,11 +137,11 @@ func (p *Painter) lead(c canvas.Canvas, it application.Item, pic Picture) {
 	}
 	categorySign(c, it.Topic.Category, g.Sign)
 	last := func(y, step, most int) int { return y + (most-1)*step }
-	y := lines(c, it.Name, g.TitleX, g.TitleY, layout.LeadTitleStep, g.Right-g.TitleX, last(g.TitleY, layout.LeadTitleStep, g.TitleLines), layout.LeadPx, canvas.SerifBold)
+	y := screens.Lines(c, it.Name, g.TitleX, g.TitleY, layout.LeadTitleStep, g.Right-g.TitleX, last(g.TitleY, layout.LeadTitleStep, g.TitleLines), layout.LeadPx, canvas.SerifBold)
 	y += layout.ShortDrop - layout.LeadTitleStep
-	y = lines(c, it.Short, g.X, y, layout.LeadShortStep, g.Right-g.X, last(y, layout.LeadShortStep, g.ShortLines), layout.ReadPx, canvas.SerifItalic)
+	y = screens.Lines(c, it.Short, g.X, y, layout.LeadShortStep, g.Right-g.X, last(y, layout.LeadShortStep, g.ShortLines), layout.ReadPx, canvas.SerifItalic)
 	y += layout.OpeningDrop - layout.LeadShortStep
-	lines(c, it.Opening, g.X, y, layout.LeadStep, g.Right-g.X, g.LastY, layout.ReadPx, canvas.Sans)
+	screens.Lines(c, it.Opening, g.X, y, layout.LeadStep, g.Right-g.X, g.LastY, layout.ReadPx, canvas.Sans)
 }
 
 // card draws a card (FR-005): its title in at most two lines, then its short
@@ -168,11 +153,11 @@ func (p *Painter) card(c canvas.Canvas, g layout.Card, it application.Item, pic 
 		picture(c, pic, g.Picture)
 		from, width = g.Text, g.Width
 	}
-	y := lines(c, it.Name, from.X, from.Y, layout.TitleStep, width, from.Y+(titleLines-1)*layout.TitleStep, layout.TitlePx, canvas.SerifBold)
+	y := screens.Lines(c, it.Name, from.X, from.Y, layout.TitleStep, width, from.Y+(titleLines-1)*layout.TitleStep, layout.TitlePx, canvas.SerifBold)
 	const shortRise = 2 // the short description's first line sits this much nearer
-	y = lines(c, it.Short, from.X, y-shortRise, layout.ShortStep, width, g.LastY, layout.ReadPx, canvas.Sans)
+	y = screens.Lines(c, it.Short, from.X, y-shortRise, layout.ShortStep, width, g.LastY, layout.ReadPx, canvas.Sans)
 	if !pic.shown() {
-		lines(c, it.Opening, from.X, y, layout.ShortStep, width, g.LastY, layout.ReadPx, canvas.Sans)
+		screens.Lines(c, it.Opening, from.X, y, layout.ShortStep, width, g.LastY, layout.ReadPx, canvas.Sans)
 	}
 }
 

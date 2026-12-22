@@ -33,7 +33,7 @@ func (p *Painter) List(l application.List, page int, note string, marked int) *i
 	}
 	if len(l.Entries) == 0 {
 		body := p.g.Reader.StoryBody
-		lines(c, l.Empty, body.Min.X, body.Min.Y+layout.ReadPx, layout.LeadStep, body.Dx(), body.Max.Y, layout.ReadPx, canvas.Sans)
+		screens.Lines(c, l.Empty, body.Min.X, body.Min.Y+layout.ReadPx, layout.LeadStep, body.Dx(), body.Max.Y, layout.ReadPx, canvas.Sans)
 	}
 	from, to := p.OnPage(len(l.Entries), page)
 	for i, e := range l.Entries[from:to] {
@@ -73,7 +73,7 @@ func (p *Painter) Article(r application.Reading, l screens.StoryLayout, page int
 	)
 	b := p.g.Bookmark
 	c.Panel(b, screens.Radius, edge, nil, theme.Black)
-	bookmark(at(c, b, span), marked)
+	bookmark(c.Centred(b, span), marked)
 	p.foot(c, screens.NoControl)
 	return c.Img
 }

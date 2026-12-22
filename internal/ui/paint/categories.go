@@ -46,7 +46,7 @@ func categorySign(c canvas.Canvas, key string, r image.Rectangle) {
 	ground, ink := theme.Category(key)
 	c.Fill(r, ground)
 	c.Panel(r, 0, signEdge, nil, theme.Black)
-	g := at(c, r, signSpan)
+	g := c.Centred(r, signSpan)
 	switch key {
 	case "instruments": // a dial with its hand
 		const (
