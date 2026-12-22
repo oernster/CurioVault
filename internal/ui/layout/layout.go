@@ -131,10 +131,8 @@ type Geometry struct {
 	CreditY         int
 	MenuControl     image.Rectangle
 
-	// The reader's sign for a bookmark, the baseline of the line under a
-	// title and the rows of a list's page.
+	// The reader's sign for a bookmark and the rows of a list's page.
 	Bookmark image.Rectangle
-	UnderY   int
 	Rows     []image.Rectangle
 }
 
@@ -152,11 +150,8 @@ func For(l surface.Layout) Geometry {
 	return Landscape
 }
 
-// The controls at the foot: how tall their row is.
-const (
-	NavHeight = 76
-	menuBars  = 64
-)
+// menuBars is the width of the corner menu's button.
+const menuBars = 64
 
 // base fills in what both layouts share, from the shared geometry: the
 // masthead, the foot and the reader. navY is the top of the controls,
@@ -167,38 +162,20 @@ func base(l surface.Layout, navY, barTop int) Geometry {
 	g.Masthead = []Rule{across(mastRule, Thin, g.Right), across(dateRule, Thick, g.Right)}
 	g.NavY = navY
 	g.NavRule = across(navY-navRuleRise, Thin, g.Right)
-	g.MenuControl = rect(g.Right-menuBars, navY, menuBars, NavHeight)
+	g.MenuControl = rect(g.Right-menuBars, navY, menuBars, screens.FootHeight)
 	g.reader(barTop)
 	return g
 }
 
 const navRuleRise = 5
 
-// The reader: its title's one line, the line under it, then the body down to
-// the buttons that turn its pages.
-const (
-	underY      = 194
-	bodyTop     = 226
-	barHeight   = 110
-	barGap      = 20
-	backWidth   = 260
-	turnWidth   = 350
-	rowHeight   = 150
-	readerTitle = 1 // lines of title
-)
+// rowHeight is that of a list's row.
+const rowHeight = 150
 
 func (g *Geometry) reader(barTop int) {
-	r := g.Geometry
-	r.StoryTitleLines = readerTitle
-	r.StoryBody = image.Rect(Margin, bodyTop, g.Right, barTop-barGap)
-	r.StoryBack = rect(Margin, barTop, backWidth, barHeight)
-	g.Bookmark = rect(r.StoryBack.Max.X+barGap, barTop, barHeight, barHeight)
-	r.StoryNext = rect(g.Right-turnWidth, barTop, turnWidth, barHeight)
-	r.StoryPrev = rect(r.StoryNext.Min.X-barGap-turnWidth, barTop, turnWidth, barHeight)
-	r.StoryPageCount = image.Rect(g.Bookmark.Max.X, barTop, r.StoryPrev.Min.X, barTop+barHeight)
-	g.Reader = r
-	g.UnderY = underY
-	for y := bodyTop; y+rowHeight <= r.StoryBody.Max.Y; y += rowHeight {
+	g.Reader = g.Paged(Margin, barTop, 1)
+	g.Bookmark = g.Reader.BesideBack(0)
+	for y := g.Reader.StoryBody.Min.Y; y+rowHeight <= g.Reader.StoryBody.Max.Y; y += rowHeight {
 		g.Rows = append(g.Rows, rect(Margin, y, g.Right-Margin, rowHeight))
 	}
 }

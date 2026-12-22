@@ -39,7 +39,7 @@ passed.
 |---|---|---|
 | `internal/domain` | 100% | reachable with no network, no device and no clock |
 | `internal/application` | 100% | the same, through hand-written fakes of its ports |
-| `internal/infrastructure` | none | measured between 92% and 99%; the lines left are failures a healthy disk and a well-formed page do not give |
+| `internal/infrastructure` | none | measured at 92% and 100%; the lines left are failures a healthy disk and a well-formed page do not give |
 | `internal/ui` | none | measured above 95%; the lines left in the run loop are races the fake screen cannot time |
 
 ## What each suite proves
@@ -54,18 +54,10 @@ disk each end the attempt with the reason; the state and the choice of
 categories survive a restart; what cannot be saved is said; every screen's
 words, credits included.
 
-`internal/infrastructure/pace` runs on an injected clock: the gap between
-requests, a short wait waited out, a longer refusal left alone, a server that
-never answers given up on.
-
-`internal/infrastructure/wikipedia` reads sample pages written in Wikipedia's
-form: what is left out, lists, quotations, captions, raised and lowered
-letters, equations and one that cannot be written; pictures with no licence; a
-missing article.
-
-`internal/infrastructure/library`, `memory` and `topics`: files read back as
-written, damaged ones refused with a line in the log, a state file that cannot
-be read moved aside, at least 80 topics a category with none twice.
+`internal/infrastructure/memory` and `topics`: the state and the settings read
+back as written, at least 80 topics a category with none twice. The pace of
+requests, the reading of Wikipedia's pages and the kept articles are the shared
+module's, tested there.
 
 `internal/ui/layout`: one to eight category tiles fill their block in both
 layouts and never overlap; the lead's words stay in their box.

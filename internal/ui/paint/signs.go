@@ -5,6 +5,7 @@ import (
 	"image/color"
 
 	"remarkablepro-common/ui/canvas"
+	"remarkablepro-common/ui/screens"
 
 	"curiovault/internal/ui/layout"
 	"curiovault/internal/ui/theme"
@@ -12,14 +13,7 @@ import (
 
 const navStroke = 5
 
-type line [][2]float64
-
-// strokes draws lines of one width in one colour.
-func strokes(c canvas.Canvas, col color.Color, width float64, lines ...line) {
-	for _, l := range lines {
-		c.Polyline(l, width, func(int) color.Color { return col })
-	}
-}
+type line = [][2]float64
 
 // ring draws a circle's line of a width along radius r.
 func ring(c canvas.Canvas, r, width float64, col color.Color) {
@@ -50,15 +44,15 @@ func navSign(g canvas.Canvas, control int, filled bool) {
 		if filled {
 			g.Polygon(house, theme.Black)
 		}
-		strokes(g, theme.Black, navStroke, house)
+		screens.Strokes(g, theme.Black, navStroke, house)
 	case layout.NavRandom:
-		strokes(g, theme.Black, navStroke, crossing...)
+		screens.Strokes(g, theme.Black, navStroke, crossing...)
 	case layout.NavBookmarks:
 		bookmark(g, filled)
 	case layout.NavRecent:
 		const face = 25
 		ring(g, face, navStroke, theme.Black)
-		strokes(g, theme.Black, navStroke, hands)
+		screens.Strokes(g, theme.Black, navStroke, hands)
 	}
 }
 
@@ -67,5 +61,5 @@ func bookmark(g canvas.Canvas, filled bool) {
 	if filled {
 		g.Polygon(ribbon, theme.Black)
 	}
-	strokes(g, theme.Black, navStroke, ribbon)
+	screens.Strokes(g, theme.Black, navStroke, ribbon)
 }

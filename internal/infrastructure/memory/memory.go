@@ -11,64 +11,24 @@ import (
 	"io/fs"
 	"os"
 
-	"remarkablepro-common/infrastructure/atomic"
 	"remarkablepro-common/infrastructure/jsonkey"
+	"remarkablepro-common/infrastructure/statefile"
 
 	"curiovault/internal/application"
 )
 
 const (
-	// Format versions the state file.
-	Format = 1
+	// format versions the state file.
+	format = 1
 	// CategoriesOffKey is the settings' key holding the categories turned off.
 	CategoriesOffKey = "categoriesOff"
-	// asideExt marks a state file that could not be read.
-	asideExt = ".unread"
 )
 
-// ErrFormat refuses a state written in another format.
-var ErrFormat = errors.New("state in another format")
-
 // State implements the application's StateStore over one file.
-type State struct{ path string }
+type State = statefile.File[application.State]
 
 // NewState keeps the state at path.
-func NewState(path string) State { return State{path: path} }
-
-type stateFile struct {
-	Format int
-	State  application.State
-}
-
-// Read is the state kept, the zero one when there is no file. A file that
-// cannot be read is moved aside before the error is answered, so the next
-// save does not write over what may still be saved from it by hand.
-func (s State) Read() (application.State, error) {
-	raw, err := os.ReadFile(s.path)
-	if errors.Is(err, fs.ErrNotExist) {
-		return application.State{}, nil
-	}
-	var f stateFile
-	if err == nil {
-		err = json.Unmarshal(raw, &f)
-	}
-	if err == nil && f.Format != Format {
-		err = fmt.Errorf("%w: %d, want %d", ErrFormat, f.Format, Format)
-	}
-	if err != nil {
-		return application.State{}, errors.Join(fmt.Errorf("state file %s: %w", s.path, err), os.Rename(s.path, s.path+asideExt))
-	}
-	return f.State, nil
-}
-
-// Write keeps st in place of the state before it.
-func (s State) Write(st application.State) error {
-	raw, err := json.Marshal(stateFile{Format: Format, State: st})
-	if err != nil {
-		return err
-	}
-	return atomic.Write(s.path, raw)
-}
+func NewState(path string) State { return statefile.New[application.State](path, format) }
 
 // Settings implements the application's SettingsStore over the settings file.
 type Settings struct{ path string }

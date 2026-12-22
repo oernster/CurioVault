@@ -5,6 +5,7 @@ import (
 
 	"remarkablepro-common/domain/text"
 	"remarkablepro-common/ui/canvas"
+	"remarkablepro-common/ui/screens"
 
 	"curiovault/internal/application"
 	"curiovault/internal/domain"
@@ -91,20 +92,13 @@ func (p *Painter) masthead(c canvas.Canvas, f application.Front, note string) {
 		c.StyledText(application.Subtitle, mid, layout.SubtitleY, layout.ReadPx, canvas.SerifItalic, theme.Black, canvas.Middle)
 	} else {
 		room := p.g.Right - layout.Margin - 2*(layout.EmblemSide+besideEmblem)
-		p.note(c, note, mid, layout.SubtitleY, room, canvas.Middle)
+		screens.Note(c, note, mid, layout.SubtitleY, room, canvas.Middle)
 	}
 	c.Text(f.Date, layout.Margin, layout.DateY, layout.ReadPx, false, theme.Black, canvas.Start)
 	c.Text(f.Edition, p.g.Right, layout.DateY, layout.ReadPx, false, theme.Black, canvas.End)
 	for _, r := range p.g.Masthead {
 		rule(c, r)
 	}
-}
-
-// note says something in red, in letters with no blended edge, which on the
-// panel would wash the red out.
-func (p *Painter) note(c canvas.Canvas, note string, x, y, room int, a canvas.Anchor) {
-	line := text.FitWords(note, c.Fits(room, layout.ReadPx, true))
-	c.SolidText(line, x, y, layout.ReadPx, canvas.SansBold, theme.Note, a)
 }
 
 // tile draws a category's tile (FR-002): its sign on its colour with its name

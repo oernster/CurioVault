@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"remarkablepro-common/domain/surface"
+	"remarkablepro-common/testkit"
 	"remarkablepro-common/ui/screens"
 
 	"curiovault/internal/application"
@@ -16,14 +17,14 @@ import (
 func TestWhatIsNotKeptIsSaid(t *testing.T) {
 	t.Parallel()
 	r := newRig(t)
-	r.store.readErr, r.store.writeErr = errDown, errDown
+	r.store.readErr, r.store.writeErr = testkit.ErrDown, testkit.ErrDown
 	r.start()
 	r.sees("front Edition 1,", "4 held", application.NoteUnread)
 	r.tap(geo.Lead.Box)
 	r.sees("article instruments 1 0/", "marked false: ")
 	r.tap(geo.Bookmark)
 	r.sees("article instruments 1 0/", "marked true: "+application.NoteNotSaved)
-	r.lib.drop("astronomy 1")
+	r.lib.Drop("astronomy 1")
 	r.tap(geo.Reader.StoryBack)
 	r.sees("front Edition 1, 8 tiles, 7 items")
 }
@@ -33,10 +34,10 @@ func TestWhatIsNotKeptIsSaid(t *testing.T) {
 func TestAFrontPictureIsTriedAgain(t *testing.T) {
 	t.Parallel()
 	r := newRig(t)
-	r.web.bad = "instruments 1.jpg"
+	r.web.Bad = "instruments 1.jpg"
 	r.start()
 	r.sees("front Edition 1,", "3 held, 0 pending")
-	r.web.set(func(w *web) { w.bad = "" })
+	r.web.Set(func(w *testkit.Web) { w.Bad = "" })
 	r.control(layout.NavRecent)
 	r.sees("list Recent")
 	r.control(layout.NavHome)
@@ -51,7 +52,7 @@ func TestARestart(t *testing.T) {
 	before.stopped()
 	r := newRig(t)
 	r.store, r.lib, r.web = before.store, before.lib, before.web
-	r.web.set(func(w *web) { w.down = true })
+	r.web.Set(func(w *testkit.Web) { w.Err = testkit.ErrDown })
 	r.start()
 	r.sees("front Edition 1,", "4 held, 0 pending")
 	r.pass(tomorrow)
@@ -66,7 +67,7 @@ func TestBackToAnArticleGone(t *testing.T) {
 	r.sees("article instruments 1 0/")
 	r.control(layout.NavRandom)
 	r.sees("article instruments 2 0/")
-	r.lib.drop("instruments 1")
+	r.lib.Drop("instruments 1")
 	r.tap(geo.Reader.StoryBack)
 	r.sees("front Edition 1,", application.NoteNoArticle)
 }
@@ -75,7 +76,7 @@ func TestBackToAnArticleGone(t *testing.T) {
 func TestAnArticleThatCannotBeRead(t *testing.T) {
 	t.Parallel()
 	r := used(t)
-	r.lib.drop("instruments 1")
+	r.lib.Drop("instruments 1")
 	r.tap(geo.Lead.Box)
 	r.sees("front Edition 1,", application.NoteNoArticle)
 }
@@ -85,23 +86,19 @@ func TestAnArticleThatCannotBeRead(t *testing.T) {
 func TestAFaultIsAScreen(t *testing.T) {
 	t.Parallel()
 	r := newRig(t)
-	r.web.boom = true
+	r.web.Boom = true
 	r.start()
 	r.sees("message " + InternalFault)
-	r.web.set(func(w *web) { w.boom = false })
+	r.web.Set(func(w *testkit.Web) { w.Boom = false })
 	r.pass(application.RetryAfter)
 	r.sees("front Edition 1,", "4 held")
-	if !r.log.says("panic: web bug") {
+	if !r.log.Says("panic: web bug") {
 		t.Error("the log does not say why")
 	}
-	r.lib.mu.Lock()
-	r.lib.boom = "instruments 1"
-	r.lib.mu.Unlock()
+	r.lib.Boom("instruments 1")
 	r.screen.Turn(t, surface.Portrait)
 	r.sees("message " + InternalFault)
-	r.lib.mu.Lock()
-	r.lib.boom = ""
-	r.lib.mu.Unlock()
+	r.lib.Boom("")
 	r.control(layout.NavHome)
 	r.sees("front Edition 1,")
 }
@@ -110,12 +107,12 @@ func TestAFaultIsAScreen(t *testing.T) {
 func TestAFaultInAPictureOrRandom(t *testing.T) {
 	t.Parallel()
 	r := used(t)
-	r.web.set(func(w *web) { w.boom, w.kept = true, map[string]bool{} })
+	r.web.Set(func(w *testkit.Web) { w.Boom, w.Kept = true, map[string]bool{} })
 	r.pass(tomorrow)
 	r.sees("message " + InternalFault)
 	for _, topics := range lists(20) {
 		for _, topic := range topics {
-			r.lib.drop(topic.Title)
+			r.lib.Drop(topic.Title)
 		}
 	}
 	r.control(layout.NavRandom)

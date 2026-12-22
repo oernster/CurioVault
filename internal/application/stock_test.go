@@ -7,6 +7,8 @@ import (
 	"slices"
 	"testing"
 
+	"remarkablepro-common/application/reading"
+
 	"curiovault/internal/domain"
 )
 
@@ -19,7 +21,7 @@ func stockOf(w *web, lib *shelf, pics *album, log *logLines) Stock {
 func TestAnEditionIsFetchedAndKept(t *testing.T) {
 	t.Parallel()
 	l := lists(10)
-	w := &web{errs: map[string]error{"astronomy 1": fmt.Errorf("HTTP 404: %w", ErrNoArticle)}}
+	w := &web{errs: map[string]error{"astronomy 1": fmt.Errorf("HTTP 404: %w", reading.ErrNoArticle)}}
 	lib, pics, log := newShelf(sample(l["instruments"][0])), newAlbum(), &logLines{}
 	pics.errs["https://example.com/astronomy 2.jpg"] = errDown
 	p, err := stockOf(w, lib, pics, log).Edition(context.Background(), draft(l))
@@ -40,7 +42,7 @@ func TestAnEditionIsFetchedAndKept(t *testing.T) {
 	log.want(t, "astronomy 1", "astronomy 2.jpg")
 
 	refusing := newAlbum()
-	refusing.errs["https://example.com/instruments 1.jpg"] = ErrRefused
+	refusing.errs["https://example.com/instruments 1.jpg"] = reading.ErrRefused
 	if _, err := stockOf(&web{}, lib, refusing, &logLines{}).Edition(context.Background(), draft(l)); err != nil || len(refusing.asked) != 1 {
 		t.Errorf("a refused picture: %v after %q", err, refusing.asked)
 	}
@@ -56,13 +58,13 @@ func TestAnEditionThatCannotBeFilled(t *testing.T) {
 		}
 	}
 	w, log := &web{errs: down}, &logLines{}
-	if _, err := stockOf(w, newShelf(), newAlbum(), log).Edition(context.Background(), draft(lists(10))); !errors.Is(err, errDown) || len(w.asked) != giveUpAfter {
+	if _, err := stockOf(w, newShelf(), newAlbum(), log).Edition(context.Background(), draft(lists(10))); !errors.Is(err, errDown) || len(w.asked) != reading.GiveUpAfter {
 		t.Errorf("with the network down: %v after %d topics", err, len(w.asked))
 	}
 	log.want(t, "down", "down", "down")
 
-	w = &web{errs: map[string]error{"instruments 1": fmt.Errorf("HTTP 429: %w", ErrRefused)}}
-	if _, err := stockOf(w, newShelf(), newAlbum(), &logLines{}).Edition(context.Background(), draft(lists(10))); !errors.Is(err, ErrRefused) || len(w.asked) != 1 {
+	w = &web{errs: map[string]error{"instruments 1": fmt.Errorf("HTTP 429: %w", reading.ErrRefused)}}
+	if _, err := stockOf(w, newShelf(), newAlbum(), &logLines{}).Edition(context.Background(), draft(lists(10))); !errors.Is(err, reading.ErrRefused) || len(w.asked) != 1 {
 		t.Errorf("a refusal: %v after %q", err, w.asked)
 	}
 	few := lists(1)
@@ -98,7 +100,7 @@ func TestTheBodiesPicturesAreKept(t *testing.T) {
 	log.want(t, "Unkept")
 
 	refusing := newAlbum()
-	refusing.errs["https://example.com/astronomy 1.jpg"] = ErrRefused
+	refusing.errs["https://example.com/astronomy 1.jpg"] = reading.ErrRefused
 	s.Pictures = refusing
 	s.Bodies(context.Background(), topics)
 	if len(refusing.asked) != 1 {
@@ -110,7 +112,7 @@ func TestTheBodiesPicturesAreKept(t *testing.T) {
 	}
 	s.Pictures = down
 	s.Bodies(context.Background(), topics)
-	if len(down.asked) != giveUpAfter {
+	if len(down.asked) != reading.GiveUpAfter {
 		t.Errorf("with the network down asked for %q", down.asked)
 	}
 	ctx, stop := context.WithCancel(context.Background())

@@ -6,6 +6,7 @@ import (
 	"math"
 
 	"remarkablepro-common/ui/canvas"
+	"remarkablepro-common/ui/screens"
 
 	"curiovault/internal/ui/theme"
 )
@@ -55,17 +56,17 @@ func categorySign(c canvas.Canvas, key string, r image.Rectangle) {
 			hub    = 9.5
 		)
 		ring(g, radius, signStroke, ink)
-		strokes(g, ink, signStroke, line{{-hand, hand}, {hand, -hand}})
-		strokes(g, ink, level, line{{-radius, 0}, {radius, 0}})
+		screens.Strokes(g, ink, signStroke, line{{-hand, hand}, {hand, -hand}})
+		screens.Strokes(g, ink, level, line{{-radius, 0}, {radius, 0}})
 		g.Disc(0, 0, hub, ink)
 	case "astronomy": // a planet in its ring
 		const body, wide, high, tilt = 23.5, 40, 12, -22 * math.Pi / 180
 		g.Disc(0, 0, body, ink)
-		strokes(g, ink, signStroke, ellipse(wide, high, tilt))
+		screens.Strokes(g, ink, signStroke, ellipse(wide, high, tilt))
 	case "archaeology":
-		strokes(g, ink, signStroke, temple...)
+		screens.Strokes(g, ink, signStroke, temple...)
 	case "geography": // two peaks, the higher one capped with snow
-		strokes(g, ink, signStroke, peaks, snow)
+		screens.Strokes(g, ink, signStroke, peaks, snow)
 	case "microscopy":
 		microscope(g, ink)
 	case "inventions": // a cogwheel
@@ -77,7 +78,7 @@ func categorySign(c canvas.Canvas, key string, r image.Rectangle) {
 			g.Polygon(bar(root*cos, root*sin, tip*cos, tip*sin, tooth), ink)
 		}
 	case "history": // an hourglass, its sand run down
-		strokes(g, ink, signStroke, glass...)
+		screens.Strokes(g, ink, signStroke, glass...)
 		g.Polygon(sand, ink)
 	case "extremes":
 		g.Polygon(lightning, ink)
@@ -99,7 +100,7 @@ func microscope(g canvas.Canvas, ink color.Color) {
 		sin, cos := math.Sincos(float64(deg) * math.Pi / 180)
 		arm = append(arm, [2]float64{armX + wide*cos, armY + high*sin})
 	}
-	strokes(g, ink, signStroke, arm, line{{-28, 34}, {28, 34}}, line{{-22, 12}, {8, 12}})
+	screens.Strokes(g, ink, signStroke, arm, line{{-28, 34}, {28, 34}}, line{{-22, 12}, {8, 12}})
 }
 
 // bar is the outline of a straight bar of a width with square ends.

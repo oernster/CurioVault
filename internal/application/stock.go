@@ -6,12 +6,10 @@ import (
 	"fmt"
 	"slices"
 
+	"remarkablepro-common/application/reading"
+
 	"curiovault/internal/domain"
 )
-
-// giveUpAfter is how many topics in a row may fail for a reason other than
-// having no article before the network is taken to be down.
-const giveUpAfter = 3
 
 // ErrTooFew is an edition that ran out of topics to fill it with.
 var ErrTooFew = errors.New("too few topics could be fetched")
@@ -24,6 +22,15 @@ type Stock struct {
 	Shuffle  domain.Shuffle
 	Log      Logger
 }
+
+// shared is the shared module's stock, which fetches and keeps one article.
+func (s Stock) shared() reading.Stock {
+	return reading.Stock{Source: s.Source, Library: s.Library, Pictures: s.Pictures, Log: s.Log}
+}
+
+// Bodies fetches every picture the topics' articles show, so they can be read
+// with the network off (FR-015).
+func (s Stock) Bodies(ctx context.Context, topics []domain.Topic) { s.shared().Bodies(ctx, topics) }
 
 // Edition fills d with topics whose words are kept, fetching those that are
 // not (FR-015), then fetches the front page's pictures. A topic that cannot
@@ -49,12 +56,12 @@ func (s Stock) Edition(ctx context.Context, d domain.Draft) (domain.Prepared, er
 			d, failed = d.Take(), 0
 			continue
 		}
-		if ctx.Err() != nil || errors.Is(err, ErrRefused) {
+		if ctx.Err() != nil || errors.Is(err, reading.ErrRefused) {
 			return domain.Prepared{}, err
 		}
 		s.Log.Printf("topic %q: %v", t.Title, err)
-		if !errors.Is(err, ErrNoArticle) {
-			if failed++; failed == giveUpAfter {
+		if !errors.Is(err, reading.ErrNoArticle) {
+			if failed++; failed == reading.GiveUpAfter {
 				return domain.Prepared{}, err
 			}
 		}
@@ -62,37 +69,11 @@ func (s Stock) Edition(ctx context.Context, d domain.Draft) (domain.Prepared, er
 	}
 	p := d.Prepared()
 	for _, t := range p.Edition.Topics[:domain.Pictured] {
-		if a, ok := s.kept(t.Title); ok && a.Main.Usable() && ended(ctx, s.keep(ctx, a.Main)) {
+		if a, ok := s.shared().Kept(t.Title); ok && a.Main.Usable() && reading.Ended(ctx, s.shared().Keep(ctx, a.Main)) {
 			break
 		}
 	}
 	return p, ctx.Err()
-}
-
-// Bodies fetches every picture the topics' articles show, so they can be read
-// with the network off (FR-015). It stops when the source refuses and after
-// several failures in a row.
-func (s Stock) Bodies(ctx context.Context, topics []domain.Topic) {
-	failed := 0
-	for _, t := range topics {
-		a, ok := s.kept(t.Title)
-		if !ok {
-			continue
-		}
-		for _, p := range a.Pictures() {
-			err := s.keep(ctx, p)
-			if ended(ctx, err) {
-				return
-			}
-			if err == nil {
-				failed = 0
-				continue
-			}
-			if failed++; failed == giveUpAfter {
-				return
-			}
-		}
-	}
 }
 
 // Random is an article of a chosen category that present does not show
@@ -115,48 +96,13 @@ func (s Stock) Random(ctx context.Context, chosen []domain.Category, lists domai
 		if i > 0 {
 			continue
 		}
-		a, err := s.Source.Article(ctx, t)
-		if err == nil {
-			err = s.Library.Save(a)
-		}
+		err := s.shared().Fetch(ctx, t)
 		if err == nil {
 			return t.Title, true
 		}
 		s.Log.Printf("random article %q: %v", t.Title, err)
 	}
 	return "", false
-}
-
-// kept is the kept article titled title; a failure to read it is logged.
-func (s Stock) kept(title string) (domain.Article, bool) {
-	return load(s.Library, s.Log, title)
-}
-
-func load(lib Library, log Logger, title string) (domain.Article, bool) {
-	a, err := lib.Load(title)
-	if err != nil {
-		log.Printf("reading %q: %v", title, err)
-		return domain.Article{}, false
-	}
-	return a, true
-}
-
-// keep fetches p unless it is kept, logging a failure.
-func (s Stock) keep(ctx context.Context, p domain.Picture) error {
-	if s.Pictures.Has(p.Link) {
-		return nil
-	}
-	_, err := s.Pictures.Picture(ctx, p.Link)
-	if err != nil && ctx.Err() == nil {
-		s.Log.Printf("picture %s: %v", p.Name, err)
-	}
-	return err
-}
-
-// ended reports whether to stop asking after err: the run is over, else the
-// source refuses.
-func ended(ctx context.Context, err error) bool {
-	return ctx.Err() != nil || errors.Is(err, ErrRefused)
 }
 
 // Wanted are the topics of present and next, each once: whose pictures are

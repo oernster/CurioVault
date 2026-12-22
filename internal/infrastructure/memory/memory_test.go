@@ -1,7 +1,6 @@
 package memory
 
 import (
-	"errors"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -38,26 +37,6 @@ func TestTheStateIsKeptWhole(t *testing.T) {
 	}
 	if got, err := s.Read(); err != nil || !reflect.DeepEqual(got, want) {
 		t.Errorf("read back %+v, %v", got, err)
-	}
-}
-
-// A state that cannot be read is said and moved aside, never written over.
-func TestAStateThatCannotBeReadIsMovedAside(t *testing.T) {
-	t.Parallel()
-	for name, text := range map[string]string{"damaged": "{", "another format": `{"Format": 99}`} {
-		path := filepath.Join(t.TempDir(), "state.json")
-		write(t, path, text)
-		s := NewState(path)
-		_, err := s.Read()
-		if err == nil || name == "another format" && !errors.Is(err, ErrFormat) {
-			t.Errorf("%s: %v", name, err)
-		}
-		if err := s.Write(application.State{}); err != nil {
-			t.Fatal(err)
-		}
-		if aside, err := os.ReadFile(path + asideExt); err != nil || string(aside) != text {
-			t.Errorf("%s: set aside %q, %v", name, aside, err)
-		}
 	}
 }
 

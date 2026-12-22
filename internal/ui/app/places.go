@@ -6,8 +6,7 @@ import (
 	"slices"
 	"time"
 
-	"remarkablepro-common/application/story"
-	"remarkablepro-common/domain/surface"
+	"remarkablepro-common/ui/reader"
 	"remarkablepro-common/ui/screens"
 
 	"curiovault/internal/application"
@@ -35,15 +34,6 @@ type place struct {
 	page     int
 }
 
-// reader is the article showing, laid out for one layout; none when title is
-// empty.
-type reader struct {
-	title   string
-	reading application.Reading
-	laid    screens.StoryLayout
-	laidFor surface.Layout
-}
-
 // top is the place showing; nil on the front page.
 func (a *App) top() *place {
 	if len(a.places) == 0 {
@@ -64,7 +54,7 @@ func (a *App) draw(ctx context.Context) {
 		case top != nil && top.kind == article:
 			frame = a.drawArticle(ctx, p, top)
 		case top != nil:
-			a.load(ctx)
+			a.pictures.Load(ctx, a.wants)
 			l, marked := a.list(*top)
 			top.page = min(top.page, p.ListPages(len(l.Entries))-1)
 			frame = p.List(l, top.page, a.note, marked)
@@ -87,60 +77,33 @@ func (a *App) list(pl place) (application.List, int) {
 	case recent:
 		return a.d.Composer.Recent(a.d.Cabinet.History), layout.NavRecent
 	}
-	return a.d.Composer.Category(pl.category), paint.NoControl
+	return a.d.Composer.Category(pl.category), screens.NoControl
 }
 
 // reads makes title the article at hand; false when it cannot be read.
 func (a *App) reads(title string) bool {
-	if a.reader.title == title {
+	if a.article.Title == title {
 		return true
 	}
 	r, ok := a.d.Composer.Article(title)
 	if ok {
-		a.reader = reader{title: title, reading: r}
+		a.article = reader.Article{Title: title, Reading: r}
 	}
 	return ok
 }
 
 // drawArticle draws the page of the article pl is on, its pictures and those
-// of the page after it being read. A picture that could not be had goes, its
-// caption with it, giving its space to the words (FR-019).
+// of the page after it being read (FR-019).
 func (a *App) drawArticle(ctx context.Context, p Painter, pl *place) *image.RGBA {
-	r := &a.reader
-	body := r.reading.View.Body
-	for i, pic := range r.reading.Pictures {
-		if img, tried := a.pics[wholeOf(pic)]; tried && img == nil {
-			body[i] = story.Block{}
-			delete(r.reading.Pictures, i)
-			r.laid = screens.StoryLayout{}
-		}
-	}
-	if l := p.Shared().Layout; r.laid.Pages() == 0 || r.laidFor != l {
-		r.laid, r.laidFor = p.Lay(r.reading.View), l
-	}
-	pl.page = max(0, min(pl.page, r.laid.Pages()-1))
-	var groups [2][]want
-	for i, pic := range r.reading.Pictures {
-		body[i].Picture = nil
-		for ahead := range groups {
-			if r.laid.Holds(pl.page+ahead, i) {
-				w := wholeOf(pic)
-				groups[ahead] = append(groups[ahead], w)
-				if img := a.pics[w]; img != nil {
-					body[i].Picture = img
-				}
-			}
-		}
-	}
-	a.load(ctx, groups[:]...)
-	return p.Article(r.reading, r.laid, pl.page, a.note, a.d.Cabinet.Marked(r.title))
+	pl.page = a.article.Turn(ctx, a.pictures, a.wants, p.Shared().Layout, p.Lay, pl.page)
+	return p.Article(a.article.Reading, a.article.Laid, pl.page, a.note, a.d.Cabinet.Marked(a.article.Title))
 }
 
 // open shows the article titled title over what is showing (FR-022) and puts
 // it in the history (FR-034).
 func (a *App) open(ctx context.Context, title string) {
 	a.act()
-	a.reader = reader{} // read afresh, so a picture once missing is tried again
+	a.article = reader.Article{} // read afresh, so a picture once missing is tried again
 	if a.reads(title) {
 		a.places = append(a.places, place{kind: article, title: title})
 		a.d.Cabinet.Opened(title)
@@ -164,7 +127,7 @@ func (a *App) tap(ctx context.Context, at image.Point) (gone bool) {
 	marked := layout.NavHome
 	var l application.List
 	if top != nil {
-		if marked = paint.NoControl; top.kind != article {
+		if marked = screens.NoControl; top.kind != article {
 			l, marked = a.list(*top)
 		}
 	}
@@ -176,7 +139,7 @@ func (a *App) tap(ctx context.Context, at image.Point) (gone bool) {
 	case top == nil:
 		a.tapFront(ctx, p, at)
 	case top.kind == article:
-		a.tapPages(ctx, p, at, a.laid.Pages())
+		a.tapPages(ctx, p, at, a.article.Laid.Pages())
 		if at.In(p.Geometry().Bookmark) {
 			a.act()
 			a.note = a.d.Cabinet.Mark(top.title)

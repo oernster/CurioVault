@@ -6,6 +6,7 @@ import (
 	"remarkablepro-common/application/story"
 	"remarkablepro-common/domain/text"
 	"remarkablepro-common/ui/canvas"
+	"remarkablepro-common/ui/reader"
 	"remarkablepro-common/ui/screens"
 
 	"curiovault/internal/application"
@@ -15,18 +16,11 @@ import (
 )
 
 // ListPages is how many pages a list of n entries takes, at least one.
-func (p *Painter) ListPages(n int) int {
-	per := len(p.g.Rows)
-	return max(1, (n+per-1)/per)
-}
+func (p *Painter) ListPages(n int) int { return screens.Pages(n, len(p.g.Rows)) }
 
 // OnPage are the places in a list of n entries that page shows, from and up
 // to.
-func (p *Painter) OnPage(n, page int) (from, to int) {
-	per := len(p.g.Rows)
-	from = min(page*per, n)
-	return from, min(from+per, n)
-}
+func (p *Painter) OnPage(n, page int) (from, to int) { return screens.OnPage(n, len(p.g.Rows), page) }
 
 // List draws a page of a list (FR-030, FR-032, FR-034): each entry's sign,
 // title and short description, else what the list says when it has none
@@ -35,7 +29,7 @@ func (p *Painter) List(l application.List, page int, note string, marked int) *i
 	c := p.newFrame()
 	c.Text(l.Title, layout.Margin, screens.StoryTitleY, screens.StoryTitlePx, true, theme.Black, canvas.Start)
 	if note != "" {
-		p.note(c, note, layout.Margin, p.g.UnderY, p.g.Right-layout.Margin, canvas.Start)
+		screens.Note(c, note, layout.Margin, screens.PagedUnderY, p.g.Right-layout.Margin, canvas.Start)
 	}
 	if len(l.Entries) == 0 {
 		body := p.g.Reader.StoryBody
@@ -72,16 +66,7 @@ func (p *Painter) Lay(v story.View) screens.StoryLayout { return p.reader.LaySto
 // Article draws a page of an article laid out by Lay (FR-023): its short
 // description under its title, else note; marked fills its bookmark (FR-032).
 func (p *Painter) Article(r application.Reading, l screens.StoryLayout, page int, note string, marked bool) *image.RGBA {
-	img := p.reader.LaidStory(r.View, l, page, screens.BackLabel)
-	c := canvas.Over(p.fonts, img)
-	y := p.g.UnderY + l.Down()
-	room := p.g.Right - layout.Margin
-	if note != "" {
-		p.note(c, note, layout.Margin, y, room, canvas.Start)
-	} else {
-		short := text.FitWords(r.Short, c.StyledFits(room, layout.ReadPx, canvas.SerifItalic))
-		c.StyledText(short, layout.Margin, y, layout.ReadPx, canvas.SerifItalic, theme.Black, canvas.Start)
-	}
+	c := reader.Page(p.reader, p.g.Reader, p.fonts, r, l, page, note)
 	const (
 		edge = 6
 		span = 80 // units across the button, so the ribbon stands clear of its edge
@@ -89,6 +74,6 @@ func (p *Painter) Article(r application.Reading, l screens.StoryLayout, page int
 	b := p.g.Bookmark
 	c.Panel(b, screens.Radius, edge, nil, theme.Black)
 	bookmark(at(c, b, span), marked)
-	p.foot(c, NoControl)
-	return img
+	p.foot(c, screens.NoControl)
+	return c.Img
 }

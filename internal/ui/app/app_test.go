@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"remarkablepro-common/domain/surface"
+	"remarkablepro-common/testkit"
 
 	"curiovault/internal/application"
 	"curiovault/internal/domain"
@@ -50,7 +51,7 @@ func (r *rig) pass(d time.Duration) {
 func TestEachDayBringsAnEdition(t *testing.T) {
 	t.Parallel()
 	r := used(t)
-	r.web.set(func(w *web) { w.down = true })
+	r.web.Set(func(w *testkit.Web) { w.Err = testkit.ErrDown })
 	r.pass(time.Hour)
 	r.pass(tomorrow)
 	r.sees("front Edition 2,", "8 items")
@@ -79,13 +80,13 @@ func TestReadingIsNotInterrupted(t *testing.T) {
 func TestANewEditionByHand(t *testing.T) {
 	t.Parallel()
 	r := used(t)
-	r.web.set(func(w *web) { w.down = true })
+	r.web.Set(func(w *testkit.Web) { w.Err = testkit.ErrDown })
 	r.menu(layout.MenuNewEdition)
 	r.sees("front Edition 2,")
 	r.menu(layout.MenuNewEdition)
 	r.sees("front Edition 2,", ": "+application.NoteFetching)
 	r.sees("front Edition 2,", ": "+application.NoteNoEdition)
-	r.web.set(func(w *web) { w.down = false })
+	r.web.Set(func(w *testkit.Web) { w.Err = nil })
 	r.pass(application.RetryAfter - time.Second)
 	if r.lib.Has("archaeology 3") {
 		t.Error("tried again too soon")
@@ -102,16 +103,16 @@ func TestAnEditionDueWhileARetryWaits(t *testing.T) {
 	gate := make(chan struct{})
 	r.start()
 	r.sees("front Edition 1,", "4 held")
-	r.web.set(func(w *web) { w.held = gate })
+	r.web.Set(func(w *testkit.Web) { w.Held = gate })
 	r.menu(layout.MenuCategories) // a change of categories has it fetched afresh
 	r.sees(toggled())
 	r.tap(geo.ChoiceButtons(len(domain.Categories))[0])
 	r.sees(toggled(0))
-	r.web.set(func(w *web) { w.down = true })
+	r.web.Set(func(w *testkit.Web) { w.Err = testkit.ErrDown })
 	r.tap(geo.ChoiceButtons(len(domain.Categories))[len(domain.Categories)])
 	r.sees("front Edition 1, 7 tiles")
 	close(gate)
-	r.eventually("the failure", func() bool { return r.log.says("next edition:") })
+	r.eventually("the failure", func() bool { return r.log.Says("next edition:") })
 	r.pass(tomorrow)
 	r.sees("front Edition 1,", application.NoteNoEdition)
 }
@@ -122,7 +123,7 @@ func TestTheTabletIsHeldAwakeWhileFetching(t *testing.T) {
 	t.Parallel()
 	r := newRig(t)
 	gate := make(chan struct{})
-	r.web.held = gate
+	r.web.Held = gate
 	r.start()
 	r.sees("message " + application.FirstTitle)
 	if r.holds.Held() == 0 {
@@ -133,11 +134,11 @@ func TestTheTabletIsHeldAwakeWhileFetching(t *testing.T) {
 	r.eventually("the tablet let go", func() bool { return r.holds.Held() == 0 })
 	for _, topics := range lists(20) {
 		for _, topic := range topics {
-			r.lib.drop(topic.Title)
+			r.lib.Drop(topic.Title)
 		}
 	}
 	again := make(chan struct{})
-	r.web.set(func(w *web) { w.held = again })
+	r.web.Set(func(w *testkit.Web) { w.Held = again })
 	r.control(layout.NavRandom)
 	r.eventually("a hold for Random", func() bool { return r.holds.Held() == 1 })
 	close(again)
@@ -150,12 +151,12 @@ func TestTheTabletIsHeldAwakeWhileFetching(t *testing.T) {
 func TestAFirstStartWithNoNetwork(t *testing.T) {
 	t.Parallel()
 	r := newRig(t)
-	r.web.down = true
+	r.web.Err = testkit.ErrDown
 	r.start()
 	r.sees("message " + application.FirstTitle)
 	r.sees("message " + application.OfflineTitle)
 	r.tap(geo.Lead.Box)
-	r.web.set(func(w *web) { w.down = false })
+	r.web.Set(func(w *testkit.Web) { w.Err = nil })
 	r.menu(layout.MenuNewEdition)
 	r.sees("message " + application.FirstTitle)
 	r.sees("front Edition 1,")
@@ -218,7 +219,7 @@ func TestAListKeepsItsPage(t *testing.T) {
 	r.sees("article archaeology ")
 	r.tap(geo.Reader.StoryBack)
 	r.sees("list Archaeology 1,")
-	r.lib.drop("archaeology 9")
+	r.lib.Drop("archaeology 9")
 	r.screen.Turn(t, surface.Landscape)
 	if f := r.sees("list Archaeology 1, 19"); f.Layout != surface.Landscape {
 		t.Error("the list did not turn")
@@ -252,7 +253,7 @@ func TestTurningKeepsThePlace(t *testing.T) {
 func TestAnArticlesPictures(t *testing.T) {
 	t.Parallel()
 	r := used(t)
-	r.web.set(func(w *web) { w.bad = " last.jpg" })
+	r.web.Set(func(w *testkit.Web) { w.Bad = testkit.LastPicture })
 	r.tap(geo.Lead.Box)
 	r.sees("article instruments 1 0/", "1 of 2 pictures")
 	// Turned this fast, the pages may leave the picture's behind before it has
@@ -266,7 +267,7 @@ func TestAnArticlesPictures(t *testing.T) {
 		r.tap(geo.Reader.StoryPrev)
 		r.sees("of 1 pictures")
 	}
-	r.web.set(func(w *web) { w.bad = "" })
+	r.web.Set(func(w *testkit.Web) { w.Bad = "" })
 	r.tap(geo.Reader.StoryBack)
 	r.sees("front")
 	r.tap(geo.Lead.Box)
@@ -285,11 +286,11 @@ func TestRandom(t *testing.T) {
 
 	for _, topics := range lists(20) {
 		for _, topic := range topics[1:] { // all but the front page's
-			r.lib.drop(topic.Title)
+			r.lib.Drop(topic.Title)
 		}
 	}
 	gate := make(chan struct{})
-	r.web.set(func(w *web) { w.held = gate })
+	r.web.Set(func(w *testkit.Web) { w.Held = gate })
 	r.forget(NoteDelay)
 	r.control(layout.NavRandom)
 	r.fire(NoteDelay)
@@ -298,7 +299,7 @@ func TestRandom(t *testing.T) {
 	r.control(layout.NavRecent)
 	r.sees("list Recent")
 	r.control(layout.NavRandom)
-	r.web.set(func(w *web) { w.down = true })
+	r.web.Set(func(w *testkit.Web) { w.Err = testkit.ErrDown })
 	close(gate)
 	r.sees("list Recent", ": "+application.NoteNoRandom)
 }

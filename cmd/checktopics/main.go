@@ -19,11 +19,12 @@ import (
 	"slices"
 	"strings"
 
+	"remarkablepro-common/application/reading"
+	"remarkablepro-common/infrastructure/pace"
+	"remarkablepro-common/infrastructure/wikipedia"
+
 	"curiovault"
-	"curiovault/internal/application"
-	"curiovault/internal/infrastructure/pace"
 	"curiovault/internal/infrastructure/topics"
-	"curiovault/internal/infrastructure/wikipedia"
 )
 
 // slower stretches the app's own gap between requests: the check asks far
@@ -50,7 +51,7 @@ func run(category string) ([]wikipedia.Finding, error) {
 	if err != nil {
 		return nil, err
 	}
-	rules := pace.Rules{Gap: slower * application.FetchGap, Limit: application.FetchTimeout, Patience: application.FetchPatience, Rest: application.RetryAfter}
+	rules := pace.Rules{Gap: slower * reading.FetchGap, Limit: reading.FetchTimeout, Patience: reading.FetchPatience, Rest: reading.RetryAfter}
 	client := pace.New(http.DefaultTransport, rules, pace.SystemClock{}, curiovault.Agent()).Client(wikipedia.Kind)
 	source := wikipedia.New(client, wikipedia.API, log.Default())
 	var out []wikipedia.Finding

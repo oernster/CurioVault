@@ -43,11 +43,6 @@ func Chosen(off []string) []Category {
 	return out
 }
 
-// Topic is one entry of a category's list: the title of a Wikipedia article,
-// its category's key; Picture names the Wikimedia Commons file to use where the
-// article's own main picture is not.
-type Topic struct{ Title, Category, Picture string }
-
 // Lists are every category's topics by the category's key.
 type Lists map[string][]Topic
 

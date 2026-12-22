@@ -12,22 +12,17 @@ import (
 	"fmt"
 	"image/png"
 	"log"
-	"net/http"
 	"os"
 	"path/filepath"
 	"strings"
 	"time"
 
-	"remarkablepro-common/infrastructure/kept"
-	"remarkablepro-common/infrastructure/picture"
+	"remarkablepro-common/infrastructure/shelf"
 	"remarkablepro-common/ui/screens"
 
 	"curiovault"
 	"curiovault/internal/application"
-	"curiovault/internal/infrastructure/library"
-	"curiovault/internal/infrastructure/pace"
 	"curiovault/internal/infrastructure/topics"
-	"curiovault/internal/infrastructure/wikipedia"
 	"curiovault/internal/ui/paint"
 	"curiovault/internal/ui/shot"
 )
@@ -67,14 +62,9 @@ func run(out, keep string, titles []string) error {
 		return err
 	}
 	lg := log.Default()
-	paced := pace.New(http.DefaultTransport, pace.Rules{Gap: application.FetchGap, Limit: application.FetchTimeout, Patience: application.FetchPatience, Rest: application.RetryAfter}, pace.SystemClock{}, curiovault.Agent())
+	stock := shelf.Open(keep, curiovault.Agent(), lg)
 	shots, credits, err := shot.Draw(context.Background(), shot.Deps{
-		Stock: application.Stock{
-			Source:   wikipedia.New(paced.Client(wikipedia.Kind), wikipedia.API, lg),
-			Library:  library.Open(filepath.Join(keep, "articles"), lg),
-			Pictures: kept.New(filepath.Join(keep, "pictures"), picture.New(paced.Client("image/")), picture.Standard(), lg),
-			Log:      lg,
-		},
+		Stock: application.Stock{Source: stock.Source, Library: stock.Library, Pictures: stock.Pictures, Log: lg},
 		Lists: lists, Titles: titles, Now: time.Now(), About: info.About, Emblems: emblems,
 	})
 	if err != nil {

@@ -4,8 +4,6 @@ import (
 	"context"
 	"fmt"
 	"image"
-	"slices"
-	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -43,11 +41,11 @@ func unshuffled(int, func(i, j int)) {}
 type rig struct {
 	t      *testing.T
 	screen *testkit.Screen
-	lib    *library
-	web    *web
+	lib    *testkit.Library
+	web    *testkit.Web
 	store  *store
 	holds  testkit.Holds
-	log    *logger
+	log    *testkit.Log
 	done   chan struct{}
 
 	mu    sync.Mutex
@@ -57,8 +55,8 @@ type rig struct {
 
 // newRig is a tablet never used, its network up.
 func newRig(t *testing.T) *rig {
-	return &rig{t: t, screen: testkit.NewScreen(surface.Portrait), lib: &library{held: map[string]domain.Article{}},
-		web: &web{kept: map[string]bool{}}, store: &store{}, log: &logger{}, done: make(chan struct{}), now: morning,
+	return &rig{t: t, screen: testkit.NewScreen(surface.Portrait), lib: testkit.NewLibrary(),
+		web: testkit.NewWeb(), store: &store{}, log: &testkit.Log{}, done: make(chan struct{}), now: morning,
 		waits: map[time.Duration][]chan time.Time{}}
 }
 
@@ -101,12 +99,7 @@ func (r *rig) fire(d time.Duration) {
 
 func (r *rig) eventually(what string, holds func() bool) {
 	r.t.Helper()
-	const pause = time.Millisecond
-	for deadline := time.Now().Add(testkit.WaitLimit); !holds(); time.Sleep(pause) {
-		if time.Now().After(deadline) {
-			r.t.Fatalf("never saw %s", what)
-		}
-	}
+	testkit.Eventually(r.t, what, holds)
 }
 
 // start runs the app until the test ends.
@@ -132,31 +125,16 @@ func (r *rig) start() {
 
 func (r *rig) stopped() {
 	r.t.Helper()
-	select {
-	case <-r.done:
-	case <-time.After(testkit.WaitLimit):
-		r.t.Fatal("the app did not stop")
-	}
+	testkit.Stopped(r.t, r.done)
 }
 
 // sees waits for a frame holding every part, passing over any before it.
 func (r *rig) sees(parts ...string) testkit.Shown {
 	r.t.Helper()
-	const most = 40
-	var passed []string
-	for range most {
-		f := r.screen.Wait(r.t)
-		if !slices.ContainsFunc(parts, func(p string) bool { return !strings.Contains(f.Kind, p) }) {
-			return f
-		}
-		passed = append(passed, f.Kind)
-		r.t.Logf("passed %s", f.Kind)
-	}
-	r.t.Fatalf("no frame holds %q; saw %q", parts, passed)
-	return testkit.Shown{}
+	return r.screen.Sees(r.t, parts...)
 }
 
-func (r *rig) tap(at image.Rectangle) { r.screen.Tap(at.Min.Add(at.Size().Div(2))) }
+func (r *rig) tap(at image.Rectangle) { r.screen.TapIn(at) }
 
 // control taps a control along the foot.
 func (r *rig) control(i int) {
@@ -174,6 +152,6 @@ func used(t *testing.T) *rig {
 	r.start()
 	r.sees("message " + application.FirstTitle)
 	r.sees("front Edition 1,", "4 held, 0 pending")
-	r.eventually("the next edition's last picture", func() bool { return r.web.Has("https://example.com/instruments 2 last.jpg") })
+	r.eventually("the next edition's last picture", func() bool { return r.web.Has(testkit.PictureLink("instruments 2" + testkit.LastPicture)) })
 	return r
 }

@@ -11,6 +11,7 @@ import (
 
 	"remarkablepro-common/application/story"
 	"remarkablepro-common/domain/surface"
+	"remarkablepro-common/ui/reader"
 	"remarkablepro-common/ui/screens"
 
 	"curiovault/internal/application"
@@ -90,15 +91,16 @@ type App struct {
 	// note is said once on the screen showing, until the next tap.
 	note string
 	front
-	pictures
+	// pictures are those at hand; article is the one showing.
+	pictures *reader.Loader
+	article  reader.Article
 	fetching
 	random
-	reader
 }
 
 // New builds the run loop.
 func New(d Deps) *App {
-	return &App{d: d, note: d.Note, pictures: newPictures(), fetching: newFetching(), random: newRandom()}
+	return &App{d: d, note: d.Note, pictures: reader.NewLoader(d.readPicture, d.Awake, d.Log), fetching: newFetching(), random: newRandom()}
 }
 
 // Run shows the encyclopaedia until ctx ends, the window closes or the menu
@@ -129,7 +131,7 @@ func (a *App) Run(ctx context.Context) {
 			}
 		case f := <-a.fetched:
 			a.tookFetched(ctx, f)
-		case b := <-a.loaded:
+		case b := <-a.pictures.Loaded():
 			a.tookPictures(ctx, b)
 		case <-a.patience:
 			a.patience, a.note = nil, application.NoteFindingMore

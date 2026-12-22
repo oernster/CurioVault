@@ -13,7 +13,7 @@ page in [LAYOUT-MOCKUP.svg](LAYOUT-MOCKUP.svg) (landscape) and
 | I-3 | One home for colours, `internal/ui/theme`; pure hues only | the same guard; `internal/ui/theme/theme_test.go` |
 | I-4 | No user-specific data in source, tests or docs | the same guard |
 | I-5 | No Go file over 400 lines; none in the 381 to 399 band | the same guard |
-| I-6 | Requests to one host start at least five seconds apart; a host that refuses is left alone | `internal/infrastructure/pace/pace_test.go` |
+| I-6 | Requests to one host start at least five seconds apart; a host that refuses is left alone | the shared module's `infrastructure/pace/pace_test.go` |
 | I-7 | An edition is shown only once its words are all kept | `internal/application/stock_test.go` (`TestAnEditionIsFetchedAndKept`) |
 | I-8 | The edition never changes under an article, a list or the menu | `internal/ui/app/app_test.go` (`TestReadingIsNotInterrupted`) |
 | I-9 | A panic while drawing or beside the loop is a line in the log and a screen that says so; the app goes on | `internal/ui/app/faults_test.go` |
@@ -22,23 +22,16 @@ page in [LAYOUT-MOCKUP.svg](LAYOUT-MOCKUP.svg) (landscape) and
 ## 2. Layers
 
 ```
-internal/domain             the rules: Article and its Pictures; Deck (a category's
-                            topics in this tablet's order, those seen), Draft (an
-                            edition being filled, the categories in turn), Edition,
-                            Prepared; Drawable and WithoutAside (what is left out of
-                            the words); history and bookmarks
-internal/application        what the app does: Stock (fetch an edition, its articles'
-                            pictures, a random article), Cabinet (what the tablet
+internal/domain             the rules: Deck (a category's topics in this tablet's
+                            order, those seen), Draft (an edition being filled, the
+                            categories in turn), Edition, Prepared; history and
+                            bookmarks
+internal/application        what the app does: Stock (fetch an edition, a random
+                            article, over the shared reading.Stock), Cabinet (what the tablet
                             remembers, saved at every change), Composer (the front
                             page, a list and an article, worded); the ports
 internal/infrastructure/
-  pace                      an HTTP transport that parts requests to one host, waits
-                            out a short refusal, leaves a longer one alone
-  wikipedia                 Source: an article from one request for its words and one
-                            for its pictures; the page's HTML read into parts,
-                            equations from their MathML; Survey checks a topic list
   topics                    the hand-picked lists, one text file a category
-  library                   the kept articles, a file each, with an index
   memory                    the state file and the settings file
 internal/ui/
   theme                     the categories' colours
@@ -94,7 +87,7 @@ the answer of a run since stopped is ignored.
 
 ### 3.3 An article's words
 
-The page's HTML is walked once. Reference marks, tables, information boxes and
+The shared `wikipedia` package reads them. The page's HTML is walked once. Reference marks, tables, information boxes and
 the closing sections are left out (FR-024). Raised and lowered letters become
 Unicode ones where the font has them. An equation is written on one line from
 its MathML, else "[equation]" stands in for it and the log names the article.
@@ -119,12 +112,16 @@ ever removed to save space.
 | Shared piece | Used for |
 |---|---|
 | `domain/choice` | the categories on and off, the last one staying |
-| `application/story` | the `Pictures` port and an article's view |
-| `infrastructure/webjson`, `markup`, `picture`, `kept`, `atomic`, `jsonkey` | JSON answers, HTML, pictures within limits, kept pictures, whole writes, the settings key |
-| `infrastructure/qtfb`, `runtime`, `awake`, `genicon` | the screen, the log, staying awake while fetching, the launcher icon |
+| `domain/article`, `application/reading` | an article, its credits, the words left out as it is shown; fetching and keeping it with its pictures |
+| `infrastructure/shelf` | that reading put together: `pace`, `wikipedia`, `library` and `kept` over one folder |
+| `infrastructure/statefile`, `launch` | the state file; the folders, the log and the window at the start |
+| `application/story` | an article's view |
+| `infrastructure/picture`, `jsonkey` | pictures within limits, the settings key |
+| `infrastructure/awake`, `genicon` | staying awake while fetching, the launcher icon |
 | `ui/canvas`, `ui/theme` | drawing, the pure hues and the black or white that reads on each |
 | `ui/screens` | the menu, toggles, About, Licence, messages and the paged story that an article is |
-| `testkit`, `archtest` | golden images, the fake screen, the guards |
+| `ui/reader` | the open article: its pages, its pictures read beside the loop |
+| `testkit`, `archtest` | golden images, the fake screen, the stand-in Wikipedia and shelf, the guards |
 | `gate.ps1`, `build-app.ps1`, `deploy-app.ps1` and their `.sh` twins | what the scripts here run |
 
 ## 5. Design decisions

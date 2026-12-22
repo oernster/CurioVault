@@ -151,50 +151,19 @@ func rule(c canvas.Canvas, r layout.Rule) {
 	c.Fill(image.Rect(r.From.X-half, r.From.Y, r.From.X-half+r.Width, r.To.Y), theme.Black)
 }
 
-// NoControl marks none of the controls along the foot.
-const NoControl = -1
-
-// Where a control's sign and word sit from its left edge.
-const (
-	navSignX = 28
-	navSignY = 38
-	navWordX = 70
-	navWordY = 57
-)
-
-func navStyle(marked bool) canvas.Style {
-	if marked {
-		return canvas.SansBold
-	}
-	return canvas.Sans
+// controls are the controls along the foot of every screen (FR-008).
+func (p *Painter) controls() screens.Foot {
+	return screens.Foot{Labels: navLabels, Sign: navSign, Left: layout.Margin, Top: p.g.NavY, Menu: p.g.MenuControl}
 }
 
 // NavCells are where a tap on each control along the foot counts, with the
-// one at marked in bold: spread evenly up to the menu's bars (FR-008).
+// one at marked in bold.
 func (p *Painter) NavCells(marked int) []image.Rectangle {
-	c := canvas.New(p.fonts, 1, 1)
-	widths, sum := make([]int, layout.NavControls), 0
-	for i := range widths {
-		widths[i] = navWordX + c.StyledWidth(navLabels[i], layout.ReadPx, navStyle(i == marked))
-		sum += widths[i]
-	}
-	room := p.g.MenuControl.Min.X - layout.Margin - layout.Margin
-	gap := (room - sum) / (layout.NavControls - 1)
-	out := make([]image.Rectangle, layout.NavControls)
-	x := layout.Margin
-	for i, w := range widths {
-		out[i] = screens.Rect(x, p.g.NavY, w, layout.NavHeight)
-		x += w + gap
-	}
-	return out
+	return p.screens.FootCells(p.controls(), marked)
 }
 
 // foot draws the controls along the foot and the menu's button.
 func (p *Painter) foot(c canvas.Canvas, marked int) {
 	rule(c, p.g.NavRule)
-	for i, r := range p.NavCells(marked) {
-		navSign(c.Within(1, r.Min.Add(image.Pt(navSignX, navSignY))), i, i == marked)
-		c.StyledText(navLabels[i], r.Min.X+navWordX, r.Min.Y+navWordY, layout.ReadPx, navStyle(i == marked), theme.Black, canvas.Start)
-	}
-	screens.MenuControl(c, p.g.MenuControl)
+	p.screens.Foot(c, p.controls(), marked)
 }

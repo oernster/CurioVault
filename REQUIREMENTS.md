@@ -465,23 +465,23 @@ The test that fails when the requirement breaks. Paths are under `internal`.
 
 | Requirement | Test |
 |---|---|
-| FR-001 to FR-009 | `ui/layout`: `TestTheTilesFillTheirBlock`, `TestTheLeadsWordsStayInItsBox`; `ui/paint`: `TestTheFrontPageMatchesItsGoldens`, `TestEveryWordFitsItsPlace`; `application`: `TestTheFrontPageIsWorded`; `domain`: `TestTheFirstAsideIsLeftOut`; `ui/app`: `TestTheWaysAround` |
+| FR-001 to FR-009 | `ui/layout`: `TestTheTilesFillTheirBlock`, `TestTheLeadsWordsStayInItsBox`; `ui/paint`: `TestTheFrontPageMatchesItsGoldens`, `TestEveryWordFitsItsPlace`; `application`: `TestTheFrontPageIsWorded`; the shared `TestTheFirstAsideIsLeftOut`; `ui/app`: `TestTheWaysAround` |
 | FR-010 to FR-012 | `domain`: `TestAnEditionIsDueOnALaterDate`; `ui/app`: `TestEachDayBringsAnEdition`, `TestReadingIsNotInterrupted`, `TestANewEditionByHand` |
 | FR-013, FR-014 | `domain`: `TestAnEditionTakesTheCategoriesInTurn`, `TestEveryTopicShowsBeforeOneReturns` |
 | FR-015, FR-016 | `application`: `TestAnEditionIsFetchedAndKept`, `TestTheBodiesPicturesAreKept`; `domain`: `TestARefusedTopicStaysUnseen` |
 | FR-039 | `ui/paint`: `TestATallPictureKeepsMoreOfItsTop`; the shared `TestATallPictureCanKeepMoreOfItsTop` |
 | FR-017, FR-018 | `ui/app`: `TestANewEditionByHand`, `TestAnEditionDueWhileARetryWaits`, `TestAFirstStartWithNoNetwork` |
-| FR-019 | `ui/paint`: `TestTheFrontPageMatchesItsGoldens`; `ui/app`: `TestAnArticlesPictures`, `TestAFrontPictureIsTriedAgain`; `infrastructure/wikipedia`: `TestAPictureThatCannotBeShown` |
+| FR-019 | `ui/paint`: `TestTheFrontPageMatchesItsGoldens`; `ui/app`: `TestAnArticlesPictures`, `TestAFrontPictureIsTriedAgain`; the shared `TestAPictureThatCannotBeShown` |
 | FR-020, FR-021 | `ui/app`: `TestTurningKeepsThePlace`, `TestAListKeepsItsPage` |
 | FR-022, FR-023, FR-029 | `ui/app`: `TestTheWaysAround`; `ui/paint`: `TestAnArticleMatchesItsGoldens`; the shared `TestAHeadingIsNeverAloneAtTheFootOfAPage` |
-| FR-024 to FR-026 | `infrastructure/wikipedia`: `TestThePartsLeftOut`, `TestEquationsReadOnOneLine`, `TestAnEquationThatCannotBeWritten` |
-| FR-027, FR-028 | `domain`: `TestLettersTheFontLacksAreLeftOut`; `application`: `TestAnArticleIsWordedWithItsCredits` |
+| FR-024 to FR-026 | the shared `infrastructure/wikipedia`: `TestThePartsLeftOut`, `TestEquationsReadOnOneLine`, `TestAnEquationThatCannotBeWritten` |
+| FR-027, FR-028 | the shared `TestLettersTheFontLacksAreLeftOut`; `application`: `TestAnArticleIsWordedWithItsCredits` |
 | FR-030 to FR-035 | `ui/app`: `TestTheWaysAround`, `TestRandom`, `TestWhatIsNotKeptIsSaid`; `application`: `TestTheLists`, `TestBookmarksAndRecent`; `ui/paint`: `TestAListMatchesItsGoldens` |
 | FR-036 to FR-038 | `ui/app`: `TestChoosingCategories`, `TestTheRunEnds`; `application`: `TestTheChoiceOfCategories`; `ui/paint`: `TestTheSharedScreensMatchTheirGoldens` |
 | NFR-COLOUR | `ui/theme`: `TestEveryCategoryHasItsColour`; the shared `qtfb` and `theme` tests |
 | NFR-LEGIBLE-001 | review of the size table in `ui/layout` |
 | NFR-START-001 | timed on the tablet, 2026-12-22: 3 seconds of the app's own work before the first page |
-| NFR-NET | `infrastructure/pace`: `TestASilentServerIsGivenUpOn`, `TestRequestsToOneHostArePartedByTheGap`, `TestAShortWaitIsWaitedOut`, `TestARefusalIsLeftAlone` |
+| NFR-NET | the shared `infrastructure/pace`: `TestASilentServerIsGivenUpOn`, `TestRequestsToOneHostArePartedByTheGap`, `TestAShortWaitIsWaitedOut`, `TestARefusalIsLeftAlone` |
 | NFR-AWAKE-001 | `ui/app`: `TestTheTabletIsHeldAwakeWhileFetching`, `TestANewEditionByHand`; the shared `awake` tests |
 | NFR-PRIV-001 | the root's `TestTheAppNamesItselfAndItsPage` |
 | NFR-PIC-001, NFR-DATA-001, NFR-LOG-001 | the shared module's `picture`, `atomic` and `runtime` tests |

@@ -123,7 +123,7 @@ func TestAListMatchesItsGoldens(t *testing.T) {
 	}
 	for name, g := range layouts {
 		p := painterIn(t, g)
-		testkit.Golden(t, "list-"+name, p.List(l, 1, "", NoControl))
+		testkit.Golden(t, "list-"+name, p.List(l, 1, "", screens.NoControl))
 		testkit.Golden(t, "list-"+name+"-empty", p.List(application.List{Title: application.BookmarksTitle, Empty: "No bookmarks yet. Tap the bookmark sign in an article to keep it here."}, 0, application.NoteNoArticle, layout.NavBookmarks))
 		if from, to := p.OnPage(28, p.ListPages(28)-1); to != 28 || from >= to {
 			t.Errorf("%s: the last page holds %d to %d", name, from, to)
@@ -190,7 +190,7 @@ func TestEveryWordFitsItsPlace(t *testing.T) {
 	for name, g := range layouts {
 		p := painterIn(t, g)
 		c := canvas.New(p.fonts, 1, 1)
-		for marked := NoControl; marked < layout.NavControls; marked++ {
+		for marked := screens.NoControl; marked < layout.NavControls; marked++ {
 			cells := p.NavCells(marked)
 			for i, r := range cells {
 				next := g.MenuControl.Min.X
