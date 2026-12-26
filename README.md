@@ -94,7 +94,7 @@ Set-Location CurioVault
 .\deploy.ps1 -Tablet <tablet address>
 ```
 
-On Linux and macOS:
+On macOS and Linux:
 
 ```sh
 git clone https://github.com/oernster/CurioVault.git
@@ -138,6 +138,14 @@ Wikimedia Commons:
 | Giant's Causeway | Causeway-code poet-4.jpg | code poet on Flickr | CC BY-SA 2.0 |
 
 The three pages, as pictures, are shared under CC BY-SA 4.0 for that reason.
+
+## Supporting the project
+
+CurioVault is free and stays free: no paid tier, no licence key and nothing held
+back behind a donation. If you enjoy it, a drink for the author supports the work
+on this and the other free apps.
+
+<a href="https://www.paypal.com/ncp/payment/M7XJUDDW6MMA8"><img src="docs/donate-large.png" alt="Donate to CurioVault" width="120"></a>
 
 ## Licence
 

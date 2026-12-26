@@ -2,7 +2,7 @@
 
 How to work on CurioVault from source and put it on the tablet. Every command
 is PowerShell, run from the repository root unless it says otherwise. Every
-script also has a twin for Linux and macOS: `test.sh`, `build.sh`,
+script also has a twin for macOS and Linux: `test.sh`, `build.sh`,
 `deploy.sh <tablet address> [settings file]` and `common.sh --check`.
 
 ## Tools

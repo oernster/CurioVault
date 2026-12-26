@@ -17,7 +17,7 @@ it.
 .\test.ps1
 ```
 
-On Linux and macOS, `./test.sh` runs the same gate through `gate.sh`.
+On macOS and Linux, `./test.sh` runs the same gate through `gate.sh`.
 
 `test.ps1` runs the shared module's `gate.ps1` over this tree. It runs these in
 order, stopping at the first failure:
@@ -55,7 +55,8 @@ categories survive a restart; what cannot be saved is said; every screen's
 words, credits included.
 
 `internal/infrastructure/memory` and `topics`: the state and the settings read
-back as written, at least 80 topics a category with none twice. The pace of
+back as written, at least 80 topics a category with none twice and no
+picture named for two. The pace of
 requests, the reading of Wikipedia's pages and the kept articles are the shared
 module's, tested there.
 
