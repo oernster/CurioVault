@@ -146,6 +146,25 @@ func TestTheTabletIsHeldAwakeWhileFetching(t *testing.T) {
 	r.eventually("the tablet let go", func() bool { return r.holds.Held() == 0 })
 }
 
+// NFR-AWAKE-001: an edition is fetched to its last picture and the tablet let go
+// while the menu, whose loop takes no answers, is open.
+func TestAnEditionIsFetchedBehindTheMenu(t *testing.T) {
+	t.Parallel()
+	r := newRig(t)
+	gate := make(chan struct{})
+	r.web.Held = gate
+	r.start()
+	r.sees("message " + application.FirstTitle)
+	r.tap(geo.MenuControl)
+	r.sees("menu")
+	close(gate)
+	last := testkit.PictureLink("instruments 1" + testkit.LastPicture)
+	r.eventually("the last picture", func() bool { return r.web.Has(last) })
+	r.eventually("the tablet let go", func() bool { return r.holds.Held() == 0 })
+	r.tap(geo.Menu[layout.MenuBack])
+	r.sees("front Edition 1,", "4 held")
+}
+
 // FR-018: a first start with no network says so, keeps its menu and tries
 // again; taps elsewhere do nothing.
 func TestAFirstStartWithNoNetwork(t *testing.T) {

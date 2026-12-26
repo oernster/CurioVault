@@ -68,8 +68,9 @@ prepared before the categories were changed no longer counts.
 One goroutine, `app.Run`, owns the state and the screen. The front page is at
 the bottom of a stack of places; an article or a list opens over it, each
 keeping its page, so Back shows what was there. Everything slow runs beside the
-loop and answers through a channel with the number of the run it belongs to;
-the answer of a run since stopped is ignored.
+loop and answers through a channel; the answer of a run since stopped is
+ignored. An edition's fetch has a channel of its own with room for every answer,
+so it goes on to the end while the menu or another shared screen is open.
 
 - **Fetching:** one job. In the ordinary case it fetches the pictures inside
   the present edition's articles, then the next edition, then the pictures

@@ -12,17 +12,21 @@ import (
 // fetched is what the fetching beside the loop answers: the next edition or
 // why there is none. problem is a panic it stopped on.
 type fetched struct {
-	run     int
 	next    domain.Prepared
 	err     error
 	problem string
 }
 
-// fetching is the one fetch under way beside the loop. Its answers carry the
-// run they belong to, so those of a fetch since stopped are ignored.
+// mostAnswers are given by one fetch: how the next edition went, then a panic
+// among the pictures.
+const mostAnswers = 2
+
+// fetching is the one fetch under way beside the loop.
 type fetching struct {
+	// fetched is that fetch's own, so none of one since stopped is heard. It has
+	// room for every answer, so the work never waits for a loop that is busy
+	// with another screen.
 	fetched chan fetched
-	run     int
 	stop    context.CancelFunc
 	// first is that the fetch gets the next edition before all else, as when
 	// it is waited for; byHand that the reader asked for it; stuck that it
@@ -31,8 +35,6 @@ type fetching struct {
 	// retry is when to try again after a failure; zero with none.
 	retry time.Time
 }
-
-func newFetching() fetching { return fetching{fetched: make(chan fetched)} }
 
 // due reports whether the next edition is waited for: its day has come, else
 // the reader asked for it.
@@ -70,25 +72,18 @@ func (a *App) fetch(ctx context.Context, first bool) {
 	if a.stop != nil {
 		a.stop()
 	}
-	a.run++
+	a.fetched = make(chan fetched, mostAnswers)
 	a.first, a.retry = first, time.Time{}
 	cab := a.d.Cabinet
-	run, stock := a.run, a.d.Stock
+	to, stock := a.fetched, a.d.Stock
 	present, next, draft, ready := cab.Present, cab.Next, cab.Draft(), cab.Ready()
 	ctx, a.stop = context.WithCancel(ctx)
-	answer := func(f fetched) {
-		f.run = run
-		select {
-		case a.fetched <- f:
-		case <-ctx.Done():
-		}
-	}
 	release := a.d.Awake()
 	go func() {
 		defer release()
 		defer func() {
 			if p := recover(); p != nil {
-				answer(fetched{problem: fmt.Sprint(p)})
+				to <- fetched{problem: fmt.Sprint(p)}
 			}
 		}()
 		if !first {
@@ -97,10 +92,10 @@ func (a *App) fetch(ctx context.Context, first bool) {
 		if !ready {
 			var err error
 			if next, err = stock.Edition(ctx, draft); err != nil {
-				answer(fetched{err: err})
+				to <- fetched{err: err}
 				return
 			}
-			answer(fetched{next: next})
+			to <- fetched{next: next}
 		}
 		stock.Bodies(ctx, application.Wanted(present, next))
 	}()
@@ -108,9 +103,6 @@ func (a *App) fetch(ctx context.Context, first bool) {
 
 // tookFetched takes in an answer of the fetch under way.
 func (a *App) tookFetched(ctx context.Context, f fetched) {
-	if f.run != a.run {
-		return
-	}
 	switch {
 	case f.problem != "":
 		a.failed()

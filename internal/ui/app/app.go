@@ -100,7 +100,7 @@ type App struct {
 
 // New builds the run loop.
 func New(d Deps) *App {
-	return &App{d: d, note: d.Note, pictures: reader.NewLoader(d.readPicture, d.Awake, d.Log), fetching: newFetching(), random: newRandom()}
+	return &App{d: d, note: d.Note, pictures: reader.NewLoader(d.readPicture, d.Awake, d.Log), random: newRandom()}
 }
 
 // Run shows the encyclopaedia until ctx ends, the window closes or the menu
