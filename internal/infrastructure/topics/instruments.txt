@@ -21,7 +21,7 @@ Planetarium
 Kamal (navigation)
 Optical microscope
 Electron microscope
-Scanning electron microscope
+Scanning electron microscope | ScanningMicroscopeJLM.jpg
 Scanning tunneling microscope
 Atomic force microscopy
 Stereo microscope

@@ -414,7 +414,9 @@ shown so it can be checked.
 - **Topic lists:** built into the app, one per category, at least 80 topics
   each: 640 topics fill 80 editions. Each entry holds a Wikipedia title and
   optionally a picture to use in place of the article's own, written
-  "Title | File name.jpg" with the file's name on Wikimedia Commons.
+  "Title | File name.jpg" with the file's name on Wikimedia Commons. A topic
+  whose article has the same main picture as another's names one of its own,
+  so no picture is on a front page twice; five do (measured 2026-12-26).
 - **List check:** a command run by the maintainer reads every topic and
   reports any with no article, no opening or no picture with a stated licence.
 - **Kept articles** stay until the reader removes the app's folder; there is no
@@ -485,4 +487,4 @@ The test that fails when the requirement breaks. Paths are under `internal`.
 | NFR-AWAKE-001 | `ui/app`: `TestTheTabletIsHeldAwakeWhileFetching`, `TestANewEditionByHand`; the shared `awake` tests |
 | NFR-PRIV-001 | the root's `TestTheAppNamesItselfAndItsPage` |
 | NFR-PIC-001, NFR-DATA-001, NFR-LOG-001 | the shared module's `picture`, `atomic` and `runtime` tests |
-| 3.4 Topic lists | `infrastructure/topics`: `TestTheListsAreLongAndHoldNoTopicTwice`; `cmd/checktopics`, run by hand |
+| 3.4 Topic lists | `infrastructure/topics`: `TestTheListsAreLongAndHoldNoTopicTwice`, `TestNoPictureIsNamedTwice`; `cmd/checktopics`, run by hand |

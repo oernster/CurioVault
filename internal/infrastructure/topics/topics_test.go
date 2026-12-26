@@ -32,6 +32,32 @@ func TestTheListsAreLongAndHoldNoTopicTwice(t *testing.T) {
 	}
 }
 
+// No two topics name the same picture, so a front page never shows one twice
+// for that reason. Two articles sharing Wikipedia's own picture are not seen
+// here: only the wiki can say.
+func TestNoPictureIsNamedTwice(t *testing.T) {
+	t.Parallel()
+	lists, err := Lists()
+	if err != nil {
+		t.Fatal(err)
+	}
+	named := map[string]string{}
+	for _, c := range domain.Categories {
+		for _, topic := range lists[c.Key] {
+			if topic.Picture == "" {
+				continue
+			}
+			if other, twice := named[topic.Picture]; twice {
+				t.Errorf("%q and %q both name %q", other, topic.Title, topic.Picture)
+			}
+			named[topic.Picture] = topic.Title
+		}
+	}
+	if len(named) == 0 {
+		t.Error("no topic names a picture, so nothing was checked")
+	}
+}
+
 func TestALineMayNameAPicture(t *testing.T) {
 	t.Parallel()
 	got := read("astronomy", "Vega\n\n  Sirius | Sirius A and B.jpg\r\n")
