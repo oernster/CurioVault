@@ -1,10 +1,7 @@
 # Architecture
 
-The requirements live in [REQUIREMENTS.md](REQUIREMENTS.md); the approved front
-page in [LAYOUT-MOCKUP.svg](LAYOUT-MOCKUP.svg) (landscape) and
-[PORTRAIT-MOCKUP.svg](PORTRAIT-MOCKUP.svg) (portrait). Every other page has a
-`LAYOUT-…-MOCKUP.svg` and a `PORTRAIT-…-MOCKUP.svg` beside them. One thing was
-settled after the drawing: in landscape the lead's picture is shown whole.
+The requirements live in [REQUIREMENTS.md](REQUIREMENTS.md); the approved screens
+are the golden images in `internal/ui/paint/testdata`. In landscape the lead's picture is shown whole.
 
 ## 1. Invariants
 

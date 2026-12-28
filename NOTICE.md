@@ -27,4 +27,4 @@ The year, the day and the item named beside each sentence are from
 
 None is built in. The app fetches them from Wikipedia and Wikimedia Commons when
 they are asked for and credits each where it is shown. The pictures of the app in
-`docs/` and the drawings named `…-MOCKUP.svg` show a few; the README credits them.
+`docs/` show a few; the README credits them.

@@ -70,7 +70,7 @@ Out of scope (decided, not deferred):
 - InkBoard: REQUIREMENTS.md, FR-030 and FR-043 (turning), NFR-COLOUR-002
   (colours)
 - `assets/example-front-page.png`, the design reference
-- PORTRAIT-MOCKUP.svg and LAYOUT-MOCKUP.svg, the front page in each layout
+- The approved screens, one per layout: the golden images in `internal/ui/paint/testdata`
 
 ## 2. Overall description
 
@@ -165,7 +165,7 @@ CurioVault shall draw the edition's lead with its picture, its title, its
 short description and the start of its opening, cut at a word with an
 ellipsis: under the picture in landscape, beside it in portrait, where a long
 title takes up to three lines.
-Acceptance: inspection of the golden images against the mock-ups.
+Acceptance: inspection of the golden images.
 
 **FR-005 Cards** (Must)
 CurioVault shall draw the edition's three cards, each with its picture, its

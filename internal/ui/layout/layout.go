@@ -1,6 +1,6 @@
 // Package layout is where everything sits on the encyclopaedia's screens, in
-// pixels, in each layout: the front page of LAYOUT-MOCKUP.svg and
-// PORTRAIT-MOCKUP.svg, the lists and the reader. It draws nothing.
+// pixels, in each layout: the front page of the landscape drawing and
+// the portrait drawing, the lists and the reader. It draws nothing.
 package layout
 
 import (

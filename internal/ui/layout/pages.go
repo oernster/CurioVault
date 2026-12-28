@@ -8,7 +8,7 @@ import (
 	"curiovault/internal/domain"
 )
 
-// Portrait is the front page of PORTRAIT-MOCKUP.svg, 1620 by 2160: the lead
+// Portrait is the front page of the portrait drawing, 1620 by 2160: the lead
 // across the page with its words beside its picture, the cards side by side
 // under it, then the links and the ways to what happened.
 var Portrait = portrait()
@@ -57,7 +57,7 @@ func portrait() Geometry {
 	return g
 }
 
-// Landscape is the front page of LAYOUT-MOCKUP.svg, 2160 by 1620: the lead at
+// Landscape is the front page of the landscape drawing, 2160 by 1620: the lead at
 // the left, its picture whole, the cards one above another at its right, then the
 // links beside the ways to what happened.
 var Landscape = landscape()
