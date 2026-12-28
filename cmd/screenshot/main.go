@@ -10,13 +10,12 @@ import (
 	"context"
 	"flag"
 	"fmt"
-	"image/png"
 	"log"
 	"os"
-	"path/filepath"
 	"strings"
 	"time"
 
+	"remarkablepro-common/infrastructure/pngfile"
 	"remarkablepro-common/infrastructure/shelf"
 	"remarkablepro-common/ui/screens"
 
@@ -70,26 +69,11 @@ func run(out, keep string, titles []string) error {
 	if err != nil {
 		return err
 	}
-	for _, sh := range shots {
-		if err := save(filepath.Join(out, sh.Name), sh); err != nil {
-			return err
-		}
+	if err := pngfile.Write(out, shots); err != nil {
+		return err
 	}
 	for _, c := range credits {
 		fmt.Println(c)
 	}
 	return nil
-}
-
-func save(path string, sh shot.Shot) error {
-	f, err := os.Create(path)
-	if err != nil {
-		return err
-	}
-	if err := png.Encode(f, sh.Image); err != nil {
-		f.Close()
-		return err
-	}
-	fmt.Println("wrote", path)
-	return f.Close()
 }

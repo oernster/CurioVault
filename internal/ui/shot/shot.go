@@ -11,6 +11,7 @@ import (
 	"slices"
 	"time"
 
+	"remarkablepro-common/ui/atlas/shots"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
 
@@ -19,12 +20,6 @@ import (
 	"curiovault/internal/ui/layout"
 	"curiovault/internal/ui/paint"
 )
-
-// Shot is one picture and the file name it is saved under.
-type Shot struct {
-	Name  string
-	Image *image.RGBA
-}
 
 // Deps are what the shots need: the app's own ports. Titles are the topics
 // shown; the categories take turns at the front page's places, each giving
@@ -67,7 +62,7 @@ func inOrder(int, func(i, j int)) {}
 
 // Draw fetches the edition and paints it. credits name the author and the
 // licence of each picture shown.
-func Draw(ctx context.Context, d Deps) (shots []Shot, credits []string, err error) {
+func Draw(ctx context.Context, d Deps) (out []shots.Shot, credits []string, err error) {
 	lists, err := named(d.Lists, d.Titles)
 	if err != nil {
 		return nil, nil, err
@@ -106,7 +101,7 @@ func Draw(ctx context.Context, d Deps) (shots []Shot, credits []string, err erro
 				fitted[i].Image = paint.Fitted(img, p.FrontPicture(i).Size())
 			}
 		}
-		shots = append(shots, Shot{l.name, p.Front(front, "", fitted)})
+		out = append(out, shots.Shot{Name: l.name, Image: p.Front(front, "", fitted)})
 	}
 	lead := front.Items[0].Topic.Title
 	reading, _ := words.Article(lead) // the front page has just read it
@@ -116,5 +111,5 @@ func Draw(ctx context.Context, d Deps) (shots []Shot, credits []string, err erro
 		}
 	}
 	p := paint.New(layout.Portrait, fonts, d.About, d.Emblems)
-	return append(shots, Shot{"curiovault-article.png", p.Article(reading, p.Lay(reading.View), 0, "", false)}), credits, nil
+	return append(out, shots.Shot{Name: "curiovault-article.png", Image: p.Article(reading, p.Lay(reading.View), 0, "", false)}), credits, nil
 }
