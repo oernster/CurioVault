@@ -1,6 +1,10 @@
 package layout
 
-import "image"
+import (
+	"image"
+
+	"remarkablepro-common/ui/canvas"
+)
 
 // The steps down a lead's words, from one baseline to the next.
 const (
@@ -23,36 +27,30 @@ func leadWords(x, right, title, titleLines, shortLines, last int) LeadWords {
 	}
 }
 
-// How far a lead's title lies under what is above it.
 const (
-	titleUnderTop     = 58 // the lead's top, where the words have it to themselves
-	titleUnderPicture = 78
+	titleUnderTop = 58 // from the lead's top to its title's first baseline
+	leadGap       = 24 // from its picture to its words
 )
 
-// leadUnder places a lead w wide with its picture, h tall, over its words.
-func (g *Geometry) leadUnder(top, w, h, bottom int) {
-	const lines = 3 // of the opening
-	right, title := Margin+w, top+h+titleUnderPicture
-	last := title + ShortDrop + OpeningDrop + (lines-1)*LeadStep
+// lead places a lead from the left margin to right, its picture w by h at the
+// left and its words beside it, the short description in at most so many lines.
+func (g *Geometry) lead(top, right, w, h, bottom, shortLines int) {
+	const titleLines = 3
+	title, last := top+titleUnderTop, top+h
 	g.Lead = Lead{
 		Box: image.Rect(Margin, top, right, bottom), Picture: rect(Margin, top, w, h),
-		Words: leadWords(Margin, right, title, 1, 1, last),
-		Bare:  leadWords(Margin, right, top+titleUnderTop, 1, 1, last),
+		Words: leadWords(Margin+w+leadGap, right, title, titleLines, shortLines, last),
+		Bare:  leadWords(Margin, right, title, titleLines, shortLines, last),
 	}
 }
 
-// leadBeside places a lead across the page, its picture w by h at the left
-// and its words beside it.
-func (g *Geometry) leadBeside(top, w, h, bottom int) {
-	const (
-		gap        = 24
-		titleLines = 3
-		shortLines = 2
-	)
-	title, last := top+titleUnderTop, top+h
-	g.Lead = Lead{
-		Box: image.Rect(Margin, top, g.Right, bottom), Picture: rect(Margin, top, w, h),
-		Words: leadWords(Margin+w+gap, g.Right, title, titleLines, shortLines, last),
-		Bare:  leadWords(Margin, g.Right, title, titleLines, shortLines, last),
+// For is the place of a picture of a size and of the words beside it.
+func (l Lead) For(size image.Point) (image.Rectangle, LeadWords) {
+	size = canvas.Inside(size, l.Picture.Size())
+	if !l.Whole || size == (image.Point{}) {
+		return l.Picture, l.Words
 	}
+	picture := image.Rectangle{Min: l.Picture.Min, Max: l.Picture.Min.Add(size)}
+	w := l.Words
+	return picture, leadWords(picture.Max.X+leadGap, w.Right, w.TitleY, w.TitleLines, w.ShortLines, w.LastY)
 }

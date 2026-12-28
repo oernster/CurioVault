@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2160" height="1620" viewBox="0 0 2160 1620">
+<!-- Drawn to REQUIREMENTS-DRAFT.md. -->
+<rect width="2160" height="1620" fill="#fff"/>
+<text x="40" y="110" font-size="64" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Another day</text>
+<text x="2120" y="106" font-size="52" text-anchor="end" fill="#000000" style="font-family:'DejaVu Sans'">602 events</text>
+<rect x="43" y="173" width="334" height="104" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="210" y="243.72" font-size="52" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">November</text>
+<rect x="1783" y="173" width="334" height="104" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="1950" y="243.72" font-size="52" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">January</text>
+<text x="1080" y="250" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Serif';font-weight:bold">December</text>
+<rect x="43" y="323" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="163" y="436" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">1</text>
+<text x="163" y="492" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">3 events</text>
+<rect x="305" y="323" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="425" y="436" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">2</text>
+<text x="425" y="492" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">2 events</text>
+<rect x="567" y="323" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="687" y="436" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">3</text>
+<text x="687" y="492" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">2 events</text>
+<rect x="829" y="323" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="949" y="436" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">4</text>
+<text x="949" y="492" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">2 events</text>
+<rect x="1091" y="323" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="1211" y="436" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">5</text>
+<text x="1211" y="492" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">2 events</text>
+<rect x="1353" y="323" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="1473" y="436" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">6</text>
+<text x="1473" y="492" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">2 events</text>
+<rect x="1615" y="323" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="1735" y="436" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">7</text>
+<text x="1735" y="492" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">1 event</text>
+<rect x="1877" y="323" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="1997" y="436" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">8</text>
+<text x="1997" y="492" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">1 event</text>
+<rect x="43" y="559" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="163" y="672" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">9</text>
+<text x="163" y="728" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">2 events</text>
+<rect x="305" y="559" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="425" y="672" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">10</text>
+<text x="425" y="728" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">2 events</text>
+<rect x="567" y="559" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="687" y="672" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">11</text>
+<text x="687" y="728" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">1 event</text>
+<rect x="829" y="559" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="949" y="672" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">12</text>
+<text x="949" y="728" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">1 event</text>
+<rect x="1091" y="559" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="1211" y="672" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">13</text>
+<text x="1211" y="728" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">2 events</text>
+<rect x="1353" y="559" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="1473" y="672" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">14</text>
+<text x="1473" y="728" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">3 events</text>
+<rect x="1615" y="559" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="1735" y="672" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">15</text>
+<text x="1735" y="728" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">2 events</text>
+<rect x="1877" y="559" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="1997" y="672" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">16</text>
+<text x="1997" y="728" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">2 events</text>
+<rect x="43" y="795" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="163" y="908" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">17</text>
+<text x="163" y="964" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">2 events</text>
+<rect x="305" y="795" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="425" y="908" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">18</text>
+<text x="425" y="964" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">2 events</text>
+<rect x="567" y="795" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="687" y="908" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">19</text>
+<text x="687" y="964" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">2 events</text>
+<rect x="829" y="795" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="949" y="908" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">20</text>
+<text x="949" y="964" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">1 event</text>
+<rect x="1091" y="795" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="1211" y="908" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">21</text>
+<text x="1211" y="964" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">1 event</text>
+<rect x="1353" y="795" width="240" height="214" rx="18" fill="#000000" stroke="#000" stroke-width="6"/>
+<text x="1473" y="908" font-size="72" text-anchor="middle" fill="#ffffff" style="font-family:'DejaVu Sans';font-weight:bold">22</text>
+<text x="1473" y="964" font-size="36" text-anchor="middle" fill="#ffffff" style="font-family:'DejaVu Sans'">2 events</text>
+<rect x="1615" y="795" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="1735" y="908" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">23</text>
+<text x="1735" y="964" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">1 event</text>
+<rect x="1877" y="795" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="1997" y="908" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">24</text>
+<text x="1997" y="964" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">3 events</text>
+<rect x="43" y="1031" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="163" y="1144" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">25</text>
+<text x="163" y="1200" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">2 events</text>
+<rect x="305" y="1031" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="425" y="1144" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">26</text>
+<text x="425" y="1200" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">3 events</text>
+<rect x="567" y="1031" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="687" y="1144" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">27</text>
+<text x="687" y="1200" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">3 events</text>
+<rect x="829" y="1031" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="949" y="1144" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">28</text>
+<text x="949" y="1200" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">2 events</text>
+<rect x="1091" y="1031" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="1211" y="1144" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">29</text>
+<text x="1211" y="1200" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">1 event</text>
+<rect x="1353" y="1031" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="1473" y="1144" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">30</text>
+<text x="1473" y="1200" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">1 event</text>
+<rect x="1615" y="1031" width="240" height="214" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="1735" y="1144" font-size="72" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">31</text>
+<text x="1735" y="1200" font-size="36" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">3 events</text>
+<text x="40" y="1308" font-size="44" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Black: today.</text>
+<rect x="43" y="1373" width="254" height="104" rx="18" fill="#ffffff" stroke="#000" stroke-width="6"/>
+<text x="170" y="1448.04" font-size="64" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Back</text>
+<path d="M40 1500L2120 1500" stroke="#000000" stroke-width="2" fill="none"/>
+<path d="M42 1544L68 1519L94 1544V1571H77V1551H59V1571H42Z" fill="#ffffff" stroke="#000000" stroke-width="5"/>
+<text x="112" y="1563" font-size="52" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Home</text>
+<path transform="translate(434.422 1545)" d="M-28 -14H-10L10 14H28" fill="none" stroke="#000" stroke-width="5"/>
+<path transform="translate(434.422 1545)" d="M-28 14H-10L10 -14H28" fill="none" stroke="#000" stroke-width="5"/>
+<path transform="translate(434.422 1545)" d="M20 -22L28 -14L20 -6" fill="none" stroke="#000" stroke-width="5"/>
+<path transform="translate(434.422 1545)" d="M20 6L28 14L20 22" fill="none" stroke="#000" stroke-width="5"/>
+<text x="478.422" y="1563" font-size="52" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Random</text>
+<circle cx="857.828" cy="1539" r="19" fill="#ffffff" stroke="#000000" stroke-width="6"/>
+<path d="M871.828 1553L889.828 1571" stroke="#000000" stroke-width="8" fill="none"/>
+<text x="907.828" y="1563" font-size="52" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Find</text>
+<path d="M1170.1875 1519H1202.1875V1571L1186.1875 1557L1170.1875 1571Z" fill="#ffffff" stroke="#000000" stroke-width="5"/>
+<text x="1230.19" y="1563" font-size="52" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Bookmarks</text>
+<circle cx="1689.61" cy="1545" r="25" fill="#ffffff" stroke="#000000" stroke-width="5"/>
+<path d="M1689.609375 1531V1545L1699.609375 1553" fill="none" stroke="#000000" stroke-width="5"/>
+<text x="1733.61" y="1563" font-size="52" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Recent</text>
+<rect x="2056" y="1519" width="64" height="8" fill="#000000"/>
+<rect x="2056" y="1539" width="64" height="8" fill="#000000"/>
+<rect x="2056" y="1559" width="64" height="8" fill="#000000"/>
+<text x="40" y="1606" font-size="30" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Words: Wikipedia, CC BY-SA 4.0. Each date is in the article and in Wikidata, CC0.</text>
+</svg>

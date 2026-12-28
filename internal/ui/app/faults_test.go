@@ -145,7 +145,7 @@ func TestTheRunEnds(t *testing.T) {
 
 func TestAPainterForEachLayout(t *testing.T) {
 	t.Parallel()
-	l, p := drawn{&paint.Painter{}}, drawn{&paint.Painter{}}
+	l, p := drawn{Painter: &paint.Painter{}}, drawn{Painter: &paint.Painter{}}
 	both := Painters{Landscape: l, Portrait: p}
 	if both.For(surface.Landscape) != Painter(l) || both.For(surface.Portrait) != Painter(p) {
 		t.Error("a layout has the other's painter")

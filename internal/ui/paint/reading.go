@@ -10,7 +10,6 @@ import (
 	"remarkablepro-common/ui/screens"
 
 	"curiovault/internal/application"
-	"curiovault/internal/domain"
 	"curiovault/internal/ui/layout"
 	"curiovault/internal/ui/theme"
 )
@@ -37,24 +36,33 @@ func (p *Painter) List(l application.List, page int, note string, marked int) *i
 	}
 	from, to := p.OnPage(len(l.Entries), page)
 	for i, e := range l.Entries[from:to] {
-		p.row(c, p.g.Rows[i], e)
+		p.row(c, p.g.Rows[i], application.Row{Entry: e})
 	}
 	p.reader.PageBar(c, page, p.ListPages(len(l.Entries)), screens.BackLabel)
 	p.foot(c, marked)
 	return c.Img
 }
 
-func (p *Painter) row(c canvas.Canvas, r image.Rectangle, e domain.Entry) {
+// row draws an article in a list: its sign, its title with a mark at the end of
+// that line, where it has one, then its short description.
+func (p *Painter) row(c canvas.Canvas, r image.Rectangle, e application.Row) {
 	const (
 		signTop   = 24
 		signSide  = 90
 		wordsX    = 116
 		nameDrop  = 62
 		shortDrop = 122
+		markPx    = 40
+		markGap   = 30
 	)
 	categorySign(c, e.Topic.Category, screens.Rect(r.Min.X, r.Min.Y+signTop, signSide, signSide))
 	x := r.Min.X + wordsX
-	name := text.FitWords(e.Name, c.StyledFits(r.Max.X-x, layout.ReadPx, canvas.SerifBold))
+	room := r.Max.X - x
+	if e.Mark != "" {
+		c.Text(e.Mark, r.Max.X, r.Min.Y+nameDrop, markPx, true, theme.Black, canvas.End)
+		room -= c.TextWidth(e.Mark, markPx, true) + markGap
+	}
+	name := text.FitWords(e.Name, c.StyledFits(room, layout.ReadPx, canvas.SerifBold))
 	c.StyledText(name, x, r.Min.Y+nameDrop, layout.ReadPx, canvas.SerifBold, theme.Black, canvas.Start)
 	c.Text(text.FitWords(e.Short, c.Fits(r.Max.X-x, layout.ReadPx, false)), x, r.Min.Y+shortDrop, layout.ReadPx, false, theme.Black, canvas.Start)
 	rule(c, layout.Rule{From: image.Pt(r.Min.X, r.Max.Y), To: r.Max, Width: layout.Thin})

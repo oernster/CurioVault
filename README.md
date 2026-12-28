@@ -1,19 +1,25 @@
 # CurioVault
 
-![CurioVault's front page in landscape: eight coloured category tiles, a lead article on the astrolabe, three cards and four links](docs/curiovault-landscape.png)
+![CurioVault's front page in landscape: eight coloured category tiles, a lead article on the astrolabe, three cards, four links and the ways to On this day and the timeline](docs/curiovault-landscape.png)
 
 *The app's own pages, drawn by `cmd/screenshot`. Held the other way round, the
 tablet shows the [portrait page](docs/curiovault-portrait.png); a tap opens
-[an article](docs/curiovault-article.png). The pictures are credited
-[below](#the-pictures-above).*
+[an article](docs/curiovault-article.png). The other pages:
+[Find](docs/curiovault-find-landscape.png),
+[On this day](docs/curiovault-day-landscape.png),
+[the timeline](docs/curiovault-timeline-landscape.png) and
+[one of its moments](docs/curiovault-moment-landscape.png). The pictures are
+credited [below](#the-pictures-above).*
 
 An illustrated encyclopaedia for the reMarkable Paper Pro. Each day it lays out
 a new front page of eight articles, one from each category: instruments,
 astronomy, archaeology, geography, microscopy, inventions, history and
 extremes. They come from 881 topics picked by hand. A tap opens the whole
 article with its pictures in colour. Every article it has shown stays on the
-tablet for reading with no network. The words are Wikipedia's and the pictures
-Wikimedia Commons'; both are credited in every article.
+tablet for reading with no network. Beside the front page it finds a subject by
+its letters, tells what happened on any day of the year and sets 258 moments on
+a line of time. The words are Wikipedia's and the pictures Wikimedia Commons';
+both are credited in every article.
 
 > **Commercial licences available.** CurioVault is free and open source under
 > GPL-3.0. If those terms do not suit what you are building, such as a
@@ -30,7 +36,8 @@ who likes to come across something worth knowing.
 ## Who it is not for
 
 - An unmodified tablet.
-- Anyone who wants to look something up: there is no search.
+- Anyone who wants to write what they look for: letters are tapped on the
+  screen's keys; handwriting is not read.
 - Anyone who needs the words to be right. They are Wikipedia's as they stood
   when fetched; each article names the revision so it can be checked.
 
@@ -42,14 +49,23 @@ who likes to come across something worth knowing.
 - **Reads articles whole**, page by page, with headings, pictures, captions and
   equations written on one line. Tables, footnotes and reference sections are
   left out.
+- **Find**: the letters you tap list the titles built in as you go, with no
+  network. Search Wikipedia asks for anything else; an article found that way is
+  kept whole; it joins neither the daily editions nor Random.
+- **On this day**: 601 events, at least one for every day of the year, each told
+  by one sentence of its article. They lean towards space, whose days are
+  recorded best.
+- **A timeline** of 258 moments from 7000 BC to 2026, a line for each category.
+  A date is given only as finely as its source has it.
 - **Bookmarks, recent reading and a random article**, along the foot of every page.
 - **Turns with the tablet** between a landscape and a portrait layout, keeping
   the page being read.
 - **Choose categories** in the corner menu turns each of the eight on or off.
 
-It asks for no account and sends nothing but requests for articles and
-pictures, five seconds apart. Each names the app, its version and this page, as
-Wikipedia asks; bookmarks and recent reading stay on the tablet. The first edition takes about two minutes to
+It asks for no account. It sends requests for articles and pictures, five
+seconds apart, plus the words you type when you tap Search Wikipedia. Each names
+the app, its version and this page, as Wikipedia asks; bookmarks and recent
+reading stay on the tablet. The first edition takes about two minutes to
 arrive. It uses no AI: the words are shown as Wikipedia has them.
 
 ## Built with
@@ -60,6 +76,7 @@ arrive. It uses no AI: the words are shown as Wikipedia has them.
 | Screen | AppLoad's qtfb, through [reMarkablePro-common](https://github.com/oernster/reMarkablePro-common) |
 | Words | Wikipedia's MediaWiki API |
 | Pictures | Wikimedia Commons |
+| Dates | Wikipedia's sentences, each date also in Wikidata |
 | Fonts | DejaVu Sans and DejaVu Serif, embedded |
 
 ## Install
@@ -124,6 +141,7 @@ gives the steps.
 - [ARCHITECTURE.md](ARCHITECTURE.md): the layers and the decisions
 - [TESTING.md](TESTING.md): the gate and what each suite proves
 - [DEVELOPMENT.md](DEVELOPMENT.md): working on it from source
+- [NOTICE.md](NOTICE.md): what is built in that is not under the GPL
 
 ## The pictures above
 
@@ -137,7 +155,7 @@ Wikimedia Commons:
 | Mask of Tutankhamun | CairoEgMuseumTaaMaskMostlyPhotographed.jpg | Roland Unger | Public domain |
 | Giant's Causeway | Causeway-code poet-4.jpg | code poet on Flickr | CC BY-SA 2.0 |
 
-The three pages, as pictures, are shared under CC BY-SA 4.0 for that reason.
+The pictures of the app are shared under CC BY-SA 4.0 for that reason.
 
 ## Supporting the project
 
@@ -149,6 +167,7 @@ on this and the other free apps.
 
 ## Licence
 
-GPL-3.0; see [LICENSE](LICENSE). A commercial licence for my own code is also
+GPL-3.0; see [LICENSE](LICENSE). The sentences built in are Wikipedia's and keep
+their own terms: see [NOTICE.md](NOTICE.md). A commercial licence for my own code is also
 available, separately from the open-source licence: see
 [commercial licensing](https://ernster.dev/commercial-licensing.html).

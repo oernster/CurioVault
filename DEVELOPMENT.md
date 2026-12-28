@@ -120,15 +120,32 @@ It names each topic with no article of that title, no opening, no short
 description or no picture that can be shown. The exit code is 1 when it names
 any. It asks at half the app's own pace.
 
+## The dated sentences
+
+`internal/infrastructure/known` holds what On this day and the timeline show:
+each line has a sentence, its article, the revision it was read from, the
+Wikidata item and property that state the same date, then the date. After
+changing one, check that the sentence stands in that revision:
+
+```powershell
+go run ./cmd/checkdates
+```
+
+It names each sentence that does not. Every answer is kept in `build/sources`, so
+a second run asks only for what is new; the first takes about half an hour at
+the pace it keeps. The Wikidata date is not asked for again: hold a new line
+against its item by hand.
+
 ## The README pictures
 
 ```powershell
-go run ./cmd/screenshot -out docs -titles "Astrolabe|Orion Nebula|Mask of Tutankhamun|Giant's Causeway|Diatom|Printing press|Magna Carta|Lockheed SR-71 Blackbird"
+go run ./cmd/screenshot -out docs -day 2026-12-22 -moment "Orion Nebula" -titles "Astrolabe|Orion Nebula|Mask of Tutankhamun|Giant's Causeway|Diatom|Printing press|Magna Carta|Lockheed SR-71 Blackbird"
 ```
 
-It fetches the eight topics named, draws both front pages and the lead article,
-then prints the credits of the four pictures shown: they go in the README's
-table. `-keep <folder>` keeps what was fetched for the next run.
+It fetches the eight topics named and the moment's article, then draws both
+front pages, the lead article and four more pages in both layouts: Find, On this
+day, the timeline and the moment. It prints the credits of the pictures shown:
+they go in the README's table. `-keep <folder>` keeps what was fetched for the next run.
 
 ## Removing it
 
@@ -149,6 +166,7 @@ ssh root@<tablet address> "rm -r /home/root/.config/curiovault /home/root/.cache
 |---|---|---|
 | "CurioVault needs Wi-Fi" | the first edition could not be fetched | turn Wi-Fi on, then choose New edition in the menu |
 | "No new edition could be fetched." | the next edition was not kept in time and the network or Wikipedia did not answer | nothing: it tries again every 30 minutes; the log says why |
+| "Not searched: Wikipedia could not be reached." | the network or Wikipedia did not answer | tap Try again |
 | "Cannot reach <address> over SSH." | the tablet is asleep, off the network or the address changed | wake it, check its address |
 | "Copying the app failed" | the binary is in use | close CurioVault, deploy again |
 | A test passes having run nothing | the anti-virus quarantined the test binary | see the top of [TESTING.md](TESTING.md) |

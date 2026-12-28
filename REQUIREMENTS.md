@@ -1,8 +1,9 @@
 # CurioVault: Requirements
 
 Version 1. The two mock-ups were approved on 2026-12-22, as were the ones for
-eight categories that took their place. Appendix C names the
-test behind each requirement.
+eight categories that took their place. Finding, the timeline and On this day
+(FR-040 to FR-070) were approved with their mock-ups on 2026-12-28. Appendix C
+names the test behind each requirement.
 
 ## 1. Introduction
 
@@ -22,15 +23,18 @@ Whoever reads it on the tablet and whoever builds and maintains it.
 In scope for version 1: the front page, the article reader, eight categories
 (instruments, astronomy, archaeology, geography, microscopy, inventions,
 history and extremes), bookmarks, recent reading, a random article and reading
-offline, as an application launched from AppLoad.
+offline, as an application launched from AppLoad. Since 1.1: finding a subject by
+its letters, Wikipedia's own search, a timeline and On this day.
 
 Won't this time (later versions):
 
-- Search, tags, schedules, profiles, rotation faster than daily and
-  knowledge packs.
-- Page templates per category, a panel of key facts, maps, timelines,
-  galleries, related articles and trails.
-- "Did You Know?" and "On This Day": each needs facts checked one by one.
+- Tags, schedules, profiles, rotation faster than daily and knowledge packs.
+- Page templates per category, a panel of key facts, maps, galleries, related
+  articles and trails.
+- "Did You Know?": it needs facts checked one by one.
+- Reading handwriting: nothing on the tablet does it for an app.
+- Words of the app's own about an event: the sentence is the text.
+- Found articles filed under a category by hand.
 
 Out of scope (decided, not deferred):
 
@@ -54,6 +58,10 @@ Out of scope (decided, not deferred):
 | Kept | Stored on the tablet, readable with no network |
 | Seen | Shown on an edition's front page |
 | Read | Opened in the reader |
+| Subject | A topic as Find lists it |
+| Found article | A Wikipedia article kept through a search that is not a subject |
+| Moment | One dated line of the timeline |
+| Event | One dated line of On this day |
 
 ### 1.5 References
 
@@ -358,6 +366,181 @@ the reader how to fill it.
 Acceptance: Bookmarks with none reads "No bookmarks yet. Tap the bookmark sign
 in an article to keep it here."
 
+#### Finding a subject
+
+**FR-040 The way to Find** (Must)
+CurioVault shall show Find in the foot of every page, between Random and Bookmarks.
+Acceptance: a tap on Find opens the Find page from the front page, a list and an article,
+in both layouts.
+
+**FR-041 Letters tapped** (Must)
+When the reader taps a key of the shared keyboard with the pen or a finger, CurioVault
+shall list the subjects and found articles with a word that starts with the letters
+typed, A to Z, each with its sign, its short description if one is held and the word Kept
+if it is kept.
+Acceptance: "mag" lists eight subjects, Cavity magnetron first and Small Magellanic Cloud
+last; "gala" finds Galápagos Islands.
+
+**FR-042 No claim of reading handwriting** (Must)
+While nothing is typed, CurioVault shall say on the Find page that letters are tapped and
+that handwriting is not read.
+Acceptance: the line stands in both layouts; no other page says that writing is read.
+
+**FR-043 No subject of that name** (Must; the failure path of FR-041)
+If no title answers, then CurioVault shall say so in words with the letters typed and
+keep Search Wikipedia on the page.
+Acceptance: "zzz" shows "No subject has a word starting with zzz." and the button.
+
+**FR-044 Found before** (Should)
+While nothing is typed, CurioVault shall list the found articles kept, the latest first.
+If there are none, then it shall leave out the heading.
+Acceptance: two found and read are listed latest first; a new tablet shows no heading.
+
+**FR-045 A subject opened from Find** (Must)
+When the reader taps a row, CurioVault shall open the article as a tap on the front page
+does: from what is kept, else fetched and kept.
+Acceptance: Magna Carta opens with the network off once kept; it is then first in Recent.
+
+**FR-046 Search Wikipedia** (Must)
+When the reader taps Search Wikipedia, CurioVault shall send the typed letters to
+Wikipedia's own search with nothing else of the reader's. It shall list the titles in the
+order given, each with Wikipedia's short description, with pages that only list meanings
+left out.
+Acceptance: against a recorded answer for "sundial", Sundial is first with its category's
+sign, Sundial (weapon) second with the glass; a title with no short description has none.
+
+**FR-047 More results** (Should)
+When the reader taps Next, CurioVault shall show the next results, asking Wikipedia for
+more only when those in hand are used up. Next is shown only while there are more.
+Acceptance: a recorded answer of 50 gives four pages in landscape from one request.
+
+**FR-048 Wikipedia not reached** (Must; the failure path of FR-046)
+If Wikipedia cannot be reached, then CurioVault shall say "Not searched: Wikipedia could
+not be reached.", list the titles held that answer, say which are kept and offer Try again.
+Acceptance: with the network off "sundial" shows that line and Sundial, never "nothing found".
+
+**FR-049 Wikipedia busy** (Must; the failure path of FR-046)
+If Wikipedia answers that its search is too busy, then CurioVault shall say "Wikipedia's
+search is busy." and offer Try again; it shall never say that nothing was found.
+Acceptance: a recorded `cirrussearch-too-busy-error`, which comes with HTTP 200, shows it.
+
+**FR-050 Nothing found** (Must)
+If Wikipedia answers with no article, then CurioVault shall say "Wikipedia has no article
+for" with the letters typed.
+Acceptance: a recorded answer with no result shows the line and Back.
+
+**FR-051 A found article is kept** (Must)
+When the reader taps a result, CurioVault shall fetch the whole article as it does a
+subject, keep it, open it, add it to Recent and let it be bookmarked.
+Acceptance: Analemmatic sundial opens with the network off after a restart and is in
+Recent; bookmarked, it is in Bookmarks.
+
+**FR-052 A found article joins no category** (Must)
+CurioVault shall not put a found article in an edition, in a category's list or behind
+Random. If its title is a subject, then the subject is what opens.
+Acceptance: a found article is kept with no category, which editions, lists and Random
+choose by.
+
+**FR-053 A found article that cannot be fetched** (Must; the failure path of FR-051)
+If the article cannot be fetched whole, then CurioVault shall say so, keep nothing of it
+and return to the results.
+Acceptance: a fetch cut off half way leaves no file and no line in Recent.
+
+#### The timeline
+
+**FR-054 The way to the timeline** (Must)
+CurioVault shall show a Timeline button on the front page with the number of moments and
+the first and last year held.
+Acceptance: the numbers on the button equal those counted from the data.
+
+**FR-055 One line a category** (Must)
+CurioVault shall draw each category's moments as red marks on a line of its own, all on
+one scale of years whose steps are named, with the listed moments marked by yellow dots.
+A key on the page shall tell what a red mark and a yellow dot are.
+Acceptance: eight lines hold 258 marks; the dots on the page equal the moments listed,
+those too close to part drawn as one with their number.
+
+**FR-056 One category alone** (Should)
+When the reader taps a category's line, CurioVault shall list only its moments; a second
+tap lists all again.
+Acceptance: Microscopy lists four moments; the chosen line is drawn white on black.
+
+**FR-057 One moment** (Must)
+When the reader taps a listed moment, CurioVault shall show its date, what sort of moment
+it is, one whole sentence of the article with the article's name and revision, where it
+stands among the others and a way to the article.
+Acceptance: all 258 pages fit in both layouts, with a picture and without.
+
+**FR-058 A date as fine as its source** (Must)
+CurioVault shall show a moment's date only as finely as its sentence and Wikidata both
+state it: a day, a month, a year or "about".
+Acceptance: Europa shows 1610 only; a test holds each date against its own sentence.
+
+**FR-059 One sort of moment is not another** (Must)
+CurioVault shall name the sort of moment as the sentence does (published, patented,
+discovered) and shall never say invented for one of the others.
+Acceptance: Napier's bones reads "published".
+
+**FR-060 Old calendar told** (Must)
+If a day is given in the Julian calendar, then CurioVault shall say so beside it and shall
+not lead from it to On this day.
+Acceptance: the ten such moments carry the words; none has the button.
+
+**FR-061 A picture only if held** (Must)
+If the article is not kept, then CurioVault shall show the moment with no picture and no
+empty box.
+Acceptance: a new tablet shows Orion Nebula's moment in words alone.
+
+#### On this day
+
+**FR-062 The way to today** (Must)
+CurioVault shall show an On this day button on the front page with the year and title of
+the first event of the tablet's own date.
+Acceptance: on 22 December it names 1964 and the Lockheed SR-71 Blackbird.
+
+**FR-063 The day's events** (Must)
+When the reader opens a day, CurioVault shall list its events by year, each with its
+category's sign, the article's title and one whole sentence that states the date.
+Acceptance: all 366 days fit in both layouts, with nothing cut.
+
+**FR-064 Another day** (Must)
+CurioVault shall offer the day before, the day after and a month's page of days with the
+number of events on each. On a day other than today it shall offer a way back to today.
+Acceptance: from 28 February the next day is 29 February; from 31 December, 1 January.
+
+**FR-065 An event's article** (Must)
+When the reader taps an event, CurioVault shall open its article: a subject as FR-045
+says, any other as a found article (FR-051).
+Acceptance: Deimos (moon) opens, is kept and is in Recent. With the network off, a line
+says that it could not be fetched and the day stays.
+
+**FR-066 Every day has an event** (Must)
+What is built in shall hold at least one event for each of the 366 days.
+Acceptance: a day left without one fails the gate, which the build runs first.
+
+**FR-067 A day with nothing held** (Should; the failure path of FR-063)
+If a day's events cannot be read, then CurioVault shall say "Nothing is held for this day."
+and offer the nearest days that have some; it shall never guess.
+Acceptance: a test with data missing a day shows the words and two buttons that work.
+
+**FR-068 The day turns** (Should)
+When the date changes while a day's page or the front page shows, CurioVault shall draw
+it again for the new date.
+Acceptance: with a set clock past midnight, 22 December is no longer called today.
+
+#### What is built in
+
+**FR-069 Two sources for each date** (Must)
+The data shall hold, for each moment and event, the sentence, the article, its revision
+and the Wikidata item and property. The gate shall refuse a line whose sentence does not
+state the date; a command shall refuse one that is not on the page of its revision.
+Acceptance: one digit changed in a sentence fails both.
+
+**FR-070 Credit** (Must)
+CurioVault shall name Wikipedia with CC BY-SA 4.0 and Wikidata with CC0 at the foot of
+each page that shows them; NOTICE.md shall say that the GPL does not cover the sentences.
+Acceptance: the golden images of a day, the timeline and a moment show the line.
+
 #### The menu
 
 **FR-036 Corner menu** (Must)
@@ -386,15 +569,16 @@ Acceptance: as Inkquirer's last source.
 | NFR-COLOUR-002 | Text and signs on a colour are black or white, whichever has the higher WCAG 2 contrast with it | A test over the theme |
 | NFR-COLOUR-003 | The screen is opened in AppLoad's content refresh mode, without which the panel shows green as grey | The shared `qtfb` test |
 | NFR-COLOUR-004 | Nothing is told by colour alone: each category also has a sign and a name | Greyscale review of the golden images |
-| NFR-LEGIBLE-001 | No text is smaller than 52 px except credits and captions, never below 30 px | A test over the size table |
+| NFR-LEGIBLE-001 | What is read is no smaller than 52 px; dates, marks, figures and side notes are 34 to 48 px; credits, captions and the scale of a line of time are never below 30 px | The size tables in `ui/layout` and `ui/paint` |
+| NFR-SPEED-001 | Find, a day, a month, the timeline and a moment each show within 2 seconds of the tap that asks for them, with nothing to fetch | `tests/speed` on the tablet |
 | NFR-START-001 | With an edition kept, the front page shows within 5 seconds of launch, before any fetch | Stopwatch on the tablet |
 | NFR-NET-001 | Each fetch gives up after 20 seconds | A test against a server that never answers |
 | NFR-NET-002 | Requests to one source start at least 5 seconds apart, one at a time | A test with an injected clock |
-| NFR-NET-003 | When a source refuses and names a wait of up to a minute, the request is sent again after it, at most twice; any other refusal (HTTP 429, HTTP 503, an answer of the wrong kind) is not retried within 30 minutes, nor within a longer wait the source names | A test counting requests |
+| NFR-NET-003 | When a source refuses and names a wait of up to a minute, the request is sent again after it, at most twice; any other refusal (HTTP 429, HTTP 503, an answer of the wrong kind) is not retried within 30 minutes, nor within a longer wait the source names. The reader's own tap on Try again may ask the search again when its answer was "too busy", which is not a refusal | A test counting requests |
 | NFR-AWAKE-001 | While an edition, a picture or a random article is being fetched the tablet is kept from sleeping, for at most 30 seconds after the last of them ends; a retry (FR-017) and a new day (FR-010) are told by the clock, which goes on while it sleeps | Tests with a counted hold and an injected clock; the tablet's own sleep record during a fetch |
 | NFR-PIC-001 | No picture over 8 MiB or 4096 px a side is decoded, the shared module's limits; pictures are asked for at 1280 px wide, else at their own width when that is less | Tests with an oversize body and a forged header |
 | NFR-DATA-001 | Losing power during a save leaves the file as it was before or after it, never part of each | The shared atomic write's test |
-| NFR-PRIV-001 | Nothing leaves the tablet but requests for articles and pictures, each naming the app, its version and its public page, with nothing about the reader | `TestTheAppNamesItselfAndItsPage`; review of every request |
+| NFR-PRIV-001 | Nothing leaves the tablet but requests for articles and pictures and the words of a search the reader asks for, each naming the app, its version and its public page, with nothing about the reader | `TestTheAppNamesItselfAndItsPage`; review of every request |
 | NFR-LOG-001 | Failures go to a log under `/home`, capped as the other apps' is | The shared runtime's test |
 
 Not claimed: that Wikipedia's words are right. The reader names the revision
@@ -402,7 +586,8 @@ shown so it can be checked.
 
 ### 3.3 External interfaces
 
-- Wikipedia's MediaWiki API and page HTML; Wikimedia Commons by picture name.
+- Wikipedia's MediaWiki API with its search; its page HTML; Wikimedia
+  Commons by picture name.
 - Pictures by NASA and by museums come through Wikimedia Commons, which holds
   them with their author and licence. Decision (2026-12-22): neither NASA's
   image library nor the Metropolitan Museum is asked directly, since no topic
@@ -419,6 +604,10 @@ shown so it can be checked.
   so no picture is on a front page twice; five do (measured 2026-12-26).
 - **List check:** a command run by the maintainer reads every topic and
   reports any with no article, no opening or no picture with a stated licence.
+- **Dated sentences:** 601 events and 258 moments, each one sentence of an
+  article at a named revision whose date Wikidata also states. They lean towards
+  space, whose days Wikidata records best.
+- **Short descriptions:** one for each of 880 of the 881 topics; one has none.
 - **Kept articles** stay until the reader removes the app's folder; there is no
   storage limit.
 - **State:** the present edition and its number, the shuffled order, what has
@@ -429,7 +618,10 @@ shown so it can be checked.
 
 ### 4.1 Legal
 
-The app's own code is GPL-3.0. Wikipedia's words are CC BY-SA 4.0 and are
+The app's own code is GPL-3.0. The sentences built in are Wikipedia's, CC BY-SA
+4.0; the dates beside them are Wikidata's, CC0
+(<https://www.wikidata.org/wiki/Wikidata:Licensing>). NOTICE.md says so.
+Wikipedia's words are CC BY-SA 4.0 and are
 shown as written but for the parts FR-007, FR-024, FR-026 and FR-027 leave out;
 pictures carry their own licences (FR-028). Tests use
 sample text and generated pictures. The only articles and pictures the
@@ -453,7 +645,7 @@ rather than a blank page.
 | Ivory paper, brass and muted colours | White paper and pure colours | Muted shades read as grey on this panel (InkBoard NFR-COLOUR-002) |
 | Eight categories in a row | Two rows of four | Labels stay at reading size |
 | Sunrise and sunset | Left out | InkBoard's job |
-| Did You Know, On This Day | Left out of version 1 | See 1.3 |
+| Did You Know | Left out | See 1.3 |
 | Categories and Settings buttons | Tiles and the corner menu | The other apps' menu |
 | Brush-cut masthead lettering | DejaVu Serif | The shared module's face |
 
@@ -480,6 +672,13 @@ The test that fails when the requirement breaks. Paths are under `internal`.
 | FR-027, FR-028 | the shared `TestLettersTheFontLacksAreLeftOut`; `application`: `TestAnArticleIsWordedWithItsCredits` |
 | FR-030 to FR-035 | `ui/app`: `TestTheWaysAround`, `TestRandom`, `TestWhatIsNotKeptIsSaid`; `application`: `TestTheLists`, `TestBookmarksAndRecent`; `ui/paint`: `TestAListMatchesItsGoldens` |
 | FR-036 to FR-038 | `ui/app`: `TestChoosingCategories`, `TestTheRunEnds`; `application`: `TestTheChoiceOfCategories`; `ui/paint`: `TestTheSharedScreensMatchTheirGoldens` |
+| FR-040 to FR-045 | `application`: `TestLettersFindWhatIsHeld`, `TestWhatWasFoundBeforeIsListed`; `domain`: `TestSubjectsAreFoundByTheirWords`; `ui/app`: `TestFindingASubject`; `ui/paint`: `TestThePageThatFindsMatchesItsGoldens` |
+| FR-046 to FR-050 | `infrastructure/search`: `TestTheAnswerIsReadInItsOrder`, `TestWhatIsNotAnAnswerIsToldApart`; `application`: `TestASearchGoesOn`, `TestAFailedSearchSaysWhy`; `ui/app`: `TestSearchingWikipedia`, `TestASearchThatFails`; `ui/paint`: `TestResultsMatchTheirGoldens` |
+| FR-051 to FR-053 | `application`: `TestAnArticleIsHadByItsTitle`; `ui/app`: `TestSearchingWikipedia`, `TestAnArticleThatCannotBeHad` |
+| FR-054 to FR-061 | `application`: `TestTheFrontPageLeadsToWhatHappened`, `TestTheTimeline`, `TestAMomentsPage`, `TestAMomentWithoutItsArticle`; `domain`: `TestADateIsWrittenAsFinelyAsItIsKnown`, `TestADayOfTheOldCalendarLeadsToNone`; `ui/app`: `TestTheTimelineAndItsMoments`; `ui/paint`: `TestTheTimelineMatchesItsGoldens`, `TestAMomentMatchesItsGoldens`; `tests/fit` |
+| FR-062 to FR-068 | `application`: `TestADaysPage`, `TestAMonthsPage`; `domain`: `TestTheDaysGoRound`, `TestADayWithNothingIsTold`; `infrastructure/known`: `TestWhatIsBuiltInIsWhole`; `ui/app`: `TestTheDays`, `TestADayEnds`; `ui/paint`: `TestTheDaysMatchTheirGoldens`; `tests/fit` |
+| FR-069, FR-070 | `infrastructure/known`: `TestEveryDateIsInItsSentence`; `domain`: `TestASentenceStatesItsDate`; `cmd/checkdates`, run by hand; the golden images |
+| NFR-SPEED-001 | `tests/speed`, timed on the tablet 2026-12-28: each page in 0.06 to 0.5 seconds; all that is built in read in 0.2 |
 | NFR-COLOUR | `ui/theme`: `TestEveryCategoryHasItsColour`; the shared `qtfb` and `theme` tests |
 | NFR-LEGIBLE-001 | review of the size table in `ui/layout` |
 | NFR-START-001 | timed on the tablet, 2026-12-22: 3 seconds of the app's own work before the first page |

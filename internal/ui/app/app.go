@@ -11,10 +11,12 @@ import (
 
 	"remarkablepro-common/application/story"
 	"remarkablepro-common/domain/surface"
+	"remarkablepro-common/ui/keys"
 	"remarkablepro-common/ui/reader"
 	"remarkablepro-common/ui/screens"
 
 	"curiovault/internal/application"
+	"curiovault/internal/domain"
 	"curiovault/internal/ui/layout"
 	"curiovault/internal/ui/paint"
 )
@@ -28,8 +30,8 @@ const InternalFault = "CurioVault hit a problem"
 // from the clock.
 const LookEvery = 5 * time.Second
 
-// NoteDelay is how long a random article may take before the screen says it
-// is being fetched, so one already kept opens with no line flashing by.
+// NoteDelay is how long an article or a search may take before the screen
+// says it is being fetched, so one already kept opens with no line flashing by.
 const NoteDelay = 500 * time.Millisecond
 
 // Painter draws the encyclopaedia's frames in one layout.
@@ -40,7 +42,7 @@ type Painter interface {
 	Message(title, detail string) *image.RGBA
 
 	Front(f application.Front, note string, pics []paint.Picture) *image.RGBA
-	FrontPicture(i int) image.Rectangle
+	FrontPicture(i int, of domain.Picture) image.Rectangle
 	FrontBox(i int) image.Rectangle
 	NavCells(marked int) []image.Rectangle
 
@@ -50,6 +52,24 @@ type Painter interface {
 
 	Lay(v story.View) screens.StoryLayout
 	Article(r application.Reading, l screens.StoryLayout, page int, note string, marked bool) *image.RGBA
+
+	Pages
+}
+
+// Pages are the frames that carry their own places for a tap, with how much
+// each has room for.
+type Pages interface {
+	Keys() []keys.Key
+	FindRows(asks bool) int
+	Find(f application.Find, note string) paint.Drawn
+	ResultRows() int
+	Results(r application.Results, page, pages int, note string) paint.Drawn
+	OnDay(v application.OnDay, note string) paint.Drawn
+	Month(v application.Month) paint.Drawn
+	MomentRows() int
+	Timeline(v application.Timeline, page int) paint.Drawn
+	MomentPicture(m application.Moment) image.Rectangle
+	Moment(m application.Moment, pic paint.Picture, before, after int, note string) paint.Drawn
 }
 
 // Painters are the painters for both layouts (FR-020).
@@ -70,6 +90,7 @@ type Deps struct {
 	Note     string
 	Stock    application.Stock
 	Composer application.Composer
+	Finder   application.Finder
 	Now      func() time.Time
 	Log      application.Logger
 	Painters Painters
@@ -95,12 +116,17 @@ type App struct {
 	pictures *reader.Loader
 	article  reader.Article
 	fetching
-	random
+	errand
+	// page is the one showing that carries its own places for a tap; wanted
+	// the picture on it. drawnOn is the day it was drawn on.
+	page    paint.Drawn
+	wanted  reader.Want
+	drawnOn domain.Day
 }
 
 // New builds the run loop.
 func New(d Deps) *App {
-	return &App{d: d, note: d.Note, pictures: reader.NewLoader(d.readPicture, d.Awake, d.Log), random: newRandom()}
+	return &App{d: d, note: d.Note, pictures: reader.NewLoader(d.readPicture, d.Awake, d.Log), errand: newErrand()}
 }
 
 // Run shows the encyclopaedia until ctx ends, the window closes or the menu
@@ -126,7 +152,7 @@ func (a *App) Run(ctx context.Context) {
 			if !a.retry.IsZero() && !a.d.Now().Before(a.retry) {
 				a.fetch(ctx, a.due())
 			}
-			if a.turnover(ctx) {
+			if a.turnover(ctx) || a.newDay() {
 				a.draw(ctx)
 			}
 		case f := <-a.fetched:
@@ -134,10 +160,10 @@ func (a *App) Run(ctx context.Context) {
 		case b := <-a.pictures.Loaded():
 			a.tookPictures(ctx, b)
 		case <-a.patience:
-			a.patience, a.note = nil, application.NoteFindingMore
+			a.patience, a.note = nil, a.says
 			a.draw(ctx)
-		case f := <-a.found:
-			a.tookRandom(ctx, f)
+		case o := <-a.done:
+			a.tookErrand(ctx, o)
 		case p := <-a.d.Screen.Taps():
 			if a.tap(ctx, p) {
 				return

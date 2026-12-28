@@ -56,3 +56,46 @@ func TestTheLeadsWordsStayInItsBox(t *testing.T) {
 		}
 	}
 }
+
+// FR-054, FR-062: the front page's two buttons stand clear of its links and of
+// the controls at its foot.
+func TestTheWaysStandClear(t *testing.T) {
+	t.Parallel()
+	for name, g := range layouts {
+		if len(g.Ways) != 2 || g.Ways[0].Overlaps(g.Ways[1]) {
+			t.Fatalf("%s: the buttons are at %v", name, g.Ways)
+		}
+		for _, w := range g.Ways {
+			if w.Max.X > g.Right || w.Min.X < Margin || w.Max.Y > g.NavRule.From.Y {
+				t.Errorf("%s: a button at %v leaves its place", name, w)
+			}
+			for _, l := range g.Links {
+				if w.Overlaps(l.Box) {
+					t.Errorf("%s: a button at %v lies on a link at %v", name, w, l.Box)
+				}
+			}
+		}
+	}
+}
+
+// The lead's picture is shown whole where the layout says so, its words moving
+// up beside it; elsewhere it fills its place.
+func TestTheLeadsPictureKeepsItsShape(t *testing.T) {
+	t.Parallel()
+	tall, none := image.Pt(500, 1000), image.Point{}
+	for name, g := range layouts {
+		picture, words := g.Lead.For(tall)
+		if !g.Lead.Whole {
+			if picture != g.Lead.Picture || words != g.Lead.Words {
+				t.Errorf("%s: %v and %+v", name, picture, words)
+			}
+			continue
+		}
+		if picture.Dx()*2 != picture.Dy() || !picture.In(g.Lead.Picture) || words.X <= picture.Max.X || words.X >= g.Lead.Words.X {
+			t.Errorf("%s: a tall picture is at %v, its words at %d", name, picture, words.X)
+		}
+		if picture, words = g.Lead.For(none); picture != g.Lead.Picture || words != g.Lead.Words {
+			t.Errorf("%s: with no picture %v and %+v", name, picture, words)
+		}
+	}
+}

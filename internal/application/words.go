@@ -51,6 +51,7 @@ type Front struct {
 	Date, Edition string
 	Tiles         []domain.Category
 	Items         []Item
+	Ways          []Way
 }
 
 // List is a list screen, worded: Empty is what it says when it has no entry.
@@ -66,6 +67,7 @@ type Composer struct {
 	Library Library
 	Has     func(rune) bool
 	Log     Logger
+	Known   Known
 }
 
 func (c Composer) entry(e domain.Entry) domain.Entry { return reading.Entry(e, c.Has) }
@@ -73,7 +75,7 @@ func (c Composer) entry(e domain.Entry) domain.Entry { return reading.Entry(e, c
 // Front words e's front page on now's date. An article that cannot be read
 // is left out, those after it moving up.
 func (c Composer) Front(e domain.Edition, chosen []domain.Category, now time.Time) Front {
-	f := Front{Date: now.Format(dateForm), Edition: fmt.Sprintf(editionForm, e.Number), Tiles: chosen}
+	f := Front{Date: now.Format(dateForm), Edition: fmt.Sprintf(editionForm, e.Number), Tiles: chosen, Ways: c.Known.ways(now)}
 	for _, t := range e.Topics {
 		a, ok := reading.Load(c.Library, c.Log, t.Title)
 		if !ok {

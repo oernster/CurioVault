@@ -35,7 +35,7 @@ func (a *App) drawFront(ctx context.Context, p Painter) *image.RGBA {
 	var group []reader.Want
 	for i, it := range f.Items {
 		a.titles = append(a.titles, it.Topic.Title)
-		if space := p.FrontPicture(i); it.Picture.Usable() && !space.Empty() {
+		if space := p.FrontPicture(i, it.Picture); it.Picture.Usable() && !space.Empty() {
 			w := reader.Want{Link: it.Picture.Link, Size: space.Size()}
 			a.wants[w] = true
 			group = append(group, w)
@@ -44,7 +44,7 @@ func (a *App) drawFront(ctx context.Context, p Painter) *image.RGBA {
 	a.pictures.Load(ctx, a.wants, group)
 	pics := make([]paint.Picture, len(f.Items))
 	for i, it := range f.Items {
-		w := reader.Want{Link: it.Picture.Link, Size: p.FrontPicture(i).Size()}
+		w := reader.Want{Link: it.Picture.Link, Size: p.FrontPicture(i, it.Picture).Size()}
 		if a.wants[w] {
 			img, tried := a.pictures.At(w)
 			pics[i] = paint.Picture{Image: img, Pending: !tried}
@@ -71,7 +71,8 @@ func (a *App) tookPictures(ctx context.Context, b reader.Batch) {
 		a.fault(b.Fault)
 		return
 	}
-	if top := a.top(); top == nil || top.kind == article && a.article.Shows(b, top.page) {
+	_, onPage := b.Pics[a.wanted]
+	if top := a.top(); top == nil || top.kind == article && a.article.Shows(b, top.page) || top.kind == moment && onPage {
 		a.draw(ctx)
 	}
 }

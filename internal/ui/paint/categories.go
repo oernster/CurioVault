@@ -82,6 +82,8 @@ func categorySign(c canvas.Canvas, key string, r image.Rectangle) {
 		g.Polygon(sand, ink)
 	case "extremes":
 		g.Polygon(lightning, ink)
+	case "": // an article found through Wikipedia is in no category
+		lens(g, signStroke, false)
 	}
 }
 

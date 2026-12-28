@@ -9,11 +9,14 @@ import (
 	shared "remarkablepro-common/ui/theme"
 )
 
-// The page's ground, its ink and its notes.
+// The page's ground, its ink and its notes; a thin line between things and the
+// dot that marks a moment on a line of time.
 var (
 	White = shared.White
 	Black = shared.Black
 	Note  = shared.Red
+	Line  = shared.Line
+	Dot   = shared.Yellow
 )
 
 var categories = map[string]color.RGBA{

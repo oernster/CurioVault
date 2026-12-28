@@ -10,21 +10,21 @@ import (
 
 // Portrait is the front page of PORTRAIT-MOCKUP.svg, 1620 by 2160: the lead
 // across the page with its words beside its picture, the cards side by side
-// under it, then the links.
+// under it, then the links and the ways to what happened.
 var Portrait = portrait()
 
 func portrait() Geometry {
 	const (
-		cardsRule  = 1256
-		cardTop    = 1274
+		cardsRule  = 1116
+		cardTop    = 1134
 		cardWidth  = 500
 		cardGap    = 20
 		cardPic    = 230
-		cardTitle  = 1562 // the title's baseline under a picture
+		cardTitle  = 1422 // the title's baseline under a picture
 		bareTitle  = cardTop + 46
-		cardLast   = 1750
-		linksRule  = 1772
-		linkFirst  = 1832
+		cardLast   = 1610
+		linksRule  = 1632
+		linkFirst  = 1692
 		linkStep   = 60
 		navY       = 2040
 		barTop     = 1904
@@ -32,11 +32,16 @@ func portrait() Geometry {
 		tileHeight = 144
 		leadTop    = 624
 		leadPic    = 750
-		leadHeight = 612
+		leadHeight = 472
+		shortLines = 2
+		waysTop    = 1896
+		wayWidth   = 760
+		wayHeight  = 122
+		wayStep    = 780
 	)
 	g := base(surface.Portrait, navY, barTop)
 	g.tiles(tileHeight, true)
-	g.leadBeside(leadTop, leadPic, leadHeight, cardsRule)
+	g.lead(leadTop, g.Right, leadPic, leadHeight, cardsRule, shortLines)
 	for i := range domain.Cards {
 		x := Margin + i*(cardWidth+cardGap)
 		g.Cards = append(g.Cards, Card{
@@ -45,22 +50,26 @@ func portrait() Geometry {
 			Bare: image.Pt(x, bareTitle), BareWidth: cardWidth, LastY: cardLast,
 		})
 	}
-	g.links(linkFirst, linkStep)
+	g.links(linkFirst, linkStep, g.Right)
+	g.Ways = []image.Rectangle{rect(Margin, waysTop, wayWidth, wayHeight), rect(Margin+wayStep, waysTop, wayWidth, wayHeight)}
 	g.Rules = []Rule{across(cardsRule, Thick, g.Right), across(linksRule, Thick, g.Right)}
 	g.CreditY = creditY
 	return g
 }
 
 // Landscape is the front page of LAYOUT-MOCKUP.svg, 2160 by 1620: the lead at
-// the left, the cards one above another at its right, then the links.
+// the left, its picture whole, the cards one above another at its right, then the
+// links beside the ways to what happened.
 var Landscape = landscape()
 
 func landscape() Geometry {
 	const (
 		tileHeight = 84
 		leadTop    = 500
-		leadWidth  = 1230
-		leadHeight = 364
+		leadRight  = 1270
+		leadPic    = 580
+		leadHeight = 690
+		shortLines = 3
 		column     = 1300 // the cards' left edge
 		columnRule = column - 15
 		columnFoot = 1210
@@ -77,10 +86,17 @@ func landscape() Geometry {
 		navY       = 1505
 		barTop     = 1370
 		creditY    = 1606
+		linksRight = 1370
+		wayLeft    = 1400
+		waysTop    = 1242
+		wayWidth   = 720
+		wayHeight  = 116
+		wayStep    = 126
 	)
 	g := base(surface.Landscape, navY, barTop)
 	g.tiles(tileHeight, false)
-	g.leadUnder(leadTop, leadWidth, leadHeight, columnFoot)
+	g.lead(leadTop, leadRight, leadPic, leadHeight, columnFoot, shortLines)
+	g.Lead.Whole = true
 	g.Rules = []Rule{{image.Pt(columnRule, leadTop), image.Pt(columnRule, columnFoot), Thin}, across(linksRule, Thick, g.Right)}
 	for i := range domain.Cards {
 		y := leadTop + i*slot
@@ -94,7 +110,8 @@ func landscape() Geometry {
 			Bare: text, BareWidth: g.Right - column, LastY: y + lastDrop,
 		})
 	}
-	g.links(linkFirst, linkStep)
+	g.links(linkFirst, linkStep, linksRight)
+	g.Ways = []image.Rectangle{rect(wayLeft, waysTop, wayWidth, wayHeight), rect(wayLeft, waysTop+wayStep, wayWidth, wayHeight)}
 	g.CreditY = creditY
 	return g
 }

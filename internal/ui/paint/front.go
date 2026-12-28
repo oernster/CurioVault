@@ -2,6 +2,7 @@ package paint
 
 import (
 	"image"
+	"strings"
 
 	"remarkablepro-common/domain/text"
 	"remarkablepro-common/ui/canvas"
@@ -25,12 +26,13 @@ func (p Picture) shown() bool { return p.Image != nil || p.Pending }
 
 const pictureEdge = 2
 
-// FrontPicture is the space of item i's picture; empty for an item without
-// one.
-func (p *Painter) FrontPicture(i int) image.Rectangle {
+// FrontPicture is the space of item i's picture of; empty for an item that
+// shows none.
+func (p *Painter) FrontPicture(i int, of domain.Picture) image.Rectangle {
 	switch {
 	case i == 0:
-		return p.g.Lead.Picture
+		space, _ := p.g.Lead.For(image.Pt(of.Width, of.Height))
+		return space
 	case i <= len(p.g.Cards):
 		return p.g.Cards[i-1].Picture
 	}
@@ -73,6 +75,9 @@ func (p *Painter) Front(f application.Front, note string, pics []Picture) *image
 		case links < len(p.g.Links):
 			p.link(c, p.g.Links[links], it)
 		}
+	}
+	for i, w := range f.Ways {
+		p.way(c, p.g.Ways[i], w)
 	}
 	p.foot(c, layout.NavHome)
 	c.Text(application.FrontCredit, layout.Margin, p.g.CreditY, layout.CreditPx, false, theme.Black, canvas.Start)
@@ -132,8 +137,9 @@ func picture(c canvas.Canvas, pic Picture, r image.Rectangle) {
 func (p *Painter) lead(c canvas.Canvas, it application.Item, pic Picture) {
 	g := p.g.Lead.Bare
 	if pic.shown() {
-		picture(c, pic, p.g.Lead.Picture)
-		g = p.g.Lead.Words
+		var space image.Rectangle
+		space, g = p.g.Lead.For(image.Pt(it.Picture.Width, it.Picture.Height))
+		picture(c, pic, space)
 	}
 	categorySign(c, it.Topic.Category, g.Sign)
 	last := func(y, step, most int) int { return y + (most-1)*step }
@@ -166,9 +172,21 @@ func (p *Painter) card(c canvas.Canvas, g layout.Card, it application.Item, pic 
 func (p *Painter) link(c canvas.Canvas, g layout.Link, it application.Item) {
 	const gap = 24
 	categorySign(c, it.Topic.Category, g.Sign)
-	name := text.FitWords(it.Name, c.StyledFits(p.g.Right-g.X, layout.ReadPx, canvas.SerifBold))
+	name := text.FitWords(it.Name, c.StyledFits(p.g.LinksRight-g.X, layout.ReadPx, canvas.SerifBold))
 	x := c.StyledText(name, g.X, g.Y, layout.ReadPx, canvas.SerifBold, theme.Black, canvas.Start) + gap
-	c.Text(text.FitWords(it.Short, c.Fits(p.g.Right-x, layout.ReadPx, false)), x, g.Y, layout.ReadPx, false, theme.Black, canvas.Start)
+	c.Text(text.FitWords(it.Short, c.Fits(p.g.LinksRight-x, layout.ReadPx, false)), x, g.Y, layout.ReadPx, false, theme.Black, canvas.Start)
+}
+
+// way draws a button of the front page: its name over a line of what is behind
+// it, cut to fit (FR-054, FR-062).
+func (p *Painter) way(c canvas.Canvas, r image.Rectangle, w application.Way) {
+	const inside, nameDrop, underDrop, underPx = 28, 54, 98, 34
+	c.Panel(r, screens.Radius, buttonEdge, nil, theme.Black)
+	x, room := r.Min.X+inside, r.Dx()-inside-inside
+	c.Text(w.Label, x, r.Min.Y+nameDrop, layout.ReadPx, true, theme.Black, canvas.Start)
+	under := text.FitWords(w.Under, c.Fits(room, underPx, false))
+	under = strings.Replace(under, ";…", "…", 1)
+	c.Text(under, x, r.Min.Y+underDrop, underPx, false, theme.Black, canvas.Start)
 }
 
 // cutAbove is how much of the height cut from a tall picture comes off its

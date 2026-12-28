@@ -11,8 +11,12 @@ import (
 )
 
 // drawn is the real painter's geometry and measures, its frames naming what
-// was drawn in place of the drawing.
-type drawn struct{ *paint.Painter }
+// was drawn in place of the drawing. onPage keeps the places for a tap of the
+// last page that carries its own.
+type drawn struct {
+	*paint.Painter
+	onPage *spotted
+}
 
 func (p drawn) frame(format string, args ...any) *image.RGBA {
 	g := p.Geometry()

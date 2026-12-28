@@ -23,6 +23,13 @@ const (
 	bookmarks
 	recent
 	article
+	// Those from here on carry their own places for a tap.
+	find
+	results
+	day
+	month
+	timeline
+	moment
 )
 
 // place is a screen opened over the front page and the page it is on, kept
@@ -32,6 +39,16 @@ type place struct {
 	category domain.Category
 	title    string // an article's topic
 	page     int
+
+	// typed is what is written on the page that finds; search what Wikipedia
+	// answered; only the category alone on the timeline. at is the first row
+	// on the page, else the row a moment is in: a tablet turned keeps it.
+	typed  string
+	search application.Search
+	day    domain.Day
+	month  time.Month
+	only   string
+	at     int
 }
 
 // top is the place showing; nil on the front page.
@@ -49,10 +66,13 @@ func (a *App) draw(ctx context.Context) {
 			a.places, a.note = a.places[:len(a.places)-1], application.NoteNoArticle
 		}
 		p, top := a.painter(), a.top()
+		a.drawnOn = domain.DayOf(a.d.Now())
 		var frame *image.RGBA
 		switch {
 		case top != nil && top.kind == article:
 			frame = a.drawArticle(ctx, p, top)
+		case top != nil && top.kind.carries():
+			frame = a.drawPage(ctx, p, top)
 		case top != nil:
 			a.pictures.Load(ctx, a.wants)
 			l, marked := a.list(*top)
@@ -127,7 +147,7 @@ func (a *App) tap(ctx context.Context, at image.Point) (gone bool) {
 	marked := layout.NavHome
 	var l application.List
 	if top != nil {
-		if marked = screens.NoControl; top.kind != article {
+		if marked = top.kind.marked(); top.kind < article {
 			l, marked = a.list(*top)
 		}
 	}
@@ -138,6 +158,8 @@ func (a *App) tap(ctx context.Context, at image.Point) (gone bool) {
 	switch {
 	case top == nil:
 		a.tapFront(ctx, p, at)
+	case top.kind.carries():
+		a.tapPage(ctx, p, at)
 	case top.kind == article:
 		a.tapPages(ctx, p, at, a.article.Laid.Pages())
 		if at.In(p.Geometry().Bookmark) {
@@ -159,9 +181,8 @@ func (a *App) tapPages(ctx context.Context, p Painter, at image.Point, pages int
 	g, top := p.Geometry().Reader, a.top()
 	switch {
 	case at.In(g.StoryBack):
-		a.places = a.places[:len(a.places)-1]
-		a.act()
-		a.turnover(ctx)
+		a.back(ctx)
+		return true
 	case at.In(g.StoryPrev) && top.page > 0:
 		top.page--
 	case at.In(g.StoryNext) && top.page < pages-1:
@@ -198,6 +219,12 @@ func (a *App) tapFront(ctx context.Context, p Painter, at image.Point) {
 			return
 		}
 	}
+	for i, r := range p.Geometry().Ways {
+		if at.In(r) {
+			a.show(ctx, []place{{kind: day, day: domain.DayOf(a.d.Now())}, {kind: timeline}}[i])
+			return
+		}
+	}
 }
 
 // show makes pl the one place over the front page.
@@ -214,8 +241,9 @@ func (a *App) navigate(ctx context.Context, control int) {
 	case layout.NavHome:
 		a.show(ctx)
 	case layout.NavRandom:
-		a.act()
 		a.findRandom(ctx)
+	case layout.NavFind:
+		a.show(ctx, place{kind: find})
 	case layout.NavBookmarks:
 		a.show(ctx, place{kind: bookmarks})
 	case layout.NavRecent:

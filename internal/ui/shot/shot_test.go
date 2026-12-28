@@ -8,6 +8,7 @@ import (
 	"testing"
 	"time"
 
+	"remarkablepro-common/domain/passage"
 	"remarkablepro-common/ui/screens"
 
 	"curiovault/internal/application"
@@ -54,15 +55,17 @@ func deps(s source, titles ...string) Deps {
 			lists[c.Key] = append(lists[c.Key], domain.Topic{Title: c.Key + " " + string(n), Category: c.Key})
 		}
 	}
-	return Deps{Stock: application.Stock{Source: s, Library: shelf{}, Pictures: s, Log: quiet{}}, Lists: lists, Titles: titles,
+	moment := domain.Event{On: domain.Date{Year: 1900}, Category: "history", Words: passage.Passage{Article: "history 1", Sentences: []string{"In 1900."}}}
+	known := application.Known{Moments: []domain.Moment{{Event: moment, Label: "A moment", Sort: "made"}}}
+	return Deps{Stock: application.Stock{Source: s, Library: shelf{}, Pictures: s, Log: quiet{}}, Lists: lists, Titles: titles, Known: known, Moment: "A moment",
 		Now: time.Date(2026, time.December, 22, 9, 0, 0, 0, time.UTC), About: screens.About{}, Emblems: paint.Emblems{}}
 }
 
 var eight = []string{"instruments 2", "astronomy 1", "archaeology 1", "geography 1", "microscopy 1", "inventions 1", "history 1", "extremes 1"}
 
-// The three pictures the README uses, each the size of its layout, with the
-// credits of the four pictures shown, the lead's first.
-func TestDrawPaintsTheThreePictures(t *testing.T) {
+// The pictures the README and the site use, each the size of its layout, with
+// the credits of the pictures shown, the lead's first and the moment's last.
+func TestDrawPaintsThePictures(t *testing.T) {
 	t.Parallel()
 	shots, credits, err := Draw(context.Background(), deps(source{}, eight...))
 	if err != nil {
@@ -71,8 +74,10 @@ func TestDrawPaintsTheThreePictures(t *testing.T) {
 	want := []struct {
 		name string
 		g    layout.Geometry
-	}{{"curiovault-landscape.png", layout.Landscape}, {"curiovault-portrait.png", layout.Portrait}, {"curiovault-article.png", layout.Portrait}}
-	if len(shots) != len(want) || len(credits) != domain.Pictured {
+	}{{"curiovault-landscape.png", layout.Landscape}, {"curiovault-portrait.png", layout.Portrait}, {"curiovault-article.png", layout.Portrait},
+		{"curiovault-find-landscape.png", layout.Landscape}, {"curiovault-day-landscape.png", layout.Landscape}, {"curiovault-timeline-landscape.png", layout.Landscape}, {"curiovault-moment-landscape.png", layout.Landscape},
+		{"curiovault-find-portrait.png", layout.Portrait}, {"curiovault-day-portrait.png", layout.Portrait}, {"curiovault-timeline-portrait.png", layout.Portrait}, {"curiovault-moment-portrait.png", layout.Portrait}}
+	if len(shots) != len(want) || len(credits) != domain.Pictured+1 {
 		t.Fatalf("%d pictures with credits %q", len(shots), credits)
 	}
 	if !strings.HasPrefix(credits[0], "instruments 2: instruments 2.jpg, Someone, CC0") {
@@ -89,6 +94,8 @@ func TestDrawPaintsTheThreePictures(t *testing.T) {
 // each refused by name rather than drawn around.
 func TestDrawRefuses(t *testing.T) {
 	t.Parallel()
+	nowhere := deps(source{}, eight...)
+	nowhere.Moment = "Another"
 	for name, c := range map[string]struct {
 		d    Deps
 		want error
@@ -97,6 +104,8 @@ func TestDrawRefuses(t *testing.T) {
 		"unknown": {deps(source{}, "Gardening"), ErrTitles, "Gardening"},
 		"few":     {deps(source{}, eight[:3]...), ErrTitles, "3 given"},
 		"picture": {deps(source{bad: "instruments 2"}, eight...), errDown, "instruments 2"},
+		"moment":  {nowhere, ErrTitles, "Another"},
+		"its own": {deps(source{bad: "history 1"}, eight...), errDown, "A moment"},
 	} {
 		if _, _, err := Draw(context.Background(), c.d); !errors.Is(err, c.want) || !strings.Contains(err.Error(), c.says) {
 			t.Errorf("%s: %v", name, err)

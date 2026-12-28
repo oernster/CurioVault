@@ -13,9 +13,11 @@ import (
 	"slices"
 
 	"remarkablepro-common/application/story"
+	"remarkablepro-common/ui/atlas"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
 
+	"curiovault/internal/application"
 	"curiovault/internal/ui/layout"
 	"curiovault/internal/ui/theme"
 )
@@ -36,7 +38,7 @@ var menuButtons = []string{
 
 // navLabels name the controls along the foot.
 var navLabels = []string{
-	layout.NavHome: "Home", layout.NavRandom: "Random", layout.NavBookmarks: "Bookmarks", layout.NavRecent: "Recent",
+	layout.NavHome: "Home", layout.NavRandom: "Random", layout.NavFind: application.FindTitle, layout.NavBookmarks: "Bookmarks", layout.NavRecent: "Recent",
 }
 
 // Emblems are the pictures either side of the front page's name, in shades of
@@ -76,6 +78,8 @@ type Painter struct {
 	reader  *screens.Painter
 	about   screens.About
 	emblems Emblems
+	// dated draws a line of time on a frame of this painter's.
+	dated *atlas.Painter
 }
 
 // New is a painter drawing in g with fonts, for the app about describes.
@@ -83,6 +87,7 @@ func New(g layout.Geometry, fonts *canvas.Fonts, about screens.About, emblems Em
 	return &Painter{
 		g: g, fonts: fonts, about: about, emblems: emblems,
 		screens: screens.NewPainter(g.Geometry, fonts), reader: screens.NewPainter(g.Reader, fonts),
+		dated: atlas.New(atlas.For(g.Layout), fonts, about, atlas.Firsts{}),
 	}
 }
 

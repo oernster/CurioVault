@@ -46,6 +46,8 @@ type rig struct {
 	store  *store
 	holds  testkit.Holds
 	log    *testkit.Log
+	finder *finder
+	onPage spotted
 	done   chan struct{}
 
 	mu    sync.Mutex
@@ -56,7 +58,7 @@ type rig struct {
 // newRig is a tablet never used, its network up.
 func newRig(t *testing.T) *rig {
 	return &rig{t: t, screen: testkit.NewScreen(surface.Portrait), lib: testkit.NewLibrary(),
-		web: testkit.NewWeb(), store: &store{}, log: &testkit.Log{}, done: make(chan struct{}), now: morning,
+		web: testkit.NewWeb(), store: &store{}, log: &testkit.Log{}, finder: &finder{}, done: make(chan struct{}), now: morning,
 		waits: map[time.Duration][]chan time.Time{}}
 }
 
@@ -109,14 +111,17 @@ func (r *rig) start() {
 	if err != nil {
 		r.t.Fatal(err)
 	}
-	painter := func(g layout.Geometry) Painter { return drawn{paint.New(g, fonts, screens.About{}, paint.Emblems{})} }
+	painter := func(g layout.Geometry) Painter {
+		return drawn{paint.New(g, fonts, screens.About{}, paint.Emblems{}), &r.onPage}
+	}
 	stock := application.Stock{Source: r.web, Library: r.lib, Pictures: r.web, Shuffle: unshuffled, Log: r.log}
 	cab, note := application.Open(r.store, r.store, lists(20), unshuffled, r.log)
 	ctx, cancel := context.WithCancel(context.Background())
 	go func() {
 		defer close(r.done)
 		New(Deps{Cabinet: cab, Note: note, Stock: stock,
-			Composer: application.Composer{Library: r.lib, Has: func(rune) bool { return true }, Log: r.log},
+			Composer: application.Composer{Library: r.lib, Has: func(rune) bool { return true }, Log: r.log, Known: knowing()},
+			Finder:   r.finder,
 			Now:      r.clock, Log: r.log, Painters: Painters{Landscape: painter(layout.Landscape), Portrait: painter(layout.Portrait)},
 			Screen: r.screen, After: r.after, Awake: r.holds.Hold}).Run(ctx)
 	}()
@@ -136,14 +141,18 @@ func (r *rig) sees(parts ...string) testkit.Shown {
 
 func (r *rig) tap(at image.Rectangle) { r.screen.TapIn(at) }
 
-// control taps a control along the foot.
-func (r *rig) control(i int) {
+// painter is a real one of the layout the rig starts in.
+func (r *rig) painter() *paint.Painter {
+	r.t.Helper()
 	fonts, err := canvas.NewFonts()
 	if err != nil {
 		r.t.Fatal(err)
 	}
-	r.tap(paint.New(geo, fonts, screens.About{}, paint.Emblems{}).NavCells(i)[i])
+	return paint.New(geo, fonts, screens.About{}, paint.Emblems{})
 }
+
+// control taps a control along the foot.
+func (r *rig) control(i int) { r.tap(r.painter().NavCells(i)[i]) }
 
 // used is a tablet showing its first edition, the next one and every picture
 // kept.

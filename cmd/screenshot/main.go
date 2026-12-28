@@ -3,7 +3,7 @@
 // adapters and hands them to ui/shot. It prints the credits to give with the
 // pictures.
 //
-//	go run ./cmd/screenshot -out docs -titles "Astrolabe|Orion Nebula|..."
+//	go run ./cmd/screenshot -out docs -moment "Orion Nebula" -titles "Astrolabe|Orion Nebula|..."
 package main
 
 import (
@@ -21,6 +21,7 @@ import (
 
 	"curiovault"
 	"curiovault/internal/application"
+	"curiovault/internal/infrastructure/known"
 	"curiovault/internal/infrastructure/topics"
 	"curiovault/internal/ui/paint"
 	"curiovault/internal/ui/shot"
@@ -31,15 +32,17 @@ const separator = "|"
 func main() {
 	out := flag.String("out", ".", "the folder the pictures are written to")
 	titles := flag.String("titles", "", "the eight topics shown, by title, separated by |")
+	moment := flag.String("moment", "", "the label of the moment shown")
+	day := flag.String("day", time.Now().Format(time.DateOnly), "the day it is")
 	keep := flag.String("keep", "", "a folder that keeps what is fetched for the next run; none when not named")
 	flag.Parse()
-	if err := run(*out, *keep, strings.Split(*titles, separator)); err != nil {
+	if err := run(*out, *keep, *day, *moment, strings.Split(*titles, separator)); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
 }
 
-func run(out, keep string, titles []string) error {
+func run(out, keep, day, moment string, titles []string) error {
 	if keep == "" {
 		scratch, err := os.MkdirTemp("", "curiovault-screenshot")
 		if err != nil {
@@ -47,6 +50,10 @@ func run(out, keep string, titles []string) error {
 		}
 		defer os.RemoveAll(scratch)
 		keep = scratch
+	}
+	now, err := time.Parse(time.DateOnly, day)
+	if err != nil {
+		return err
 	}
 	info, err := screens.NewInfo(screens.Files{Manifest: curiovault.Manifest, Logo: curiovault.Logo, Subtitle: application.Subtitle, Version: curiovault.Version, Licence: curiovault.Licence, Address: curiovault.LicenceAddress})
 	if err != nil {
@@ -60,11 +67,15 @@ func run(out, keep string, titles []string) error {
 	if err != nil {
 		return err
 	}
+	built, err := known.Load(lists)
+	if err != nil {
+		return err
+	}
 	lg := log.Default()
 	stock := shelf.Open(keep, curiovault.Agent(), lg)
 	shots, credits, err := shot.Draw(context.Background(), shot.Deps{
 		Stock: application.Stock{Source: stock.Source, Library: stock.Library, Pictures: stock.Pictures, Log: lg},
-		Lists: lists, Titles: titles, Now: time.Now(), About: info.About, Emblems: emblems,
+		Lists: lists, Titles: titles, Known: built, Moment: moment, Now: now, About: info.About, Emblems: emblems,
 	})
 	if err != nil {
 		return err

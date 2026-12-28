@@ -37,6 +37,8 @@ func navSign(g canvas.Canvas, control int, filled bool) {
 		screens.HouseSign(g, navStroke, filled)
 	case layout.NavRandom:
 		screens.Strokes(g, theme.Black, navStroke, crossing...)
+	case layout.NavFind:
+		lens(g, navStroke, filled)
 	case layout.NavBookmarks:
 		bookmark(g, filled)
 	case layout.NavRecent:
@@ -44,6 +46,16 @@ func navSign(g canvas.Canvas, control int, filled bool) {
 		ring(g, face, navStroke, theme.Black)
 		screens.Strokes(g, theme.Black, navStroke, hands)
 	}
+}
+
+// lens draws a glass with its handle, the sign of finding.
+func lens(g canvas.Canvas, stroke float64, filled bool) {
+	const at, round, from, to, thicker = -6, 19, 8, 26, 2
+	if filled {
+		g.Disc(at, at, round, theme.Black)
+	}
+	g.Ring(at, at, round+stroke/2, stroke, theme.Black)
+	screens.Strokes(g, theme.Black, stroke+thicker, line{{from, from}, {to, to}})
 }
 
 // bookmark draws a bookmark's ribbon, filled for an article marked.

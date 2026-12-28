@@ -27,6 +27,7 @@ const (
 const (
 	NavHome = iota
 	NavRandom
+	NavFind
 	NavBookmarks
 	NavRecent
 	NavControls
@@ -74,11 +75,13 @@ type Rule struct {
 	Width    int
 }
 
-// Lead is the lead article's place: its picture, then Words beside or under
-// it. Without a picture the words take Bare.
+// Lead is the lead article's place: its picture, then Words beside it. Without
+// a picture the words take Bare. Whole says that the picture is shown whole, as
+// large as its place lets it be, the words starting beside that.
 type Lead struct {
 	Box, Picture image.Rectangle
 	Words, Bare  LeadWords
+	Whole        bool
 }
 
 // LeadWords are where a lead's words go: its sign, its title from TitleX on
@@ -123,6 +126,10 @@ type Geometry struct {
 	Lead  Lead
 	Cards []Card
 	Links []Link
+	// LinksRight is where the links' words end; Ways are the front page's
+	// buttons to what happened (FR-054, FR-062).
+	LinksRight int
+	Ways       []image.Rectangle
 	// Rules are the front page's own; Masthead those under its name and its
 	// date; NavRule the one above the controls at the foot of every screen.
 	Masthead, Rules []Rule
@@ -135,6 +142,9 @@ type Geometry struct {
 	Bookmark image.Rectangle
 	Rows     []image.Rectangle
 }
+
+// Wide reports whether the page is wider than it is high.
+func (g Geometry) Wide() bool { return g.Width > g.Height }
 
 func rect(x, y, w, h int) image.Rectangle { return screens.Rect(x, y, w, h) }
 
@@ -180,17 +190,19 @@ func (g *Geometry) reader(barTop int) {
 	}
 }
 
-// links are the links' places: step apart from the baseline y.
-func (g *Geometry) links(y, step int) {
+// links are the links' places: step apart from the baseline y, their words
+// ending at right.
+func (g *Geometry) links(y, step, right int) {
 	const (
 		rise   = 42 // from the baseline to the top of the sign
 		side   = 50
 		wordsX = Margin + 70
 	)
+	g.LinksRight = right
 	for i := range domain.Links {
 		at := y + i*step
 		g.Links = append(g.Links, Link{
-			Box:  rect(Margin, at-rise, g.Right-Margin, step),
+			Box:  rect(Margin, at-rise, right-Margin, step),
 			Sign: rect(Margin, at-rise, side, side), X: wordsX, Y: at,
 		})
 	}

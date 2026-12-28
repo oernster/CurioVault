@@ -83,7 +83,7 @@ func sampleFront() application.Front {
 func held(p *Painter, missing ...int) []Picture {
 	out := make([]Picture, domain.Pictured)
 	for i := range out {
-		out[i].Image = Fitted(generated(960, 720), p.FrontPicture(i).Size())
+		out[i].Image = Fitted(generated(960, 720), p.FrontPicture(i, domain.Picture{Width: 960, Height: 720}).Size())
 	}
 	for _, i := range missing {
 		out[i] = Picture{}

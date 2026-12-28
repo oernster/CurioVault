@@ -15,12 +15,15 @@ import (
 	"remarkablepro-common/infrastructure/awake"
 	"remarkablepro-common/infrastructure/launch"
 	"remarkablepro-common/infrastructure/shelf"
+	"remarkablepro-common/infrastructure/wikipedia"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
 
 	"curiovault"
 	"curiovault/internal/application"
+	"curiovault/internal/infrastructure/known"
 	"curiovault/internal/infrastructure/memory"
+	"curiovault/internal/infrastructure/search"
 	"curiovault/internal/infrastructure/topics"
 	"curiovault/internal/ui/app"
 	"curiovault/internal/ui/layout"
@@ -66,7 +69,12 @@ func run() int {
 		return 1
 	}
 
-	stock := shelf.Open(session.Cache, curiovault.Agent(), log)
+	known, err := known.Load(lists)
+	if err != nil {
+		log.Printf("what is built in: %v", err)
+		return 1
+	}
+	stock, asking := shelf.OpenAsking(session.Cache, curiovault.Agent(), log)
 	cabinet, note := application.Open(memory.NewState(filepath.Join(session.Config, stateFile)), memory.NewSettings(filepath.Join(session.Config, settingsFile)), lists, rand.Shuffle, log)
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, os.Interrupt)
 	defer stop()
@@ -74,7 +82,8 @@ func run() int {
 		Cabinet:  cabinet,
 		Note:     note,
 		Stock:    application.Stock{Source: stock.Source, Library: stock.Library, Pictures: stock.Pictures, Shuffle: rand.Shuffle, Log: log},
-		Composer: application.Composer{Library: stock.Library, Has: paint.Has(fonts), Log: log},
+		Composer: application.Composer{Library: stock.Library, Has: paint.Has(fonts), Log: log, Known: known},
+		Finder:   search.New(asking, wikipedia.API),
 		Now:      time.Now,
 		Log:      log,
 		Painters: app.Painters{
