@@ -32,6 +32,8 @@ type fetching struct {
 	// it is waited for; byHand that the reader asked for it; stuck that it
 	// was waited for and could not be fetched (FR-017).
 	first, byHand, stuck bool
+	// why the last fetch of an edition failed.
+	why error
 	// retry is when to try again after a failure; zero with none.
 	retry time.Time
 }
@@ -109,6 +111,7 @@ func (a *App) tookFetched(ctx context.Context, f fetched) {
 		a.fault(f.problem)
 	case f.err != nil:
 		a.d.Log.Printf("next edition: %v", f.err)
+		a.why = f.err
 		if a.failed(); a.stuck && a.top() == nil {
 			a.draw(ctx)
 		}

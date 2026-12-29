@@ -16,7 +16,8 @@ a new front page of eight articles, one from each category: instruments,
 astronomy, archaeology, geography, microscopy, inventions, history and
 extremes. They come from 881 topics picked by hand. A tap opens the whole
 article with its pictures in colour. Every article it has shown stays on the
-tablet for reading with no network. Beside the front page it finds a subject by
+tablet for reading with no network. The articles are not built in: they
+come from Wikipedia over Wi-Fi. Beside the front page it finds a subject by
 its letters, tells what happened on any day of the year and sets 258 moments on
 a line of time. The words are Wikipedia's and the pictures Wikimedia Commons';
 both are credited in every article.
@@ -45,7 +46,7 @@ who likes to come across something worth knowing.
 
 - **A new front page every day**; "New edition" in the corner menu brings one
   at once. No topic comes back until every one in its category has been shown.
-- **The next edition is fetched ahead**, so a new day needs no network.
+- **The next edition is fetched ahead** over Wi-Fi; once it has come, a new day needs no network.
 - **Reads articles whole**, page by page, with headings, pictures, captions and
   equations written on one line. Tables, footnotes and reference sections are
   left out.
@@ -145,6 +146,14 @@ Wikimedia Commons:
 | Giant's Causeway | Causeway-code poet-4.jpg | code poet on Flickr | CC BY-SA 2.0 |
 
 The pictures of the app are shared under CC BY-SA 4.0 for that reason.
+
+## Room on the tablet
+
+CurioVault takes about 18 MB. InkFoundry keeps the old copy until an update is in place, so an update needs about twice that for a moment.
+
+Its articles and pictures are not in that figure: they are fetched and kept as you use it, the eight of each new front page among them, read or not. The 51 measured took about 3 MB each, 160 MB in all. No subject is fetched twice, so all 881 would come to roughly 2.7 GB at that rate. Nothing kept is removed by itself, so it grows as you read. The app does not watch the room left. On a full tablet a new article does not open. If you mean to use it for long, about 3 GB free is a sensible amount.
+
+There is no way to clear only the saved articles. Removing the app with InkFoundry can delete them only together with your bookmarks and settings: those cannot be brought back. The app then has to be installed again.
 
 ## Supporting the project
 

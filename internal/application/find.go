@@ -287,6 +287,8 @@ func NoteFor(err error) string {
 		return NoteGone
 	case errors.Is(err, reading.ErrRefused):
 		return NoteRefused
+	case errors.Is(err, reading.ErrNotKept):
+		return reading.SaysNotKept
 	}
 	return NoteNoWiFi
 }

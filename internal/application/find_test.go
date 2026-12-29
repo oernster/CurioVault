@@ -174,7 +174,7 @@ func TestAnArticleIsHadByItsTitle(t *testing.T) {
 	if !slices.Equal(src.asked, []string{"Other", "Lost"}) {
 		t.Errorf("asked for %q", src.asked)
 	}
-	for err, want := range map[error]string{errDown: NoteNoWiFi, reading.ErrNoArticle: NoteGone, reading.ErrRefused: NoteRefused} {
+	for err, want := range map[error]string{errDown: NoteNoWiFi, reading.ErrNoArticle: NoteGone, reading.ErrRefused: NoteRefused, reading.ErrNotKept: reading.SaysNotKept} {
 		if got := NoteFor(err); got != want {
 			t.Errorf("%v is told as %q", err, got)
 		}

@@ -3,6 +3,7 @@ package app
 import (
 	"testing"
 
+	"remarkablepro-common/application/reading"
 	"remarkablepro-common/domain/surface"
 	"remarkablepro-common/testkit"
 	"remarkablepro-common/ui/screens"
@@ -151,4 +152,23 @@ func TestAPainterForEachLayout(t *testing.T) {
 		t.Error("a layout has the other's painter")
 	}
 	var _ screens.Drawer = both.For(surface.Portrait)
+}
+
+// FR-071: an edition that came but could not be saved is told as that, never as a want of
+// Wi-Fi, on the first start as on a later day.
+func TestATabletThatCannotSaveAnEdition(t *testing.T) {
+	t.Parallel()
+	r := newRig(t)
+	r.lib.Fill(testkit.ErrDown)
+	r.start()
+	r.sees("message " + application.FullTitle)
+	r.lib.Fill(nil)
+	r.menu(layout.MenuNewEdition)
+	r.sees("front Edition 1,")
+	r.eventually("the next edition", func() bool { return r.holds.Held() == 0 })
+	r.menu(layout.MenuNewEdition)
+	r.sees("front Edition 2,")
+	r.lib.Fill(testkit.ErrDown)
+	r.menu(layout.MenuNewEdition)
+	r.sees("front", ": "+reading.SaysNotKept)
 }

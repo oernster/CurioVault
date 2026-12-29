@@ -81,7 +81,7 @@ func (a *App) draw(ctx context.Context) {
 		case a.d.Cabinet.Present.Shown():
 			frame = a.drawFront(ctx, p)
 		case a.stuck:
-			frame = p.Message(application.OfflineTitle, application.OfflineDetail)
+			frame = p.Message(application.NoFirst(a.why))
 		default:
 			frame = p.Message(application.FirstTitle, application.FirstDetail)
 		}

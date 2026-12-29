@@ -54,7 +54,7 @@ func (a *App) drawFront(ctx context.Context, p Painter) *image.RGBA {
 	switch {
 	case note != "":
 	case a.stuck:
-		note = application.NoteNoEdition
+		note = application.NoteForEdition(a.why)
 	case a.first:
 		note = application.NoteFetching
 	}

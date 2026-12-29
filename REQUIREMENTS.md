@@ -446,6 +446,12 @@ If the article cannot be fetched whole, then CurioVault shall say so, keep nothi
 and return to the results.
 Acceptance: a fetch cut off half way leaves no file and no line in Recent.
 
+**FR-071 Words that cannot be saved** (Must)
+If an article or an edition came but could not be saved on the tablet, then CurioVault shall say that it was not
+saved and ask whether the tablet is full; it shall not name the network as the cause.
+Acceptance: with a store that refuses to save, the first start shows "CurioVault could not save"; a later new
+edition and an article show "Not saved: is the tablet full?".
+
 #### The timeline
 
 **FR-054 The way to the timeline** (Must)
@@ -677,6 +683,7 @@ The test that fails when the requirement breaks. Paths are under `internal`.
 | FR-051 to FR-053 | `application`: `TestAnArticleIsHadByItsTitle`; `ui/app`: `TestSearchingWikipedia`, `TestAnArticleThatCannotBeHad` |
 | FR-054 to FR-061 | `application`: `TestTheFrontPageLeadsToWhatHappened`, `TestTheTimeline`, `TestAMomentsPage`, `TestAMomentWithoutItsArticle`; `domain`: `TestADateIsWrittenAsFinelyAsItIsKnown`, `TestADayOfTheOldCalendarLeadsToNone`; `ui/app`: `TestTheTimelineAndItsMoments`; `ui/paint`: `TestTheTimelineMatchesItsGoldens`, `TestAMomentMatchesItsGoldens`; `tests/fit` |
 | FR-062 to FR-068 | `application`: `TestADaysPage`, `TestAMonthsPage`; `domain`: `TestTheDaysGoRound`, `TestADayWithNothingIsTold`; `infrastructure/known`: `TestWhatIsBuiltInIsWhole`; `ui/app`: `TestTheDays`, `TestADayEnds`; `ui/paint`: `TestTheDaysMatchTheirGoldens`; `tests/fit` |
+| FR-071 | `application`: `TestWhyAnEditionIsMissing`; `ui/app`: `TestATabletThatCannotSaveAnEdition`; the shared `TestAnArticleThatCannotBeSavedSaysSo` |
 | FR-069, FR-070 | `infrastructure/known`: `TestEveryDateIsInItsSentence`; `domain`: `TestASentenceStatesItsDate`; `cmd/checkdates`, run by hand; the golden images |
 | NFR-SPEED-001 | `tests/speed`, timed on the tablet 2026-12-28: each page in 0.06 to 0.5 seconds; all that is built in read in 0.2 |
 | NFR-COLOUR | `ui/theme`: `TestEveryCategoryHasItsColour`; the shared `qtfb` and `theme` tests |

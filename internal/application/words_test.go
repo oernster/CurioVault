@@ -1,10 +1,12 @@
 package application
 
 import (
+	"fmt"
 	"slices"
 	"strings"
 	"testing"
 
+	"remarkablepro-common/application/reading"
 	"remarkablepro-common/application/story"
 
 	"curiovault/internal/domain"
@@ -96,4 +98,18 @@ func TestAnArticleIsWordedWithItsCredits(t *testing.T) {
 		t.Error("an article not kept was read")
 	}
 	log.want(t, "Lost")
+}
+
+// FR-071: only what came and could not be saved is told as a tablet that may be full.
+func TestWhyAnEditionIsMissing(t *testing.T) {
+	t.Parallel()
+	for _, c := range []struct {
+		err         error
+		note, title string
+	}{{errDown, NoteNoEdition, OfflineTitle}, {fmt.Errorf("%w: %w", reading.ErrNotKept, errDown), reading.SaysNotKept, FullTitle}} {
+		title, detail := NoFirst(c.err)
+		if note := NoteForEdition(c.err); note != c.note || title != c.title || detail == "" {
+			t.Errorf("%v is told as %q and %q", c.err, note, title)
+		}
+	}
 }

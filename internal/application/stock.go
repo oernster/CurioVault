@@ -3,7 +3,6 @@ package application
 import (
 	"context"
 	"errors"
-	"fmt"
 	"slices"
 
 	"remarkablepro-common/application/reading"
@@ -50,8 +49,8 @@ func (s Stock) Edition(ctx context.Context, d domain.Draft) (domain.Prepared, er
 		}
 		a, err := s.Source.Article(ctx, t)
 		if err == nil {
-			if err := s.Library.Save(a); err != nil {
-				return domain.Prepared{}, fmt.Errorf("keeping %q: %w", t.Title, err)
+			if err := s.shared().Save(a); err != nil {
+				return domain.Prepared{}, err
 			}
 			d, failed = d.Take(), 0
 			continue

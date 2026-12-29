@@ -7,6 +7,7 @@ import (
 	"strings"
 	"testing"
 
+	"remarkablepro-common/application/reading"
 	"remarkablepro-common/application/story"
 	"remarkablepro-common/testkit"
 	"remarkablepro-common/ui/canvas"
@@ -204,7 +205,7 @@ func TestEveryWordFitsItsPlace(t *testing.T) {
 		}
 		room := g.Right - layout.Margin
 		notes := []string{application.NoteUnread, application.NoteSettings, application.NoteNotSaved, application.NoteNoEdition,
-			application.NoteNoRandom, application.NoteNoArticle, application.NoteFetching, application.NoteFindingMore}
+			application.NoteNoRandom, application.NoteNoArticle, application.NoteFetching, application.NoteFindingMore, reading.SaysNotKept}
 		for _, n := range notes {
 			if w := c.TextWidth(n, layout.ReadPx, true); w > room-2*(layout.EmblemSide+5) {
 				t.Errorf("%s: note %q is %d wide", name, n, w)

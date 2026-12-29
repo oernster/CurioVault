@@ -2,6 +2,7 @@ package application
 
 import (
 	"cmp"
+	"errors"
 	"fmt"
 	"slices"
 	"strings"
@@ -27,6 +28,28 @@ const (
 	OfflineTitle  = "CurioVault needs Wi-Fi"
 	OfflineDetail = "The first edition could not be fetched. Turn Wi-Fi on, then choose New edition in the menu. CurioVault also tries again every 30 minutes."
 )
+
+// What it says when the first edition came but could not be saved.
+const (
+	FullTitle  = "CurioVault could not save"
+	FullDetail = "The first edition came but the tablet could not save it. Is the tablet full? Make room, then choose New edition in the menu. CurioVault also tries again every 30 minutes."
+)
+
+// NoteForEdition is what the front page says of a next edition that err kept away.
+func NoteForEdition(err error) string {
+	if errors.Is(err, reading.ErrNotKept) {
+		return reading.SaysNotKept
+	}
+	return NoteNoEdition
+}
+
+// NoFirst words the screen shown while err keeps the first edition away.
+func NoFirst(err error) (title, detail string) {
+	if errors.Is(err, reading.ErrNotKept) {
+		return FullTitle, FullDetail
+	}
+	return OfflineTitle, OfflineDetail
+}
 
 // Titles of the lists and what each says when it holds nothing (FR-035).
 const (
