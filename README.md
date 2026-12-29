@@ -81,16 +81,16 @@ arrive. It uses no AI: the words are shown as Wikipedia has them.
 
 ## Install
 
-On Windows, [InkFoundry](https://ernster.dev/InkFoundry/) does it:
+On Windows or a Mac with Apple Silicon, [InkFoundry](https://ernster.dev/InkFoundry/) does it:
 
 1. Keep your documents first: the apps need developer mode and turning it on
    erases the tablet. [How to back up](https://ernster.dev/CurioVault/backup.html).
-2. [Download InkFoundry](https://github.com/oernster/InkFoundry/releases/latest),
+2. [Download InkFoundry](https://ernster.dev/InkFoundry/download.html),
    run it and connect the tablet with its cable. It prepares the tablet.
 3. Tick CurioVault and press Install.
 4. Open AppLoad on the tablet and start CurioVault.
 
-### On macOS or Linux, else from source
+### On Linux, else from source
 
 Prepare the tablet once with the
 [setup guide](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md).
