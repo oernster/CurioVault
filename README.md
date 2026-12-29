@@ -153,7 +153,7 @@ CurioVault takes about 18 MB. InkFoundry keeps the old copy until an update is i
 
 Its articles and pictures are not in that figure: they are fetched and kept as you use it, the eight of each new front page among them, read or not. The 51 measured took about 3 MB each, 160 MB in all. No subject is fetched twice, so all 881 would come to roughly 2.7 GB at that rate. Nothing kept is removed by itself, so it grows as you read. The app does not watch the room left. On a full tablet a new article does not open. If you mean to use it for long, about 3 GB free is a sensible amount.
 
-There is no way to clear only the saved articles. Removing the app with InkFoundry can delete them only together with your bookmarks and settings: those cannot be brought back. The app then has to be installed again.
+To clear only the saved articles, open InkFoundry 1.13.0 or later, press More beside the app, then Clear what it saved; the button shows once there is enough to be worth it. Your bookmarks and settings stay. Reading an article again then needs Wi-Fi, since it is fetched afresh.
 
 ## Supporting the project
 
