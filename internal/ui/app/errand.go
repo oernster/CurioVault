@@ -123,7 +123,7 @@ func (a *App) have(ctx context.Context, title string) {
 }
 
 // keep has all the pictures of an article fetched beside the loop, so that it
-// can be read whole with no connection later on (FR-052).
+// can be read whole with no connection later on (FR-051).
 func (a *App) keep(ctx context.Context, t domain.Topic) {
 	stock, log, release := a.d.Stock, a.d.Log, a.d.Awake()
 	go func() {

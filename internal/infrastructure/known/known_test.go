@@ -22,7 +22,7 @@ func load(t *testing.T) (application.Known, domain.Lists) {
 	return all, lists
 }
 
-// FR-041, FR-054, FR-066: every subject can be found, all but one with a short description; every
+// FR-041, FR-066: every subject can be found, all but one with a short description; every
 // day of the year holds an event.
 func TestWhatIsBuiltInIsWhole(t *testing.T) {
 	t.Parallel()
