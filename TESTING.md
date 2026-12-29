@@ -40,8 +40,8 @@ passed.
 |---|---|---|
 | `internal/domain` | 100% | reachable with no network, no device and no clock |
 | `internal/application` | 100% | the same, through hand-written fakes of its ports |
-| `internal/infrastructure` | none | measured at 92% and 100%; the lines left are failures a healthy disk and a well-formed page do not give |
-| `internal/ui` | none | measured above 95%; the lines left in the run loop are races the fake screen cannot time |
+| `internal/infrastructure` | none | measured from 87% to 100%; the lines left are failures a healthy disk and a well-formed page do not give |
+| `internal/ui` | none | measured above 94%; the lines left in the run loop are races the fake screen cannot time |
 
 ## What each suite proves
 

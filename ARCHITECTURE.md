@@ -2,6 +2,7 @@
 
 The requirements live in [REQUIREMENTS.md](REQUIREMENTS.md); the approved screens
 are the golden images in `internal/ui/paint/testdata`. In landscape the lead's picture is shown whole.
+[DECISIONS-TRADEOFFS.md](DECISIONS-TRADEOFFS.md) says what each choice gains and costs.
 
 ## 1. Invariants
 

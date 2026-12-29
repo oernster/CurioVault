@@ -94,7 +94,7 @@ On Windows, [InkFoundry](https://ernster.dev/InkFoundry/) does it:
 
 Prepare the tablet once with the
 [setup guide](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md).
-Then, with Go 1.26 installed:
+Then, with Go 1.26 installed and the computer online:
 
 ```powershell
 git clone https://github.com/oernster/CurioVault.git
@@ -127,6 +127,7 @@ After a reMarkable software update, AppLoad has to be
 
 - [REQUIREMENTS.md](REQUIREMENTS.md): what it does and the test behind each rule
 - [ARCHITECTURE.md](ARCHITECTURE.md): the layers and the decisions
+- [DECISIONS-TRADEOFFS.md](DECISIONS-TRADEOFFS.md): what was chosen, what it costs and why
 - [TESTING.md](TESTING.md): the gate and what each suite proves
 - [DEVELOPMENT.md](DEVELOPMENT.md): working on it from source
 - [NOTICE.md](NOTICE.md): what is built in that is not under the GPL

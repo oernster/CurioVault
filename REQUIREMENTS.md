@@ -118,7 +118,7 @@ scripts in brackets after the title.
 - C-6: Clean architecture as in the other apps: ui → application → domain ←
   infrastructure, held by structural tests; domain and application at 100%
   coverage.
-- C-7: The four images in `assets/` are never changed. Anything drawn from
+- C-7: The five images in `assets/` are never changed. Anything drawn from
   them is made by the build or at start.
 
 ### 2.5 Assumptions and dependencies
