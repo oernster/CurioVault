@@ -122,6 +122,7 @@ type App struct {
 	page    paint.Drawn
 	wanted  reader.Want
 	drawnOn domain.Day
+	shown   screens.Showing // the page the menu opens over
 }
 
 // New builds the run loop.
@@ -195,5 +196,5 @@ func (a *App) guard(work func()) {
 
 func (a *App) fault(detail string) {
 	a.d.Log.Printf("panic: %s", detail)
-	a.session().Show(a.painter().Message(InternalFault, detail))
+	a.shown.Show(a.session(), a.painter().Message(InternalFault, detail))
 }

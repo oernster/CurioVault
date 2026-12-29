@@ -54,7 +54,7 @@ func (p drawn) Article(r application.Reading, l screens.StoryLayout, page int, n
 }
 
 func (p drawn) Message(title, _ string) *image.RGBA { return p.frame("message %s", title) }
-func (p drawn) Menu() *image.RGBA                   { return p.frame("menu") }
+func (p drawn) Menu(under *image.RGBA) *image.RGBA  { return p.frame("menu over %s", under.Pix) }
 
 func (p drawn) Toggles(_ string, _ []string, on []bool, note string) *image.RGBA {
 	return p.frame("toggles %v: %s", on, note)

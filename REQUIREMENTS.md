@@ -544,8 +544,8 @@ Acceptance: the golden images of a day, the timeline and a moment show the line.
 #### The menu
 
 **FR-036 Corner menu** (Must)
-CurioVault shall offer in the shared corner menu: New edition, Choose
-categories, About, Licence, Close CurioVault and Back.
+CurioVault shall offer in the shared corner menu, which opens over the page showing: Back, New
+edition, Choose categories, About, Licence and Close CurioVault.
 Acceptance: Close returns to the tablet's interface; a minute with no choice
 shows the screen as it was.
 

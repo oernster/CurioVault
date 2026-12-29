@@ -243,6 +243,9 @@ func TestAListKeepsItsPage(t *testing.T) {
 	if f := r.sees("list Archaeology 1, 19"); f.Layout != surface.Landscape {
 		t.Error("the list did not turn")
 	}
+	r.tap(layout.Landscape.MenuControl)
+	r.sees("menu over list Archaeology 1")
+	r.screen.TurnsMenu(t, surface.Portrait, "list Archaeology 1")
 }
 
 // FR-020, FR-021: the article is laid out again for the way the tablet is

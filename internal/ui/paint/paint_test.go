@@ -168,7 +168,7 @@ func TestAnArticleMatchesItsGoldens(t *testing.T) {
 func TestTheSharedScreensMatchTheirGoldens(t *testing.T) {
 	for name, g := range layouts {
 		p := painterIn(t, g)
-		testkit.Golden(t, "menu-"+name, p.Menu())
+		testkit.Golden(t, "menu-"+name, p.Menu(p.newFrame().Img))
 		testkit.Golden(t, "message-"+name, p.Message("CurioVault needs Wi-Fi", "Sample detail of what is being waited for, long enough to wrap onto a second line of the screen."))
 		testkit.Golden(t, "categories-"+name, p.Toggles(CategoriesTitle, domain.CategoryNames(), []bool{true, false, true, true, true, false, true, true}, application.NoteKeepOne))
 		if p.Shared().Width != g.Width || p.Geometry().Width != g.Width {
@@ -224,8 +224,8 @@ func TestEveryWordFitsItsPlace(t *testing.T) {
 				t.Errorf("%s: %q is %d wide in %d", name, label, w, r.Dx())
 			}
 		}
-		for i, label := range p.menuLabels() {
-			if w := c.TextWidth(label, screens.MenuPx, true); w+apart > g.Menu[i].Dx() {
+		for _, label := range p.menuLabels() {
+			if w := c.TextWidth(label, screens.MenuPx, true); w > screens.MenuRoom {
 				t.Errorf("%s: %q is %d wide", name, label, w)
 			}
 		}

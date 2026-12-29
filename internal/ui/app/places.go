@@ -85,7 +85,7 @@ func (a *App) draw(ctx context.Context) {
 		default:
 			frame = p.Message(application.FirstTitle, application.FirstDetail)
 		}
-		a.session().Show(frame)
+		a.shown.Show(a.session(), frame)
 	})
 }
 
@@ -254,7 +254,7 @@ func (a *App) navigate(ctx context.Context, control int) {
 // menu shows the corner menu and does what was chosen (FR-036).
 func (a *App) menu(ctx context.Context) (gone bool) {
 	a.act()
-	c, _ := a.session().MenuWith(ctx, a.d.Info, layout.MenuAbout, layout.MenuLicence, nil, nil)
+	c, _ := a.shown.Over(func() { a.draw(ctx) })(a.session()).MenuWith(ctx, a.d.Info, layout.MenuAbout, layout.MenuLicence, nil, nil)
 	switch c {
 	case screens.Gone:
 		return true
