@@ -320,8 +320,8 @@ func TestRandom(t *testing.T) {
 	r.screen.Tap(image.Pt(1, 1)) // a tap on nothing does not give it up
 	r.control(layout.NavRecent)
 	r.sees("list Recent")
+	r.web.Set(func(w *testkit.Web) { w.Err = testkit.ErrDown }) // before the tap: a request notes it as it starts
 	r.control(layout.NavRandom)
-	r.web.Set(func(w *testkit.Web) { w.Err = testkit.ErrDown })
 	close(gate)
 	r.sees("list Recent", ": "+application.NoteNoRandom)
 }
