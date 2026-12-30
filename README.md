@@ -67,7 +67,7 @@ It asks for no account. It sends requests for articles and pictures, five
 seconds apart, plus the words you type when you tap Search Wikipedia. Each names
 the app, its version and this page, as Wikipedia asks; bookmarks and recent
 reading stay on the tablet. The first edition takes about two minutes to
-arrive. It uses no AI: the words are shown as Wikipedia has them.
+arrive. It has no active AI in the software: the words are shown as Wikipedia has them.
 
 ## Built with
 
